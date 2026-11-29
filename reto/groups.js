@@ -11,7 +11,7 @@ const GROUPS = {
    "es-verbos",
    "es-que-te-gusta"
   ],
-  "current": "es-verbos",
+  "current": "es-que-te-gusta",
   "labels": {
    "es-de-donde-eres": "UNIT 1",
    "es-mi-familia": "UNIT 2",
@@ -91,15 +91,15 @@ const GROUPS = {
   "name": "Åk 9",
   "lang": "sv",
   "units": [
-   "es-restaurante",
    "es-describir",
-   "es-gerundio"
+   "es-gerundio",
+   "es-restaurante"
   ],
-  "current": "es-gerundio",
+  "current": "es-describir",
   "labels": {
-   "es-restaurante": "KAP 1",
-   "es-describir": "KAP 1 · REPETITION",
-   "es-gerundio": "KAP 2"
+   "es-describir": "PROJEKT v.49–51",
+   "es-gerundio": "KAP 2",
+   "es-restaurante": "KAP 1"
   }
  }
 };
