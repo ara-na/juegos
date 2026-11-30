@@ -20,6 +20,14 @@
   a.door span{font-size:15px;font-weight:800}
   a.door .ico{font-size:40px;line-height:1}
   a.door .ico img{width:64px;height:64px;filter:drop-shadow(2px 2px 0 #141414)}
+  .contest{background:#fff;border:var(--bd);box-shadow:var(--sh);border-radius:22px;padding:18px;margin-top:6px}
+  .stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;margin:12px 0}
+  .stk{text-align:center;font-weight:900}
+  .stk img{width:100%;max-width:180px;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(3px 3px 0 #141414);transition:transform .15s}
+  .stk:nth-child(odd) img{transform:rotate(-4deg)} .stk:nth-child(even) img{transform:rotate(3deg)}
+  .stk img:hover{transform:rotate(0) scale(1.06)}
+  .stk span{display:block;font-family:'Luckiest Guy',sans-serif;font-weight:400;font-size:22px;margin-top:4px}
+  .cta{font-weight:800;line-height:1.5}
 </style>
 </head>
 <body>
@@ -46,6 +54,18 @@
     <a class="door" href="ak8/" style="background:var(--cyan)"><span class="ico"><img src="img/pj/durian_icon.webp" alt=""></span><b>Åk 8</b><span>Spanska · Kap 1–2</span></a>
     <a class="door" href="ak9/" style="background:var(--orange)"><span class="ico"><img src="img/pj/coco_icon.webp" alt=""></span><b>Åk 9</b><span>Spanska · Kap 1–2</span></a>
     <a class="door" href="english-basics/" style="background:#fff"><span class="ico"><img src="img/pj/pera_icon.webp" alt=""></span><b>English</b><span>English basics · Engelska</span></a>
+  </div>
+
+  <div class="school">🏆 Concurso de pegatinas</div>
+  <div class="contest">
+    <p class="cta">¡Ya tenemos las primeras propuestas! 🎉 / Här är de första bidragen! / Here are the first entries!</p>
+    <div class="stickers">
+      <div class="stk"><img src="img/concurso/chili.webp" alt="Pegatina: un chili con bigote y sombrero"><span>El Chili</span></div>
+      <div class="stk"><img src="img/concurso/rambutan.webp" alt="Pegatina: un rambután sonriente"><span>El Rambután</span></div>
+      <div class="stk"><img src="img/concurso/reloj.webp" alt="Pegatina: un reloj con cara"><span>El Reloj</span></div>
+    </div>
+    <p class="cta">✏️ ¿Y tú? Diseña tu pegatina y dásela a tu profe. Las ganadoras entran en la web.<br>
+    <span class="sub">Rita ditt eget klistermärke och ge det till din lärare – vinnarna kommer med på sidan! · Draw your own sticker and give it to your teacher – the winners go on the website!</span></p>
   </div>
 
   <div class="school">🎮 Escape room · ¡En directo! · Reto</div>
