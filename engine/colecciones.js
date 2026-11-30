@@ -40,5 +40,11 @@ window.COLECCIONES = [
     ["05","Estoy petado/a","Jag är helt slut","I'm exhausted"],["06","¡Qué pasada!","Vad häftigt!","Amazing!"],
     ["07","Me mola","Jag gillar det","I like it"],["08","¡De locos!","Helt galet!","Crazy!"],
     ["09","¡Qué crack!","Vilket proffs!","What a legend!"],["10","No hay problema","Inga problem","No problem"],
-    ["11","¡Ni idea!","Ingen aning!","No idea!"],["12","¡Qué pinta!","Det ser gott ut!","That looks great!"]]}
+    ["11","¡Ni idea!","Ingen aning!","No idea!"],["12","¡Qué pinta!","Det ser gott ut!","That looks great!"],
+    ["13","En plan…","Typ…, liksom…","Like…"],["14","Me renta","Det är värt det","It's worth it"],
+    ["15","¡Qué fantasía!","Vad fantastiskt!","How amazing!"],["16","¡Se viene!","Nu händer det!","Here it comes!"],
+    ["17","¡Menudo nivel!","Vilken nivå!","What a level!"],["18","¡Qué fuerte!","Vad sjukt!","No way!"],
+    ["19","Me flipa","Jag älskar det","I love it"],["20","¡Top!","Toppen!","Top!"],
+    ["21","¡De categoría!","Förstklassigt!","First-class!"],["22","¡Vaya cuadro!","Vilken syn!","What a sight!"],
+    ["23","¡Es épico!","Det är episkt!","It's epic!"]]}
 ];
