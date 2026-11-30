@@ -204,3 +204,14 @@ footer{margin-top:26px;color:var(--soft);font-size:14px;font-weight:700}
 /* La sombra negra de los botones también recibe el clic (antes era solo dibujo) */
 :where(button,a.unitcard,a.next,a.act,a.home,.vcard,.opt,.tile,.picbtn,.card,.letter,.word,.ropt){position:relative}
 :where(button,a.unitcard,a.next,a.act,a.home,.vcard,.opt,.tile,.picbtn,.card,.letter,.word,.ropt)::before{content:"";position:absolute;top:-4px;left:-4px;right:-12px;bottom:-12px;border-radius:inherit}
+
+/* colecciones nuevas */
+.colnews{margin-top:8px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;font-weight:800;font-size:15px}
+.newtag{background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;font-size:13px;margin-left:4px}
+.colgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.colst{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:4px;text-align:center;font-family:inherit;color:var(--ink)}
+.colst img{width:100%;max-width:110px;aspect-ratio:1/1;object-fit:contain;filter:brightness(0) opacity(.13)}
+.colst.on img{filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35));transition:transform .15s}
+.colst.on:hover img{transform:scale(1.08) rotate(-3deg)}
+.colst b{font-size:14px;font-weight:900;line-height:1.1}
+.colst span{font-size:12px;font-weight:700;color:#666;line-height:1.1}

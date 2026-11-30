@@ -25,7 +25,7 @@ const S = {
        youGot:n=>`You got ${n} ⭐`, newSticker:"¡Nueva pegatina! New sticker!", again:"🔁 Otra vez", menu:"🏠 Menu",
        album:"📒 My album", seeAlbum:"Open my album 📒", title:"Your title", ach:"🏅 Achievements", rare:"✨ Rare stickers", gold:"🥇 Gold stickers", legend:"👑 Legendary", common:"⭐ Common stickers",
        goldHow:"Play a perfect game (no mistakes) in a unit to get its gold sticker.", soon:"Coming soon", newAch:"New achievement!", newGold:"New gold sticker!",
-       showTeacher:"Complete the album and show it to your teacher 😉", next:"next title at", maxTitle:"Top title!",
+       showTeacher:"Complete the album and show it to your teacher 😉", colNew:"New stickers", colFrom:"from", colHow:"a new one every 10 ⭐", colNum:"stickers", next:"next title at", maxTitle:"Top title!",
        escape:"Escape room: present, ser/estar/tener/ir, future, perfect, gerund", hello:"¡Hola! I'm %N, Fresca's friend. Choose a unit!", pick:"¡Vamos! Pick a topic and a game.",
        footer:"No accounts, no personal data. Your stars are saved only on this computer.",
        g:{ match:["Match it","Pair the Spanish word with its meaning","Click a meaning, then the Spanish word"],
@@ -45,7 +45,7 @@ const S = {
        youGot:n=>`Du fick ${n} ⭐`, newSticker:"¡Nueva pegatina! Nytt klistermärke!", again:"🔁 Otra vez", menu:"🏠 Meny",
        album:"📒 Mitt album", seeAlbum:"Öppna mitt album 📒", title:"Din titel", ach:"🏅 Prestationer", rare:"✨ Sällsynta klistermärken", gold:"🥇 Guldklistermärken", legend:"👑 Legendariska", common:"⭐ Vanliga klistermärken",
        goldHow:"Spela en perfekt omgång (inga fel) i ett tema för att få dess guldklistermärke.", soon:"Kommer snart", newAch:"Ny prestation!", newGold:"Nytt guldklistermärke!",
-       showTeacher:"Fyll albumet och visa det för din lärare 😉", next:"nästa titel vid", maxTitle:"Högsta titeln!",
+       showTeacher:"Fyll albumet och visa det för din lärare 😉", colNew:"Nya klistermärken", colFrom:"från", colHow:"ett nytt var 10:e ⭐", colNum:"klistermärken", next:"nästa titel vid", maxTitle:"Högsta titeln!",
        escape:"Escape room: presens, ser/estar/tener/ir, futurum, perfekt, gerundium", hello:"¡Hola! Jag heter %N och är Frescas kompis. Välj ett tema!", pick:"¡Vamos! Välj ett område och ett spel.",
        footer:"Inga konton, inga personuppgifter. Dina stjärnor sparas bara på den här datorn.",
        g:{ match:["Para ihop","Para ihop det spanska ordet med betydelsen","Klicka på en betydelse och sedan på det spanska ordet"],
@@ -96,7 +96,20 @@ function pickVoice(){ try{ const v = speechSynthesis.getVoices(); voice = v.find
 try{ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }catch(e){}
 const canSpeak = (()=>{ try{ return "speechSynthesis" in window; }catch(e){ return false; } })();
 function say(text){ try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/ ([.?!])/g,"$1").replace("…","")); u.lang="es-ES"; u.rate=.8; if(voice) u.voice=voice; speechSynthesis.speak(u); }catch(e){} }
-function addStar(){ const b = Math.floor(state.stars/PER); state.stars++; save(); const el=document.getElementById("starCount"); if(el) el.textContent=state.stars; const a = Math.floor(state.stars/PER); return a > b && a <= STICKERS.length; }
+var addStar = function(){ const b = Math.floor(state.stars/PER); state.stars++; save(); const el=document.getElementById("starCount"); if(el) el.textContent=state.stars; const a = Math.floor(state.stars/PER); return a > b && a <= STICKERS.length; };
+/* ---------- colecciones nuevas (engine/colecciones.js) ---------- */
+const hoy = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const COLS = () => (window.COLECCIONES||[]).filter(c=>c.desde<=hoy());
+const SOON = () => (window.COLECCIONES||[]).filter(c=>c.desde>hoy());
+if(!state.col) state.col={};
+COLS().forEach(c=>{ if(state.col[c.id]===undefined){ state.col[c.id]=state.stars; save(); } });
+const colN = c => Math.max(0, Math.min(c.items.length, Math.floor((state.stars - (state.col[c.id]??state.stars))/PER)));
+const isNewCol = c => (Date.now()-new Date(c.desde+"T00:00:00").getTime()) < 14*864e5;
+const colImg = (c,i) => `${IMG}pegatinas/${c.carpeta}/${c.items[i][0]}.webp`;
+const colGloss = it => L==="sv"?it[2]:it[3];
+let colFresh = [];
+const _addStar = addStar;
+addStar = function(){ const before = COLS().map(colN); const r=_addStar(); COLS().forEach((c,i)=>{ const n=colN(c); if(n>before[i]) colFresh.push([c,n-1]); }); return r; };
 const starsHTML = () => `<div class="stars">⭐ <span id="starCount">${state.stars}</span></div>`;
 
 /* ---------- album: achievements, rare, gold, legendary ---------- */
@@ -129,7 +142,8 @@ function albumSummary(){
   const ti=titleInfo(), unlocked=Math.min(STICKERS.length, Math.floor(state.stars/PER)), us=groupUnits();
   const nRare=RARES.filter(a=>state.ach[a.id]).length, nGold=us.filter(u=>state.gold[u]).length;
   return `<div class="panel albumsum"><div><p class="label">${S.album}</p><div class="ttl">${ti.name}</div>
-     <div class="counts"><span>⭐ ${unlocked}/${STICKERS.length}</span><span>✨ ${nRare}/${RARES.length}</span><span>🥇 ${nGold}/${us.length}</span><span>👑 ${Object.keys(LEGEND).filter(k=>state.ach[k]).length}/8</span></div></div>
+     <div class="counts"><span>⭐ ${unlocked}/${STICKERS.length}</span><span>✨ ${nRare}/${RARES.length}</span><span>🥇 ${nGold}/${us.length}</span><span>👑 ${Object.keys(LEGEND).filter(k=>state.ach[k]).length}/8</span>${COLS().map(c=>`<span>${c.ico} ${colN(c)}/${c.items.length}</span>`).join("")}</div>
+     ${COLS().some(isNewCol)||SOON().length?`<div class="colnews">✨ ${S.colNew}: ${COLS().filter(isNewCol).map(c=>`<b>${c.ico} ${esc(tr(c.nombre)||c.nombre.es)}</b>`).join(" · ")}${SOON().map(c=>` · ${c.ico} ${esc(tr(c.nombre)||c.nombre.es)} ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)}`).join("")}</div>`:""}</div>
      <button class="next" id="toAlbum">${S.seeAlbum}</button></div>`;
 }
 function album(){
@@ -141,6 +155,9 @@ function album(){
   <div class="panel titlebox">${guide()}<div><span class="sub">${S.title}</span><div class="ttl">${ti.name}</div>
     <span class="sub">${ti.next?`${S.next} ${ti.next[0]} ⭐ → ${ti.next[1]}`:S.maxTitle}</span></div></div>
   ${isPro()?`<div class="panel" style="background:#141414;color:#39ff88;text-align:center"><p class="label" style="color:#39ff88">🕶️ ${L==="sv"?"Hemligt klistermärke":"Secret sticker"}</p><div class="probadge"><img src="${IMG}pj/fresca_icon.webp" alt=""><b>PRO</b></div><p style="font-weight:800">${L==="sv"?"Du hittade den hemliga dörren!":"You found the secret door!"}</p></div>`:""}
+  ${COLS().map(c=>{ const n=colN(c); return `<div class="panel"><p class="label">${c.ico} ${esc(c.nombre.es)}${isNewCol(c)?' <span class="newtag">NEW</span>':''} <span class="sub">${n}/${c.items.length} · ${S.colHow}</span></p>
+    <div class="colgrid">${c.items.map((it,i)=>i<n?`<button class="colst on" data-say="${esc(it[1])}"><img src="${colImg(c,i)}" alt="${esc(it[1])}" loading="lazy"><b>${esc(it[1])}</b><span>${esc(colGloss(it))}</span></button>`:`<div class="colst"><img src="${colImg(c,i)}" alt="" loading="lazy"><b>?</b></div>`).join("")}</div></div>`; }).join("")}
+  ${SOON().map(c=>`<div class="panel" style="text-align:center"><p class="label">${c.ico} ${esc(c.nombre.es)}</p><p style="font-weight:900;font-size:20px">🔒 ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)} · ${c.items.length} ${S.colNum}</p></div>`).join("")}
   <div class="panel"><p class="label">${S.ach}</p><div class="achs">${ACH.map(a=>`<div class="achv ${state.ach[a.id]?"on":""}"><span class="ai">${a.ico}</span><b>${a.n[L]}</b><span>${a.d[L]}</span>${a.rare?`<i>✨</i>`:""}</div>`).join("")}</div></div>
   <div class="panel"><p class="label">${S.rare}</p><div class="rares">${RARES.map(a=>`<div class="rarest ${state.ach[a.id]?"on":""}"><img src="${IMG}${a.rare}.webp" alt=""><span>${state.ach[a.id]?"":a.ico+" "+a.n[L]}</span></div>`).join("")}</div></div>
   <div class="panel"><p class="label">${S.gold}</p><p class="note" style="margin-top:0">${S.goldHow}</p><div class="golds">${us.map(id=>`<div class="goldcell">${goldBadge(UNITS[id], state.gold[id], true)}<span>${esc(UNITS[id].title)}</span></div>`).join("")}</div></div>
@@ -150,6 +167,7 @@ function album(){
     <div class="shelf">${STICKERS.map((s,i)=>`<span class="${i<unlocked?'':'locked'}">${s}</span>`).join("")}</div></div>
   <footer>${S.showTeacher}</footer>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
+  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
 }
 
 /* ---------- group home: list of units ---------- */
@@ -221,15 +239,17 @@ function finish(again, earned, newSticker, total){
   <div class="stage end"><img src="${IMG}chao.webp" style="width:min(320px,75%);transform:rotate(-3deg)" alt="¡Chao pescao!"><br>${guide()}<h2 class="outline">${rnd(PRAISE)}</h2>
     <div style="font-size:24px;font-weight:800">${S.youGot(earned)}</div>
     ${st?`<div class="newsticker">${S.newSticker}<span>${st}</span></div>`:""}
+    ${colFresh.map(([c,i])=>`<div class="newsticker">${c.ico} ${S.newSticker}<span><img src="${colImg(c,i)}" alt="" style="width:120px;vertical-align:middle"> <b>${esc(c.items[i][1])}</b></span></div>`).join("")}
     ${newGold?`<div class="newsticker gold">${S.newGold}<span>${goldBadge(U,true,true)}</span></div>`:""}
     ${fresh.map(a=>`<div class="newsticker">${S.newAch} ${a.ico} <b>${a.n[L]}</b><span>${a.rare?`<img src="${IMG}${a.rare}.webp" alt="" style="width:150px">`:""}${LEGEND[a.id]?`<img src="${IMG}pj/${LEGEND[a.id]}_card.webp" alt="" style="width:120px;margin-left:8px">`:""}</span></div>`).join("")}
     <div class="opts" style="margin-top:22px"><button class="next" id="again">${S.again}</button>
-    <button class="next" id="tomenu" style="background:var(--green)">${S.menu}</button>${(fresh.length||newGold)?`<button class="next" id="toAlb" style="background:var(--lime)">${S.album}</button>`:""}</div></div>`;
+    <button class="next" id="tomenu" style="background:var(--green)">${S.menu}</button>${(fresh.length||newGold||colFresh.length)?`<button class="next" id="toAlb" style="background:var(--lime)">${S.album}</button>`:""}</div></div>`;
   const ta=document.getElementById("toAlb"); if(ta) ta.onclick=()=>{ location.hash="album"; };
   document.getElementById("back").onclick = unitMenu;
   document.getElementById("tomenu").onclick = unitMenu;
   document.getElementById("again").onclick = again;
-  say(fresh.length||newGold ? "¡Qué fuerte! ¡Nueva pegatina!" : st ? "¡Nueva pegatina! ¡Chao pescao!" : "¡Muy bien! ¡Chao pescao!");
+  const hadCol=colFresh.length; colFresh=[];
+  say(fresh.length||newGold||hadCol ? "¡Qué fuerte! ¡Nueva pegatina!" : st ? "¡Nueva pegatina! ¡Chao pescao!" : "¡Muy bien! ¡Chao pescao!");
 }
 function confetti(){ const e=["⭐","🎉","✨","🌟","🎊"]; for(let i=0;i<26;i++){ const s=document.createElement("div"); s.className="confetti"; s.textContent=rnd(e); s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(1.6+Math.random()*1.8)+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),3600); } }
 function run(id, again, qs, renderQ){
@@ -374,4 +394,5 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 route();
+if(location.search.includes("aj-test")) window.__aj={addStar:()=>addStar(), finish:(...a)=>finish(...a)};
 })();
