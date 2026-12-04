@@ -240,3 +240,6 @@ footer{margin-top:26px;color:var(--soft);font-size:14px;font-weight:700}
 .snkpad button{background:#fff;border:3px solid var(--ink);border-radius:14px;font-size:24px;box-shadow:3px 3px 0 var(--ink);touch-action:manipulation}
 .snkpad button[data-d=u]{grid-column:2}.snkpad button[data-d=l]{grid-column:1;grid-row:2}.snkpad button[data-d=d]{grid-column:2;grid-row:2}.snkpad button[data-d=r]{grid-column:3;grid-row:2}
 @media (hover:hover) and (pointer:fine){.snkpad{display:none}}
+.snkq #sq{font-size:34px;font-weight:900;color:var(--pink);flex:1;line-height:1.1}
+.snksay{background:var(--lime);border:3px solid var(--ink);border-radius:50%;width:48px;height:48px;font-size:22px;box-shadow:3px 3px 0 var(--ink);flex:none}
+.snkmsg span{display:flex;align-items:center;gap:8px}
