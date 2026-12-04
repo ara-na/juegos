@@ -146,7 +146,7 @@ function albumSummary(){
      ${COLS().some(isNewCol)||SOON().length?`<div class="colnews">✨ ${S.colNew}: ${COLS().filter(isNewCol).map(c=>`<b>${c.ico} ${esc(tr(c.nombre)||c.nombre.es)}</b>`).join(" · ")}${SOON().map(c=>` · ${c.ico} ${esc(tr(c.nombre)||c.nombre.es)} ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)}`).join("")}</div>`:""}</div>
      <button class="next" id="toAlbum">${S.seeAlbum}</button></div>`;
 }
-function album(){
+function album(){ document.body.classList.remove("arc");
   checkAch();
   const ti=titleInfo(), unlocked=Math.min(STICKERS.length, Math.floor(state.stars/PER)), us=groupUnits();
   app.innerHTML = `
@@ -171,7 +171,7 @@ function album(){
 }
 
 /* ---------- group home: list of units ---------- */
-function home(){
+function home(){ document.body.classList.remove("arc");
   U = null; if(location.hash) history.replaceState(null,"",location.pathname);
   const unlocked = Math.min(STICKERS.length, Math.floor(state.stars/PER));
   const units = G.units.filter(id=>window.UNITS[id]);
@@ -200,7 +200,7 @@ const ACTS = [
   {id:"gap", ico:"✍️", col:"var(--orange)", need:"gaps"}, {id:"qa", ico:"💬", col:"var(--red)", need:"qa", min:3},
   {id:"read", ico:"📖", col:"var(--cyan)", need:"readings"}
 ];
-function unitMenu(){
+function unitMenu(){ document.body.classList.remove("arc");
   const cur = state.topics[U.id] || Object.keys(U.topics)[0];
   const acts = ACTS.filter(a=>!a.need || (U[a.need] && U[a.need].length >= (a.min||1)));
   app.innerHTML = `
@@ -218,7 +218,7 @@ function unitMenu(){
 }
 
 /* ---------- shell ---------- */
-function shell(id){
+function shell(id){ document.body.classList.remove("arc");
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">${S.back}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
   <div class="task outline">${S.g[id][0]}<span class="sub">${S.g[id][2]}</span></div>
@@ -406,7 +406,7 @@ function arcPool(){
   const list = t==="*" ? Object.values(u.topics).flatMap(x=>x.items) : u.topics[t].items;
   const seen = {}; return list.filter(it=>!seen[it[0]] && (seen[it[0]]=1));
 }
-function arcade(){
+function arcade(){ document.body.classList.add("arc");
   U = null; const uid = arcUnit(), u = window.UNITS[uid], t = state.arcT && u.topics[state.arcT] ? state.arcT : "*";
   const best = state.arc.best.snake || 0;
   app.innerHTML = `
@@ -427,7 +427,7 @@ function arcade(){
 }
 
 /* 🐍 La serpiente: a Spanish word appears, the snake eats the right picture. */
-function snake(){
+function snake(){ document.body.classList.add("arc");
   const pool = arcPool(); if(pool.length < 3) return;
   const ROUND = 15, narrow = innerWidth < 560, COLS_ = narrow ? 12 : 18, ROWS_ = narrow ? 14 : 12;
   app.innerHTML = `
@@ -453,7 +453,7 @@ function snake(){
   const key = p => JSON.stringify(p);
   const tokW = p => { if(p && p.t){ ctx.font = TFONT; return Math.min(COLS_, Math.ceil((ctx.measureText(tr(p.t)).width + 16)/cell)); } return 1; };
   function newQ(){
-    q = missQ.length && Math.random()<.5 ? missQ.shift() : (deck.length ? deck.pop() : (deck = shuffle(pool)).pop());
+    q = missQ.length && missQ[0].due <= done ? missQ.shift().it : (deck.length ? deck.pop() : (deck = shuffle(pool)).pop());
     const kind = p => typeof p==="string" ? "e" : Object.keys(p||{})[0];
     const others = shuffle(pool.filter(x=>x[0]!==q[0] && key(x[1])!==key(q[1]))).sort((a,b)=>(kind(a[1])!==kind(q[1]))-(kind(b[1])!==kind(q[1])));
     const opts = [q].concat(others.slice(0,2));
@@ -489,17 +489,17 @@ function snake(){
     tokens = []; done++;
     if(t.ok){ pts += 10; earned++; grow += 1; if(addStar()) sticker = true; hud();
       if(done >= ROUND) return end(); newQ(); }
-    else { missQ.push(q); hud(); const w = q;
+    else { missQ.push({it:q, due:done+3}); hud(); const w = q; reset();
       lose(`<span>✗ ${smallPic(t.pic)}</span><small>${AR.wrongW}</small><b>${esc(w[0])}</b><span>= ${smallPic(w[1])}</span>`); say(w[0]);
       if(!over){ if(done >= ROUND) return end(); newQ(); } }
   }
   function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
-  const INK = "#141414", SKIN = "#fff3d6", DOT = "#ff2fa0";
+  const INK = "#141414", SKIN = "#fff3d6", DOT = "#ff2fa0", NEON = "#33d4f2";
   function drawTok(t){
     const x = t.x*cell, y = t.y*cell, cx = x + t.w*cell/2, cy = y + cell/2, p = t.pic;
-    ctx.lineWidth = 2.5; ctx.strokeStyle = INK;
-    if(p && p.c){ ctx.beginPath(); ctx.arc(cx, cy, cell*.4, 0, 7); ctx.fillStyle = p.c; ctx.fill(); ctx.stroke(); return; }
-    rr(x+2, y+2, t.w*cell-4, cell-4, cell*.3); ctx.fillStyle = "#fff"; ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 3; ctx.strokeStyle = NEON; ctx.shadowColor = NEON; ctx.shadowBlur = 12;
+    if(p && p.c){ ctx.beginPath(); ctx.arc(cx, cy, cell*.4, 0, 7); ctx.fillStyle = p.c; ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0; return; }
+    rr(x+3, y+3, t.w*cell-6, cell-6, cell*.28); ctx.fillStyle = "#fff"; ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
     ctx.fillStyle = INK;
     if(typeof p === "string"){ ctx.font = `${Math.round(cell*.68)}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif`; ctx.fillText(p, cx, cy+cell*.04); }
     else if(p && p.n !== undefined){ ctx.font = `900 ${Math.round(cell*.6)}px Nunito, sans-serif`; ctx.fillStyle = DOT; ctx.fillText(p.n, cx, cy+1); }
@@ -522,16 +522,17 @@ function snake(){
   }
   function draw(now){
     const W = COLS_*cell, H = ROWS_*cell;
-    ctx.fillStyle = "#fff6b8"; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle = "rgba(20,20,20,.05)"; for(let x=0;x<COLS_;x++) for(let y=0;y<ROWS_;y++) if((x+y)%2) ctx.fillRect(x*cell,y*cell,cell,cell);
+    ctx.fillStyle = "#1b1140"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = "#21164d"; for(let x=0;x<COLS_;x++) for(let y=0;y<ROWS_;y++) if((x+y)%2) ctx.fillRect(x*cell,y*cell,cell,cell);
+    ctx.fillStyle = "rgba(51,212,242,.35)"; for(let x=1;x<COLS_;x++) for(let y=1;y<ROWS_;y++){ ctx.beginPath(); ctx.arc(x*cell, y*cell, 1.3, 0, 7); ctx.fill(); }
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     tokens.forEach(drawTok);
-    if(fish){ ctx.font = `${Math.round(cell*.85)}px system-ui`; ctx.globalAlpha = fish.ttl < 10 && Math.floor(now/200)%2 ? .35 : 1;
+    if(fish){ ctx.beginPath(); ctx.arc(fish.x*cell+cell/2, fish.y*cell+cell/2, cell*.48, 0, 7); ctx.fillStyle = `rgba(228,242,28,${.25+.15*Math.sin(now/150)})`; ctx.fill(); ctx.font = `${Math.round(cell*.85)}px system-ui`; ctx.globalAlpha = fish.ttl < 10 && Math.floor(now/200)%2 ? .35 : 1;
       ctx.fillText("🐟", fish.x*cell+cell/2, fish.y*cell+cell/2 + Math.sin(now/180)*cell*.06); ctx.globalAlpha = 1; }
     const f = running && !paused ? Math.min(1, (now - lastStep)/speed()) : 1;
     const {pts:P, runs} = bodyRuns(f);
     let total = 0; runs.forEach(r=>{ for(let i=0;i<r.length-1;i++) total += Math.hypot(r[i+1][0]-r[i][0], r[i+1][1]-r[i][1]); }); total = Math.max(total, 1);
-    stamp(runs, total, 2.5, INK); stamp(runs, total, 0, SKIN);
+    ctx.shadowColor = DOT; ctx.shadowBlur = 14; stamp(runs, total, 2.5, INK); ctx.shadowBlur = 0; stamp(runs, total, 0, SKIN);
     for(let i=1;i<P.length-1;i++){ const nx = P[i-1][1]-P[i+1][1], ny = P[i+1][0]-P[i-1][0], nl = Math.hypot(nx,ny) || 1, s = (i%2 ? 1 : -1)*cell*.08, r = cell*(.17 - .08*i/P.length);
       ctx.beginPath(); ctx.arc(P[i][0] + nx/nl*s, P[i][1] + ny/nl*s, r, 0, 7); ctx.fillStyle = DOT; ctx.fill(); }
     const [hx, hy] = P[0], dx = dir[0], dy = dir[1];
