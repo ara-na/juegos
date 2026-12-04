@@ -215,3 +215,28 @@ footer{margin-top:26px;color:var(--soft);font-size:14px;font-weight:700}
 .colst.on:hover img{transform:scale(1.08) rotate(-3deg)}
 .colst b{font-size:14px;font-weight:900;line-height:1.1}
 .colst span{font-size:12px;font-weight:700;color:#666;line-height:1.1}
+/* ---------- arcade ---------- */
+.unitcard.arcadecard{background:var(--ink);color:var(--lime);text-decoration:none;margin-bottom:18px;display:flex;position:relative}
+.unitcard.arcadecard span{color:#fff}
+.arcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-bottom:18px}
+.arcard{position:relative;background:var(--ink);color:var(--lime);border:var(--bd);box-shadow:var(--sh);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-weight:900}
+.arcard img{width:150px;transform:rotate(-4deg)}
+.arcard b{font-size:26px;font-family:'Luckiest Guy','Nunito',sans-serif;font-weight:400;letter-spacing:1px}
+.arcard span{color:#fff;font-size:16px}
+.arcard i{font-style:normal;background:var(--lime);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:15px}
+.arcard.soon{background:#fff;color:var(--ink);justify-content:center;opacity:.7;box-shadow:none;border-style:dashed}
+.arcard.soon span{color:var(--ink)}
+.snkhud{display:flex;align-items:center;gap:12px;margin:10px 0}
+.snkq{flex:1;background:#fff;border:var(--bd);border-radius:18px;padding:6px 14px;display:flex;align-items:center;gap:12px;min-height:76px;box-shadow:4px 4px 0 var(--ink)}
+.snkq small{font-weight:900;color:var(--soft);max-width:110px;line-height:1.1}
+.snkq .en{line-height:1.05}
+.snkst{display:flex;flex-direction:column;gap:4px;font-weight:900;font-size:19px;text-align:right}
+.snkwrap{position:relative;width:fit-content;margin:0 auto}
+.snkwrap canvas{border:var(--bd);border-radius:14px;box-shadow:var(--sh);touch-action:none;max-width:100%}
+.snkwrap canvas.shake{animation:shake .4s}
+.snkmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-weight:900;font-size:22px;background:rgba(255,255,255,.82);border-radius:14px;padding:16px;pointer-events:none}
+.snkmsg b{font-size:28px;color:var(--pink)}
+.snkpad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,54px);gap:8px;justify-content:center;margin:16px auto 4px}
+.snkpad button{background:#fff;border:3px solid var(--ink);border-radius:14px;font-size:24px;box-shadow:3px 3px 0 var(--ink);touch-action:manipulation}
+.snkpad button[data-d=u]{grid-column:2}.snkpad button[data-d=l]{grid-column:1;grid-row:2}.snkpad button[data-d=d]{grid-column:2;grid-row:2}.snkpad button[data-d=r]{grid-column:3;grid-row:2}
+@media (hover:hover) and (pointer:fine){.snkpad{display:none}}

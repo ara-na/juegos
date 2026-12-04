@@ -182,6 +182,7 @@ function home(){
   <div class="panel"><p class="label">${S.chooseUnit}</p>
     <div class="units">${units.map(id=>{const u=window.UNITS[id]; return `<button class="unitcard ${id===G.current?'now':''}" data-u="${id}">${id===G.current?`<i class="badge">${S.now}</i>`:""}<span class="ico">${u.icon}${state.gold[id]?` <i class="goldmini">🥇</i>`:""}</span>${G.labels&&G.labels[id]?`<i class="kap">${esc(G.labels[id])}</i>`:""}<b>${esc(u.title)}</b><span>${esc(tr(u.sub))}</span></button>`;}).join("")}</div>
   </div>
+  <a class="unitcard arcadecard" href="#arcade"><span class="ico">🕹️</span><b>Arcade</b><span>${L==="sv"?"Snabba spel med ordförrådet · 🐍 Ormen":"Fast games with the vocabulary · 🐍 The snake"}</span><i class="badge">NEW</i></a>
   <a class="unitcard" href="../verbos/?lang=${L}" style="background:var(--purple);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🔐</span><b>¡Escapa de los verbos!</b><span style="color:#fff">${S.escape}</span></a>
   <a class="unitcard" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}" style="background:var(--pink);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🎬</span><b>Mira y piensa</b><span style="color:#fff">${L==="sv"?"Korta videor på spanska med frågor":"Short videos in Spanish with questions"}</span></a>
   ${albumSummary()}
@@ -226,18 +227,19 @@ function shell(id){
   return document.getElementById("stage");
 }
 function setBar(d,t){ const i=app.querySelector(".bar i"); if(i) i.style.width = Math.round(d/t*100)+"%"; }
-function finish(again, earned, newSticker, total){
+function finish(again, earned, newSticker, total, menu, extra){
+  menu = menu || unitMenu;
   confetti();
   const perfect = total && earned>=total, newGold = perfect && !state.gold[U.id];
   if(perfect) state.gold[U.id]=true;
-  state.games++; state.played[U.id]=true;
+  state.games++; if(U) state.played[U.id]=true;
   const today=new Date().toISOString().slice(0,10); if(!state.days.includes(today)) state.days.push(today);
   save(); const fresh = checkAch();
   const st = newSticker ? STICKERS[Math.min(STICKERS.length, Math.floor(state.stars/PER))-1] : null;
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">${S.back}</button><div style="flex:1"></div>${starsHTML()}</div>
   <div class="stage end"><img src="${IMG}chao.webp" style="width:min(320px,75%);transform:rotate(-3deg)" alt="¡Chao pescao!"><br>${guide()}<h2 class="outline">${rnd(PRAISE)}</h2>
-    <div style="font-size:24px;font-weight:800">${S.youGot(earned)}</div>
+    <div style="font-size:24px;font-weight:800">${S.youGot(earned)}</div>${extra?`<div style="font-size:22px;font-weight:900;margin-top:6px">${extra}</div>`:""}
     ${st?`<div class="newsticker">${S.newSticker}<span>${st}</span></div>`:""}
     ${colFresh.map(([c,i])=>`<div class="newsticker">${c.ico} ${S.newSticker}<span><img src="${colImg(c,i)}" alt="" style="width:120px;vertical-align:middle"> <b>${esc(c.items[i][1])}</b></span></div>`).join("")}
     ${newGold?`<div class="newsticker gold">${S.newGold}<span>${goldBadge(U,true,true)}</span></div>`:""}
@@ -245,8 +247,8 @@ function finish(again, earned, newSticker, total){
     <div class="opts" style="margin-top:22px"><button class="next" id="again">${S.again}</button>
     <button class="next" id="tomenu" style="background:var(--green)">${S.menu}</button>${(fresh.length||newGold||colFresh.length)?`<button class="next" id="toAlb" style="background:var(--lime)">${S.album}</button>`:""}</div></div>`;
   const ta=document.getElementById("toAlb"); if(ta) ta.onclick=()=>{ location.hash="album"; };
-  document.getElementById("back").onclick = unitMenu;
-  document.getElementById("tomenu").onclick = unitMenu;
+  document.getElementById("back").onclick = menu;
+  document.getElementById("tomenu").onclick = menu;
   document.getElementById("again").onclick = again;
   const hadCol=colFresh.length; colFresh=[];
   say(fresh.length||newGold||hadCol ? "¡Qué fuerte! ¡Nueva pegatina!" : st ? "¡Nueva pegatina! ¡Chao pescao!" : "¡Muy bien! ¡Chao pescao!");
@@ -384,10 +386,151 @@ GAMES.read = function(){
   });
 };
 
+/* ---------- 🕹️ ARCADE: games for using vocabulary with rhythm ---------- */
+const AR = {
+  en:{ title:"Arcade", sub:"Play fast with the words you know", unit:"Vocabulary", all:"🎲 Everything", best:"Record",
+       snake:"The snake", snakeSub:"Eat the right word!", soon:"More games coming soon…",
+       start:"Press an arrow key (or swipe) to start", lives:"Lives", eat:"Eat the word that means:",
+       wrongW:"Oops! It was", howTo:"Arrow keys / WASD · swipe on a phone", fish:"A fish! Eat it for bonus points",
+       newBest:"New record!", by:"Snake inspired by Ben's sticker", learnFirst:"Tip: learn the words in the units first, then play here." },
+  sv:{ title:"Arcade", sub:"Spela snabbt med orden du kan", unit:"Ordförråd", all:"🎲 Allt", best:"Rekord",
+       snake:"Ormen", snakeSub:"Ät rätt ord!", soon:"Fler spel kommer snart…",
+       start:"Tryck på en piltangent (eller svep) för att börja", lives:"Liv", eat:"Ät ordet som betyder:",
+       wrongW:"Hoppsan! Det var", howTo:"Piltangenter / WASD · svep på mobilen", fish:"En fisk! Ät den för bonuspoäng",
+       newBest:"Nytt rekord!", by:"Ormen är inspirerad av Bens klistermärke", learnFirst:"Tips: lär dig orden i temana först, spela sedan här." }
+}[L];
+if(!state.arc) state.arc = {best:{}};
+const arcUnit = () => { const us = groupUnits(); return us.includes(state.arcU) ? state.arcU : (us.includes(G.current) ? G.current : us[0]); };
+function arcPool(){
+  const u = window.UNITS[arcUnit()], t = state.arcT && u.topics[state.arcT] ? state.arcT : "*";
+  const list = t==="*" ? Object.values(u.topics).flatMap(x=>x.items) : u.topics[t].items;
+  const seen = {}; return list.filter(it=>!seen[it[0]] && (seen[it[0]]=1));
+}
+function arcade(){
+  U = null; const uid = arcUnit(), u = window.UNITS[uid], t = state.arcT && u.topics[state.arcT] ? state.arcT : "*";
+  const best = state.arc.best.snake || 0;
+  app.innerHTML = `
+  <div class="topbar"><button class="back" id="toUnits">${S.units}</button><div style="flex:1"></div>${starsHTML()}</div>
+  <header><h1 class="outline"><span class="w2">🕹️ ${AR.title}</span><span class="sub">${esc(G.name)} · ${AR.sub}</span></h1></header>
+  <div class="panel"><p class="label">${AR.unit}</p>
+    <div class="topics">${groupUnits().map(id=>`<button class="topic ${id===uid?'on':''}" data-au="${id}">${window.UNITS[id].icon} ${esc(window.UNITS[id].title)}</button>`).join("")}</div>
+    <div class="topics" style="margin-top:12px">${[["*",AR.all]].concat(Object.entries(u.topics).map(([k,v])=>[k,v.icon+" "+tr(v.name)])).map(([k,n])=>`<button class="topic ${k===t?'on':''}" data-at="${k}" style="font-size:15px;padding:6px 13px">${esc(n)}</button>`).join("")}</div>
+    <p class="note">${AR.learnFirst}</p></div>
+  <div class="arcgrid">
+    <button class="arcard" id="goSnake"><img src="${IMG}concurso/chaopescao.webp" alt=""><b>🐍 ${AR.snake}</b><span>${AR.snakeSub}</span><i>🏆 ${AR.best}: ${best}</i></button>
+    <div class="arcard soon"><b>🔜</b><span>${AR.soon}</span></div>
+  </div>`;
+  document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
+  app.querySelectorAll("[data-au]").forEach(b=>b.onclick=()=>{ state.arcU=b.dataset.au; state.arcT="*"; save(); arcade(); });
+  app.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{ state.arcT=b.dataset.at; save(); arcade(); });
+  document.getElementById("goSnake").onclick = snake;
+}
+
+/* 🐍 La serpiente: a picture/meaning appears, the snake eats the Spanish word. */
+function snake(){
+  const pool = arcPool(); if(pool.length < 3) return;
+  const ROUND = 15, narrow = innerWidth < 560, COLS_ = narrow ? 12 : 18, ROWS_ = narrow ? 14 : 12;
+  app.innerHTML = `
+  <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
+  <div class="snkhud"><div class="snkq"><small>${AR.eat}</small><div id="sq"></div></div>
+    <div class="snkst"><span id="slives"></span><span>🏆 <b id="spts">0</b></span></div></div>
+  <div class="snkwrap"><canvas id="cv"></canvas><div class="snkmsg" id="smsg">${AR.start}</div></div>
+  <div class="snkpad"><button data-d="u">▲</button><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div>
+  <p class="note" style="text-align:center">${AR.howTo} · 🐍 ${AR.by}</p>`;
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d"), wrap = cv.parentElement;
+  const cell = Math.floor(Math.min(app.clientWidth, 760) / COLS_), dpr = window.devicePixelRatio || 1;
+  cv.width = COLS_*cell*dpr; cv.height = ROWS_*cell*dpr; cv.style.width = COLS_*cell+"px"; cv.style.height = ROWS_*cell+"px";
+  ctx.scale(dpr, dpr);
+  const FONT = `800 ${Math.max(12, Math.round(cell*.62))}px Nunito, system-ui, sans-serif`;
+  let snk, dir, nextDir, grow, tokens = [], fish = null, q = null, lives = 3, pts = 0, done = 0, earned = 0, sticker = false;
+  let timer = null, running = false, paused = true, over = false, missQ = [], deck = shuffle(pool);
+  const reset = () => { const y = Math.floor(ROWS_/2); snk = [[3,y],[2,y],[1,y]]; dir = nextDir = [1,0]; grow = 0; };
+  const occupied = (x,y) => snk.some(s=>s[0]===x&&s[1]===y) || tokens.some(t=>y===t.y && x>=t.x && x<t.x+t.w) || (fish && fish.x===x && fish.y===y);
+  const near = (x,y) => Math.abs(x-snk[0][0]) + Math.abs(y-snk[0][1]) < 4;
+  function place(w){ for(let k=0;k<300;k++){ const x = Math.floor(Math.random()*(COLS_-w+1)), y = Math.floor(Math.random()*ROWS_);
+      let ok = true; for(let i=-1;i<=w && ok;i++) for(let j=-1;j<=1 && ok;j++) if(occupied(x+i,y+j) || near(x+i,y+j)) ok = false;
+      if(ok) return [x,y]; } return null; }
+  ctx.font = FONT;
+  function newQ(){
+    q = missQ.length && Math.random()<.5 ? missQ.shift() : (deck.length ? deck.pop() : (deck = shuffle(pool)).pop());
+    const opts = [q].concat(shuffle(pool.filter(x=>x[0]!==q[0])).slice(0,2));
+    tokens = [];
+    shuffle(opts).forEach(o=>{ const w = Math.min(COLS_, Math.ceil((ctx.measureText(o[0]).width + 14)/cell)); const p = place(w); if(p) tokens.push({word:o[0], x:p[0], y:p[1], w, ok:o===q}); });
+    if(!tokens.some(t=>t.ok)) { tokens = []; return newQ(); }
+    document.getElementById("sq").innerHTML = typeof q[1]==="string" ? `<span style="font-size:56px;line-height:1">${q[1]}</span>` : picHTML(q[1], 56);
+    if(done >= 3 && !fish && Math.random() < .3){ const p = place(1); if(p) fish = {x:p[0], y:p[1], ttl:45}; }
+  }
+  function hud(){ document.getElementById("slives").innerHTML = "❤️".repeat(lives) + "🖤".repeat(3-lives); document.getElementById("spts").textContent = pts;
+    const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
+  function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
+  function hold(ms, then){ running = false; setTimeout(()=>{ if(over) return; running = true; then && then(); }, ms); }
+  const speed = () => Math.max(120, 230 - done*7);
+  function loop(){ clearTimeout(timer); if(over) return; if(running && !paused) step(); draw(); timer = setTimeout(loop, speed()); }
+  function lose(text){
+    lives--; hud(); cv.classList.add("shake"); setTimeout(()=>cv.classList.remove("shake"), 400);
+    if(lives <= 0){ msg(text, 0); return end(); }
+    msg(text, 1500); hold(1500);
+  }
+  function step(){
+    dir = nextDir;
+    const h = [(snk[0][0]+dir[0]+COLS_)%COLS_, (snk[0][1]+dir[1]+ROWS_)%ROWS_];
+    if(snk.slice(0, snk.length-1).some(s=>s[0]===h[0]&&s[1]===h[1])){ reset(); lose("💥"); return; }
+    snk.unshift(h); if(grow > 0) grow--; else snk.pop();
+    if(fish){ if(fish.x===h[0] && fish.y===h[1]){ fish = null; pts += 5; grow += 2; hud(); say("¡Chao pescao!");
+        msg(`<img src="${IMG}concurso/chaopescao.webp" alt="¡Chao pescao!" style="width:min(240px,60%)"><b style="font-size:26px">+5</b>`, 1400); hold(1400); return; }
+      if(--fish.ttl <= 0) fish = null; }
+    const t = tokens.find(t=>h[1]===t.y && h[0]>=t.x && h[0]<t.x+t.w);
+    if(!t) return;
+    tokens = []; done++;
+    if(t.ok){ pts += 10; earned++; grow += 1; if(addStar()) sticker = true; say(q[0]); praise({set textContent(v){}}); hud();
+      if(done >= ROUND) return end(); newQ(); }
+    else { missQ.push(q); say(q[0]); hud(); lose(`✗ ${esc(t.word)}<br><small>${AR.wrongW}</small><b>${esc(q[0])}</b>`); if(!over){ if(done >= ROUND) return end(); newQ(); } }
+  }
+  function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  function draw(){
+    const W = COLS_*cell, H = ROWS_*cell;
+    ctx.fillStyle = "#fff6b8"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = "rgba(20,20,20,.06)"; for(let x=0;x<COLS_;x++) for(let y=0;y<ROWS_;y++) if((x+y)%2) ctx.fillRect(x*cell,y*cell,cell,cell);
+    ctx.font = FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    tokens.forEach(t=>{ rr(t.x*cell+2, t.y*cell+2, t.w*cell-4, cell-4, cell*.4); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = "#141414"; ctx.stroke();
+      ctx.fillStyle = "#141414"; ctx.fillText(t.word, t.x*cell + t.w*cell/2, t.y*cell + cell/2 + 1); });
+    if(fish){ ctx.font = `${Math.round(cell*.85)}px system-ui`; ctx.globalAlpha = fish.ttl < 10 && fish.ttl%2 ? .35 : 1; ctx.fillText("🐟", fish.x*cell+cell/2, fish.y*cell+cell/2+1); ctx.globalAlpha = 1; }
+    for(let i=snk.length-1;i>=0;i--){ const [x,y] = snk[i], head = i===0, p = head ? 0 : cell*.08;
+      rr(x*cell+p, y*cell+p, cell-2*p, cell-2*p, cell*.45); ctx.fillStyle = "#fff3d6"; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = "#141414"; ctx.stroke();
+      if(!head){ ctx.beginPath(); ctx.arc(x*cell+cell/2, y*cell+cell/2, cell*.22, 0, 7); ctx.fillStyle = "#ff2fa0"; ctx.fill(); }
+      else { const ex = x*cell+cell/2 + dir[0]*cell*.18, ey = y*cell+cell/2 + dir[1]*cell*.18;
+        [[-1,1],[1,-1]].forEach(([a,b])=>{ const ox = dir[1]*a*cell*.18, oy = dir[0]*b*cell*.18; ctx.beginPath(); ctx.arc(ex+ox, ey+oy, cell*.12, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.beginPath(); ctx.arc(ex+ox+dir[0]*cell*.04, ey+oy+dir[1]*cell*.04, cell*.06, 0, 7); ctx.fillStyle = "#141414"; ctx.fill(); }); } }
+  }
+  function turn(d){ const m = {u:[0,-1], d:[0,1], l:[-1,0], r:[1,0]}[d]; if(!m || over) return;
+    if(m[0] === -dir[0] && m[1] === -dir[1]) return; nextDir = m;
+    if(paused){ paused = false; running = true; document.getElementById("smsg").style.display = "none"; } }
+  const KEYS = {ArrowUp:"u", ArrowDown:"d", ArrowLeft:"l", ArrowRight:"r", w:"u", s:"d", a:"l", d:"r", W:"u", S:"d", A:"l", D:"r"};
+  const onKey = e => { if(!document.body.contains(cv)) return document.removeEventListener("keydown", onKey); const d = KEYS[e.key]; if(d){ e.preventDefault(); turn(d); } };
+  document.addEventListener("keydown", onKey);
+  let t0 = null;
+  cv.addEventListener("touchstart", e=>{ t0 = [e.touches[0].clientX, e.touches[0].clientY]; }, {passive:true});
+  cv.addEventListener("touchmove", e=>e.preventDefault(), {passive:false});
+  cv.addEventListener("touchend", e=>{ if(!t0) return; const dx = e.changedTouches[0].clientX - t0[0], dy = e.changedTouches[0].clientY - t0[1]; t0 = null;
+    if(Math.max(Math.abs(dx), Math.abs(dy)) < 18) return; turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "r" : "l") : (dy > 0 ? "d" : "u")); });
+  app.querySelectorAll(".snkpad button").forEach(b=>b.onpointerdown = e=>{ e.preventDefault(); turn(b.dataset.d); });
+  const onVis = () => { if(document.hidden && !over && !paused){ paused = true; msg(AR.start, 0); } };
+  document.addEventListener("visibilitychange", onVis);
+  const stop = () => { over = true; clearTimeout(timer); document.removeEventListener("keydown", onKey); document.removeEventListener("visibilitychange", onVis); };
+  function end(){
+    stop(); const rec = pts > (state.arc.best.snake || 0); if(rec){ state.arc.best.snake = pts; save(); }
+    setTimeout(()=>finish(snake, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.snake}`), 1200);
+  }
+  document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
+  if(location.search.includes("aj-test")) window.__snk = ()=>({tokens, snk, fish, dir, over, running, paused, C:COLS_, R:ROWS_});
+  reset(); newQ(); hud(); draw(); loop();
+}
+
 /* ---------- routing: #unit-id opens a unit directly (good for QR codes) ---------- */
 function route(){
   const id = location.hash.slice(1);
   if(id==="album"){ U=null; album(); window.scrollTo(0,0); return; }
+  if(id==="arcade"){ arcade(); window.scrollTo(0,0); return; }
   if(id && window.UNITS[id] && G.units.includes(id)){ U = window.UNITS[id]; if(!U.topics[state.topics[U.id]]) state.topics[U.id] = Object.keys(U.topics)[0]; unitMenu(); }
   else home();
   window.scrollTo(0,0);
