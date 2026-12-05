@@ -182,7 +182,7 @@ function home(){ document.body.classList.remove("arc");
   <div class="panel"><p class="label">${S.chooseUnit}</p>
     <div class="units">${units.map(id=>{const u=window.UNITS[id]; return `<button class="unitcard ${id===G.current?'now':''}" data-u="${id}">${id===G.current?`<i class="badge">${S.now}</i>`:""}<span class="ico">${u.icon}${state.gold[id]?` <i class="goldmini">🥇</i>`:""}</span>${G.labels&&G.labels[id]?`<i class="kap">${esc(G.labels[id])}</i>`:""}<b>${esc(u.title)}</b><span>${esc(tr(u.sub))}</span></button>`;}).join("")}</div>
   </div>
-  <a class="unitcard arcadecard" href="#arcade"><span class="ico">🕹️</span><b>Arcade</b><span>${L==="sv"?"Snabba spel med ordförrådet · 🐍 Ormen":"Fast games with the vocabulary · 🐍 The snake"}</span><i class="badge">NEW</i></a>
+  <a class="unitcard arcadecard" href="#arcade"><span class="ico">🕹️</span><b>Arcade</b><span>${L==="sv"?"Snabba spel med ordförrådet · 🐍 Ormen · 🔨 Mullvadsjakten":"Fast games with the vocabulary · 🐍 The snake · 🔨 Whack-a-mole"}</span><i class="badge">NEW</i></a>
   <a class="unitcard" href="../verbos/?lang=${L}" style="background:var(--purple);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🔐</span><b>¡Escapa de los verbos!</b><span style="color:#fff">${S.escape}</span></a>
   <a class="unitcard" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}" style="background:var(--pink);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🎬</span><b>Mira y piensa</b><span style="color:#fff">${L==="sv"?"Korta videor på spanska med frågor":"Short videos in Spanish with questions"}</span></a>
   ${albumSummary()}
@@ -389,12 +389,12 @@ GAMES.read = function(){
 /* ---------- 🕹️ ARCADE: games for using vocabulary with rhythm ---------- */
 const AR = {
   en:{ title:"Arcade", sub:"Play fast with the words you know", unit:"Vocabulary", all:"🎲 Everything", best:"Record",
-       snake:"The snake", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
+       snake:"The snake", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
        start:"Press an arrow key (or swipe) to start", lives:"Lives", eat:"Find and eat:",
        wrongW:"Oops! The right one:", howTo:"Arrow keys / WASD · swipe on a phone", fish:"A fish! Eat it for bonus points",
        newBest:"New record!", by:"Snake inspired by Ben's sticker", learnFirst:"Tip: learn the words in the units first, then play here." },
   sv:{ title:"Arcade", sub:"Spela snabbt med orden du kan", unit:"Ordförråd", all:"🎲 Allt", best:"Rekord",
-       snake:"Ormen", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
+       snake:"Ormen", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
        start:"Tryck på en piltangent (eller svep) för att börja", lives:"Liv", eat:"Hitta och ät:",
        wrongW:"Hoppsan! Rätt svar:", howTo:"Piltangenter / WASD · svep på mobilen", fish:"En fisk! Ät den för bonuspoäng",
        newBest:"Nytt rekord!", by:"Ormen är inspirerad av Bens klistermärke", learnFirst:"Tips: lär dig orden i temana först, spela sedan här." }
@@ -418,12 +418,14 @@ function arcade(){ document.body.classList.add("arc");
     <p class="note">${AR.learnFirst}</p></div>
   <div class="arcgrid">
     <button class="arcard" id="goSnake"><img src="${IMG}concurso/chaopescao.webp" alt=""><b>🐍 ${AR.snake}</b><span>${AR.snakeSub}</span><i>🏆 ${AR.best}: ${best}</i></button>
+    <button class="arcard" id="goTopos"><span class="tpico">${MOLE}</span><b>🔨 ${AR.topos}</b><span>${AR.toposSub}</span><i>🏆 ${AR.best}: ${state.arc.best.topos||0}</i></button>
     <div class="arcard soon"><b>🔜</b><span>${AR.soon}</span></div>
   </div>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
   app.querySelectorAll("[data-au]").forEach(b=>b.onclick=()=>{ state.arcU=b.dataset.au; state.arcT="*"; save(); arcade(); });
   app.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{ state.arcT=b.dataset.at; save(); arcade(); });
   document.getElementById("goSnake").onclick = snake;
+  document.getElementById("goTopos").onclick = topos;
 }
 
 /* 🐍 La serpiente: a Spanish word appears, the snake eats the right picture. */
@@ -569,6 +571,92 @@ function snake(){ document.body.classList.add("arc");
   document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
   if(location.search.includes("aj-test")) window.__snk = ()=>({tokens, snk, fish, dir, over, running, paused, C:COLS_, R:ROWS_});
   reset(); newQ(); hud(); loop(); requestAnimationFrame(frame);
+}
+
+
+/* 🔨 Caza topos: a Spanish word is heard/shown, moles pop up holding pictures, bonk the right one. */
+const MOLE = `<svg viewBox="0 0 100 90" class="mole" aria-hidden="true"><path d="M12 90 C10 40 28 8 50 8 C72 8 90 40 88 90Z" fill="#9a6440" stroke="#141414" stroke-width="4"/><path d="M30 90 C30 62 38 46 50 46 C62 46 70 62 70 90Z" fill="#e8b98c"/><g class="eyes"><circle cx="38" cy="34" r="6" fill="#141414"/><circle cx="62" cy="34" r="6" fill="#141414"/><circle cx="40" cy="32" r="2" fill="#fff"/><circle cx="64" cy="32" r="2" fill="#fff"/></g><g class="ko" style="display:none" stroke="#141414" stroke-width="4" stroke-linecap="round"><path d="M33 29l10 10M43 29l-10 10M57 29l10 10M67 29l-10 10"/></g><ellipse cx="50" cy="46" rx="9" ry="6.5" fill="#ff2fa0" stroke="#141414" stroke-width="3"/><rect x="45" y="53" width="10" height="8" rx="2" fill="#fff" stroke="#141414" stroke-width="2.5"/><line x1="50" y1="53" x2="50" y2="61" stroke="#141414" stroke-width="2"/></svg>`;
+function signHTML(p){
+  if(typeof p === "string") return `<span class="tpemo">${p}</span>`;
+  if(p.c) return `<span class="tpcol" style="background:${p.c}"></span>`;
+  if(p.n !== undefined) return `<span class="tpnum">${p.n}</span>`;
+  return `<span class="tptxt">${esc(tr(p.t))}</span>`;
+}
+function topos(){ document.body.classList.add("arc");
+  const pool = arcPool(); if(pool.length < 3) return;
+  const ROUND = 15, key = p => JSON.stringify(p), kind = p => typeof p==="string" ? "e" : Object.keys(p||{})[0];
+  app.innerHTML = `
+  <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
+  <div class="snkhud"><div class="snkq"><small>🔨</small><b id="sq"></b>${canSpeak?`<button class="snksay" id="ssay" aria-label="🔊">🔊</button>`:""}</div>
+    <div class="snkst"><span id="slives"></span><span>🏆 <b id="spts">0</b></span></div></div>
+  <div class="tpboard"><div class="tpgrid">${[...Array(9)].map((_,i)=>`<button class="tphole" data-h="${i}" aria-label="${i+1}"><span class="tpclip"><span class="tpm"><span class="tpsign"></span>${MOLE}</span></span><span class="tprim"></span><span class="tpk">${[7,8,9,4,5,6,1,2,3][i]}</span></button>`).join("")}</div>
+    <div class="snkmsg" id="smsg" style="pointer-events:auto;cursor:pointer">▶ ${AR.tapStart}</div></div>
+  <p class="note" style="text-align:center">${AR.keysTp}</p>`;
+  const holes = [...app.querySelectorAll(".tphole")];
+  let q = null, lives = 3, pts = 0, done = 0, earned = 0, sticker = false, over = false, busy = true, wave = 0;
+  let up = {}, timers = [], missQ = [], deck = shuffle(pool);
+  const later = (fn, ms) => { const t = setTimeout(()=>{ if(!over && document.body.contains(holes[0])) fn(); else stop(); }, ms); timers.push(t); };
+  const clearT = () => { timers.forEach(clearTimeout); timers = []; };
+  function hud(){ document.getElementById("slives").innerHTML = "❤️".repeat(lives) + "🖤".repeat(3-lives); document.getElementById("spts").textContent = pts;
+    const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
+  function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.pointerEvents = "none"; m.style.display = "flex"; if(ms) later(()=>{ m.style.display = "none"; }, ms); }
+  const smallPic = p => typeof p==="string" ? `<span style="font-size:52px;line-height:1">${p}</span>` : picHTML(p, 52);
+  function hideAll(){ holes.forEach(h=>{ h.classList.remove("up","hit","bad","right"); }); up = {}; }
+  const upMs = () => Math.max(1300, 2700 - done*80);
+  function newQ(){
+    clearT(); hideAll(); if(done >= ROUND) return end();
+    q = missQ.length && missQ[0].due <= done ? missQ.shift().it : (deck.length ? deck.pop() : (deck = shuffle(pool)).pop());
+    document.getElementById("sq").textContent = q[0]; say(q[0]); wave = 0; busy = false;
+    later(popWave, 500);
+  }
+  function popWave(){
+    hideAll();
+    if(wave >= 3){ // too slow: the word comes back later, no life lost
+      busy = true; missQ.push({it:q, due:done+3}); done++; hud();
+      msg(`<small>${AR.missed}</small><b>${esc(q[0])}</b><span>= ${smallPic(q[1])}</span>`, 1500); return later(newQ, 1600);
+    }
+    wave++;
+    const others = shuffle(pool.filter(x=>x[0]!==q[0] && key(x[1])!==key(q[1]))).sort((a,b)=>(kind(a[1])!==kind(q[1]))-(kind(b[1])!==kind(q[1])));
+    const items = [{it:q, ok:true}].concat(others.slice(0,2).map(it=>({it, ok:false})));
+    if(done >= 3 && Math.random() < .2) items.push({fish:true});
+    const spots = shuffle([...Array(9).keys()]).slice(0, items.length);
+    items.forEach((m,i)=>{ const h = holes[spots[i]];
+      h.querySelector(".tpsign").innerHTML = m.fish ? `<span class="tpemo">🐟</span>` : signHTML(m.it[1]);
+      h.classList.toggle("fishy", !!m.fish);
+      later(()=>{ up[spots[i]] = m; h.classList.add("up"); }, Math.random()*350); });
+    later(()=>{ hideAll(); later(popWave, 380); }, upMs() + 350);
+  }
+  function whack(i){
+    if(over) return;
+    const m = up[i], h = holes[i];
+    if(busy || !m) { h.classList.add("miss"); setTimeout(()=>h.classList.remove("miss"), 200); return; }
+    if(m.fish){ delete up[i]; h.classList.add("hit"); pts += 5; hud(); say("¡Chao pescao!");
+      msg(`<img src="${IMG}concurso/chaopescao.webp" alt="¡Chao pescao!" style="width:min(240px,60%)"><b style="font-size:26px">+5</b>`, 1300); return; }
+    busy = true; clearT();
+    if(m.ok){ h.classList.add("hit"); pts += 10; earned++; done++; if(addStar()) sticker = true; hud();
+      Object.keys(up).forEach(k=>{ if(+k!==i) holes[k].classList.remove("up"); });
+      later(newQ, 750); }
+    else { h.classList.add("bad"); lives--; done++; missQ.push({it:q, due:done+3}); hud(); say(q[0]);
+      const r = Object.keys(up).find(k=>up[k].ok); if(r !== undefined) holes[r].classList.add("right");
+      app.querySelector(".tpboard").classList.add("shake"); setTimeout(()=>app.querySelector(".tpboard")?.classList.remove("shake"), 400);
+      if(lives <= 0){ msg(`<small>${AR.wrongW}</small><b>${esc(q[0])}</b><span>= ${smallPic(q[1])}</span>`, 0); return end(); }
+      later(newQ, 1700); }
+  }
+  holes.forEach((h,i)=>h.onpointerdown = e=>{ e.preventDefault(); whack(i); });
+  const KEYMAP = {"7":0,"8":1,"9":2,"4":3,"5":4,"6":5,"1":6,"2":7,"3":8};
+  const onKey = e => { if(!document.body.contains(holes[0])) return stop(); if(e.key in KEYMAP){ e.preventDefault(); whack(KEYMAP[e.key]); } };
+  document.addEventListener("keydown", onKey);
+  function stop(){ over = true; clearT(); document.removeEventListener("keydown", onKey); }
+  function end(){
+    stop(); const rec = pts > (state.arc.best.topos || 0); if(rec){ state.arc.best.topos = pts; save(); }
+    setTimeout(()=>finish(topos, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.topos}`), 1300);
+  }
+  const startBtn = document.getElementById("smsg");
+  startBtn.onclick = ()=>{ startBtn.style.display = "none"; startBtn.onclick = null; newQ(); };
+  const sb = document.getElementById("ssay"); if(sb) sb.onclick = ()=>{ if(q) say(q[0]); sb.blur(); };
+  document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
+  if(location.search.includes("aj-test")) window.__tp = ()=>({up:Object.fromEntries(Object.entries(up).map(([k,v])=>[k, v.fish?"fish":v.ok])), busy, over});
+  hud();
 }
 
 /* ---------- routing: #unit-id opens a unit directly (good for QR codes) ---------- */
