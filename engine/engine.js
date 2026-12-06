@@ -682,9 +682,11 @@ function rain(){ document.body.classList.add("arc");
   function hud(){ document.getElementById("slives").innerHTML = "❤️".repeat(lives) + "🖤".repeat(3-lives); document.getElementById("spts").textContent = pts;
     const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
   function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.pointerEvents = "none"; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
-  const fallMs = () => Math.max(5200, 9500 - done*300);
+  const fallMs = () => Math.max(7500, 12000 - done*300);
   const smallPic = p => typeof p==="string" ? `<span style="font-size:48px;line-height:1">${p}</span>` : picHTML(p, 48);
-  function hintOf(w){ return w.split(" ").map(x=>x[0] + x.slice(1).replace(/[^\s]/g,"_")).join(" "); }
+  function hintOf(w, n){ // reveal the first n letters (spaces always shown), never the whole word
+    const letters = w.replace(/\s/g,"").length; n = Math.max(1, Math.min(n, letters - 1)); let k = 0;
+    return [...w].map(c=> c===" " ? " " : (k++ < n ? c : "_")).join(""); }
   function spawn(fish){
     let it = null;
     if(!fish){ it = missQ.length && missQ[0].due <= launched ? missQ.shift().it : (deck.length ? deck.pop() : (deck = shuffle(pool)).pop());
@@ -714,7 +716,8 @@ function rain(){ document.body.classList.add("arc");
     const dt = last ? Math.min(60, now - last) : 0; last = now;
     if(started && now >= holdUntil){
       drops.forEach(d=>{ d.t += dt; const f = d.t / d.dur; d.el.style.transform = `translateY(${f*(H()-64)}px)`;
-        if(!d.fish && !d.hinted && f > .55){ d.hinted = true; d.el.querySelector(".rnhint").textContent = hintOf(d.it[0]); }
+        if(!d.fish && f > .3){ const L = d.it[0].replace(/\s/g,"").length, n = 1 + Math.floor((f - .3) / .6 * (L - 1));
+          if(n !== d.shown){ d.shown = n; d.hinted = true; d.el.querySelector(".rnhint").textContent = hintOf(d.it[0], n); } }
         if(f >= 1) lose(d); });
       const live = drops.filter(d=>!d.fish).length, max = done < 4 ? 1 : 2;
       if(!over && launched < ROUND + missQ.length && done + live < ROUND && live < max && now >= nextAt){ spawn(false); nextAt = now + (live ? 2600 : 900); }
