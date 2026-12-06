@@ -22,7 +22,7 @@
 .fr-btn img.ui{width:22px;height:22px}
 .fr-iconbtn{width:48px;height:48px;padding:0;border:var(--bd-s);border-radius:var(--r-card);background:var(--white);box-shadow:var(--sh-s);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .fr-iconbtn img{width:30px;height:30px}
-.fr-chip{display:inline-flex;align-items:center;min-height:36px;padding:0 var(--sp-4);border:var(--bd-s);border-radius:var(--r-pill);background:var(--white);font:800 var(--fs-small)/1 var(--font-body);color:var(--ink);cursor:pointer}
+.fr-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--sp-4);border:var(--bd-s);border-radius:var(--r-pill);background:var(--white);font:800 var(--fs-small)/1 var(--font-body);color:var(--ink);cursor:pointer}
 .fr-chip[aria-pressed=true]{background:var(--pink);color:var(--white)}
 .fr-opt{display:flex;align-items:center;justify-content:center;min-height:64px;padding:var(--sp-3) var(--sp-4);border:var(--bd);border-radius:var(--r-card);background:var(--white);box-shadow:var(--sh-s);font:900 calc(var(--fs-text) + 2px)/1.2 var(--font-body);color:var(--ink);cursor:pointer;text-align:center}
 .fr-opt.is-ok{background:var(--green);color:var(--white)}
@@ -57,10 +57,17 @@
 .fr-gamebar{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-4)}
 .fr-progress{flex:1;height:16px;border:var(--bd-s);border-radius:var(--r-pill);background:var(--white);overflow:hidden}
 .fr-progress i{display:block;height:100%;background:var(--pink)}
-.fr-prompt{display:flex;align-items:center;gap:var(--sp-4)}
-.fr-prompt__pic{font-size:56px;line-height:1}
-.fr-prompt__text{flex:1}
-.fr-options{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3);margin-top:var(--sp-4)}
+.fr-gametitle{text-align:center;margin:0 0 var(--sp-4)}
+.fr-gametitle .fr-rotulo{font-size:34px;color:var(--cyan)}
+.fr-prompt{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);text-align:center}
+.fr-prompt__pic{font-size:120px;line-height:1.05}
+.fr-prompt__sound{position:absolute;top:0;right:0}
+.fr-options{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-3);margin-top:var(--sp-5)}
+.fr-options .fr-opt{border-radius:var(--r-card);background:var(--lime);min-width:140px;padding:var(--sp-3) var(--sp-5);font-size:calc(var(--fs-text) + 8px)}
+
+/* ---------- Marcador provisional: recurso definitivo pendiente ---------- */
+.fr-prov{position:relative;display:inline-flex;align-items:center;justify-content:center;outline:2px dashed var(--grey-300);outline-offset:3px;border-radius:8px}
+.fr-prov::after{content:"PROV";position:absolute;right:-10px;bottom:-10px;font:900 9px/1 var(--font-body);letter-spacing:.5px;background:var(--grey-100);color:var(--soft);border-radius:4px;padding:2px 3px}
 
 /* ---------- Pantalla final y recompensas (§4.9) ---------- */
 .fr-end{text-align:center}
@@ -70,6 +77,10 @@
 .fr-reward{display:inline-flex;flex-direction:column;align-items:center;gap:var(--sp-2);margin:var(--sp-4) auto;padding:var(--sp-4) var(--sp-5);border:var(--bd);border-radius:var(--r-panel);background:var(--paper)}
 .fr-reward img{width:150px}
 .fr-reward b{font:900 var(--fs-text)/1 var(--font-body)}
+.fr-rewards{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-4);margin:var(--sp-4) 0}
+.fr-rewards .fr-reward{margin:0}
+.fr-reward--ach img{width:110px}
+.fr-reward__kicker{font:900 12px/1 var(--font-body);letter-spacing:.5px;text-transform:uppercase;color:var(--pink)}
 .fr-actions{display:flex;flex-wrap:wrap;gap:var(--sp-3);justify-content:center;margin-top:var(--sp-4)}
 
 /* ---------- Álbum (§4.9, separación por bloques aprobada) ---------- */
@@ -88,6 +99,21 @@
 .fr-shelf--medals .is-locked img{filter:grayscale(1) opacity(.35)}
 .fr-sectitle{font:900 var(--fs-small)/1 var(--font-body);color:var(--soft);margin:var(--sp-3) 0 var(--sp-2)}
 
+.fr-medal{position:relative;display:block;line-height:0}
+.fr-medal b{position:absolute;display:flex;align-items:center;justify-content:center;font:400 13px/1 var(--font-display);color:var(--white);-webkit-text-stroke:.6px var(--ink);paint-order:stroke fill;white-space:nowrap;overflow:hidden}
+.fr-medal.is-locked b{color:var(--grey-300);-webkit-text-stroke:0}
+.fr-legends{display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.fr-legcard{display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);text-align:center}
+.fr-legframe{position:relative;width:100%;aspect-ratio:312/420}
+.fr-legframe>img{position:absolute;inset:0;width:100%;height:100%}
+.fr-legframe .w{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fr-legframe .w img{max-width:92%;max-height:92%;object-fit:contain}
+.fr-legframe .p{position:absolute;display:flex;align-items:center;justify-content:center;font:400 16px/1 var(--font-display)}
+.fr-legcard.is-locked .fr-legframe>img{filter:grayscale(1) opacity(.45)}
+.fr-legcard.is-locked .w img{filter:brightness(0) opacity(.15)}
+.fr-legcard.is-locked .p{color:var(--grey-300)}
+.fr-legcard small{font-size:12px;color:var(--soft);font-weight:800}
+
 /* ---------- Noche neón: Arcade (§3) ---------- */
 .fr-arcgrid{display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .fr-arccard{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);padding:var(--sp-4);background:var(--ink);border:var(--bd);border-radius:var(--r-panel);box-shadow:var(--neon-frame);color:var(--white);text-align:center;font-weight:800;cursor:pointer}
@@ -97,6 +123,8 @@
 
 /* ---------- Noche neón: Misión PRO, personalidad de terminal (precisión 1) ---------- */
 .fr-term{font-family:var(--font-mono);background:var(--arc-hole);color:var(--pro-green);border:2px solid var(--pro-green);border-radius:var(--r-card);box-shadow:0 0 18px rgba(57,255,136,.35),var(--neon-frame);padding:var(--sp-5)}
+.fr-term__head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-3)}
+.fr-term__badge{width:110px;flex:none}
 .fr-term h2{font:700 26px/1.2 var(--font-mono);margin:0 0 var(--sp-3);color:var(--pro-green)}
 .fr-term p{margin:0 0 var(--sp-2);color:var(--white)}
 .fr-term .dim{color:var(--arc-muted)}
@@ -106,7 +134,39 @@
 
 @media (max-width:559px){
   .fr-header{gap:var(--sp-3)}.fr-header__guide{width:80px}
-  .fr-card--wide{flex-direction:column;align-items:flex-start}
-  .fr-options{grid-template-columns:1fr}
-  .fr-shelf{grid-template-columns:repeat(6,1fr)}
+  .fr-card--wide{gap:var(--sp-3);flex-wrap:wrap}.fr-card--arcade{flex-direction:column;align-items:flex-start}
+  .fr-options .fr-opt{min-width:0;flex:1 1 40%;font-size:calc(var(--fs-text) + 3px)}
+  .fr-prompt__pic{font-size:96px}
+  .fr-shelf{grid-template-columns:repeat(4,1fr);gap:var(--sp-3)}
+  .fr-shelf--medals{grid-template-columns:repeat(3,1fr)}
+  .fr-legends{grid-template-columns:repeat(2,1fr)}
+  .fr-panel{padding:var(--sp-4)}
+  .fr-block__title{font-size:22px}
+  .fr-btn--back{min-height:var(--tap)}
+  .fr-term__head{flex-direction:column-reverse;align-items:flex-start}
+  .fr-term__badge{width:90px}
+  .fr-term{padding:var(--sp-4)}.fr-term p{font-size:14px}
+  .fr-bubble{font-size:15px}
 }
+
+/* ---------- Ajustes de revisión (6/12) ---------- */
+.fr-medal img{width:100%}
+.fr-medal.is-locked img{filter:grayscale(1) opacity(.35)}
+.fr-medal b{font-size:clamp(9px,1.25vw,13px)}
+.fr-card--arcade{background:var(--ink);color:var(--white)}
+.fr-card--arcade .fr-card__sub{color:var(--arc-muted)}
+.fr-arcstrip{display:flex;flex-wrap:wrap;gap:var(--sp-1);flex:none;max-width:60%}
+.fr-arcstrip img{height:54px;width:auto}
+.fr-card__cta{margin-left:auto;min-height:var(--tap)}
+@media (max-width:559px){
+  .fr-arcstrip{max-width:100%}.fr-arcstrip img{height:40px}
+  .fr-card__cta{margin-left:0}
+  .fr-medal b{font-size:10px}
+}
+@media (max-width:559px){ .fr-shelf--medals:has(.fr-medal){grid-template-columns:repeat(2,1fr)} .fr-medal b{font-size:12px} }
+.fr-card--wide > span:not(.fr-card__ico):not(.fr-arcstrip):not(.fr-btn){flex:1 1 0;min-width:0}
+@media (max-width:559px){ .fr-card__cta{flex-basis:100%} }
+.fr-options .fr-opt.is-ok{background:var(--green);color:var(--white)}
+.fr-options .fr-opt.is-bad{background:var(--red);color:var(--white)}
+@media (max-width:559px){ .fr-rewards{flex-wrap:nowrap;gap:var(--sp-3)} .fr-reward{padding:var(--sp-3);flex:1 1 0;min-width:0} .fr-reward img,.fr-reward--ach img{width:100%;max-width:110px} .fr-end__guide{width:120px} }
+@media (max-width:559px){ .fr-albumhead{flex-direction:column;align-items:flex-start;gap:var(--sp-3)} .fr-albumhead img{width:72px} }
