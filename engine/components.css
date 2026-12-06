@@ -231,3 +231,17 @@ button.fr-card{text-align:left;align-items:flex-start;font:inherit;width:100%}
 @media (max-width:559px){ .fr .fr-legends{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr-shelf--col{grid-template-columns:repeat(3,1fr)} .fr-term--album .fr-term__badge{width:72px} }
 .fr-albumhead img.ui{width:20px;height:20px;vertical-align:-4px}
 @media (max-width:559px){ .fr-shelf--col{grid-template-columns:repeat(4,1fr);gap:var(--sp-2)} .fr-colst b{font-size:12px} .fr-colst small{font-size:11px} }
+/* Fase 2 · Arcade (noche neón) */
+body.amb-noche{min-height:100vh}
+.amb-noche .fr-h2{color:var(--white)}
+.amb-noche .fr-rotulo{margin-top:var(--sp-2)}
+.fr-arcpick{margin-bottom:var(--sp-5)}
+.fr-chip--s{min-height:36px;font-size:13px}
+.fr-code--chip{font-size:16px;-webkit-text-stroke:1px var(--ink);text-shadow:1px 1px 0 var(--ink);margin:0;align-self:center}
+.fr-chip[aria-pressed=true] .fr-code--chip{color:var(--lime)}
+.fr .fr-arccard{font:inherit;cursor:pointer;color:var(--white);text-align:center;font-weight:800}
+.fr .fr-arccard:hover{transform:translateY(-3px)}
+.fr-arccard .fr-counter img.ui{width:18px;height:18px}
+.fr-counter--pro{background:var(--arc-hole)!important;color:var(--pro-green)!important;border-color:var(--pro-green)!important;font-family:var(--font-mono)}
+@media (max-width:559px){ .fr-arcgrid{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr-arccard{padding:var(--sp-3)} .fr-arccard img.logo{height:84px} .fr-arccard > span:not(.fr-counter){font-size:13px} }
+.fr-code--chip{margin-right:6px}

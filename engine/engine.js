@@ -587,6 +587,7 @@ function arcPool(){
   const seen = {}; return list.filter(it=>!seen[it[0]] && (seen[it[0]]=1));
 }
 function arcade(){ document.body.classList.add("arc");
+  if(G.fase2) return arcadeFr();
   U = null; const uid = arcUnit(), u = window.UNITS[uid], t = state.arcT && u.topics[state.arcT] ? state.arcT : "*";
   const best = state.arc.best.snake || 0;
   app.innerHTML = `
@@ -613,6 +614,41 @@ function arcade(){ document.body.classList.add("arc");
   document.getElementById("goPac").onclick = comecocos;
   document.getElementById("goLad").onclick = ()=>escalera();
   document.getElementById("goBlq").onclick = bloques;
+}
+
+const plainBody = () => document.body.classList.remove("fr","amb-noche");
+function arcadeFr(){ document.body.classList.add("arc","fr","amb-noche");
+  U = null; const uid = arcUnit(), u = window.UNITS[uid], t = state.arcT && u.topics[state.arcT] ? state.arcT : "*", B = state.arc.best;
+  const lab = id => G.labels && G.labels[id] ? G.labels[id] : "";
+  const rec = n => `<span class="fr-counter">${UI("trophy","🏆")} ${AR.best}: ${n||0}</span>`;
+  const card = (id, g, name, sub, foot) => `<button class="fr-arccard" id="${id}"><img class="logo" src="${IMG}arcade/${g}.webp" alt="${name}"><span>${sub}</span>${foot}</button>`;
+  app.innerHTML = `
+  <div class="fr-top">${backBtn("toUnits", S.units)}${frStars()}</div>
+  <h1 class="fr-rotulo">${AR.title}</h1>
+  <p class="fr-muted" style="margin:6px 0 var(--sp-5)">${esc(G.name)} · ${AR.sub}</p>
+  <section class="fr-arcpick">
+    <h2 class="fr-h2">${AR.unit}</h2>
+    <div class="fr-chips">${groupUnits().map(id=>`<button class="fr-chip" aria-pressed="${id===uid}" data-au="${id}"><span class="fr-code fr-code--chip">${themeCode(lab(id))}</span> ${esc(window.UNITS[id].title)}</button>`).join("")}</div>
+    <div class="fr-chips" style="margin-top:var(--sp-3)">${[["*",AR.all.replace(/^\S+\s/,"")]].concat(Object.entries(u.topics).map(([k,v])=>[k,v.icon+" "+tr(v.name)])).map(([k,n])=>`<button class="fr-chip fr-chip--s" aria-pressed="${k===t}" data-at="${k}">${esc(n)}</button>`).join("")}</div>
+    <p class="fr-muted" style="margin:var(--sp-3) 0 0">${AR.learnFirst}</p>
+  </section>
+  <div class="fr-arcgrid">
+    ${card("goSnake","snake",AR.snake,AR.snakeSub,rec(B.snake))}
+    ${card("goTopos","topos",AR.topos,AR.toposSub,rec(B.topos))}
+    ${card("goRain","rain",AR.rain,AR.rainSub,rec(B.rain))}
+    ${card("goPac","pac",AR.pac,AR.pacSub,rec(B.pac))}
+    ${card("goLad","lad",AR.lad,AR.ladSub,`<span class="fr-counter fr-counter--pro">PRO: ${(state.arc.pro||[]).length}</span>`)}
+    ${card("goBlq","bloques",AR.blq,AR.blqSub,rec(B.blq))}
+  </div>`;
+  document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
+  app.querySelectorAll("[data-au]").forEach(b=>b.onclick=()=>{ state.arcU=b.dataset.au; state.arcT="*"; save(); arcade(); });
+  app.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{ state.arcT=b.dataset.at; save(); arcade(); });
+  document.getElementById("goSnake").onclick = ()=>{ plainBody(); snake(); };
+  document.getElementById("goTopos").onclick = ()=>{ plainBody(); topos(); };
+  document.getElementById("goRain").onclick = ()=>{ plainBody(); rain(); };
+  document.getElementById("goPac").onclick = ()=>{ plainBody(); comecocos(); };
+  document.getElementById("goLad").onclick = ()=>{ plainBody(); escalera(); };
+  document.getElementById("goBlq").onclick = ()=>{ plainBody(); bloques(); };
 }
 
 /* 🐍 La serpiente: a Spanish word appears, the snake eats the right picture. */
@@ -654,7 +690,7 @@ function snake(){ const SSPR = ["cabeza","cuerpo","cola"].map(n=>{ const im = ne
     if(done >= 3 && !fish && Math.random() < .3){ const p = place(1); if(p) fish = {x:p[0], y:p[1], ttl:45}; }
   }
   const smallPic = p => typeof p==="string" ? `<span style="font-size:52px;line-height:1">${p}</span>` : picHTML(p, 52);
-  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(3-lives); document.getElementById("spts").textContent = pts;
+  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(Math.max(0,3-lives)); document.getElementById("spts").textContent = pts;
     const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
   function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
   function hold(ms, then){ running = false; setTimeout(()=>{ if(over) return; running = true; lastStep = performance.now(); then && then(); }, ms); }
@@ -794,7 +830,7 @@ function topos(){ markMode("arc-topos"); curGame = null; document.body.classList
   let up = {}, timers = [], missQ = [], deck = shuffle(pool);
   const later = (fn, ms) => { const t = setTimeout(()=>{ if(!over && document.body.contains(holes[0])) fn(); else stop(); }, ms); timers.push(t); };
   const clearT = () => { timers.forEach(clearTimeout); timers = []; };
-  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(3-lives); document.getElementById("spts").textContent = pts;
+  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(Math.max(0,3-lives)); document.getElementById("spts").textContent = pts;
     const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
   function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.pointerEvents = "none"; m.style.display = "flex"; if(ms) later(()=>{ m.style.display = "none"; }, ms); }
   const smallPic = p => typeof p==="string" ? `<span style="font-size:52px;line-height:1">${p}</span>` : picHTML(p, 52);
@@ -874,7 +910,7 @@ function rain(){ markMode("arc-rain"); curGame = null; document.body.classList.a
   const board = document.getElementById("rnb"), inp = document.getElementById("rni");
   let drops = [], lives = 3, pts = 0, done = 0, launched = 0, earned = 0, sticker = false, over = false, started = false, last = 0, nextAt = 0, missQ = [], deck = shuffle(pool), raf = 0, holdUntil = 0;
   const H = () => board.clientHeight;
-  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(3-lives); document.getElementById("spts").textContent = pts;
+  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(Math.max(0,3-lives)); document.getElementById("spts").textContent = pts;
     const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
   function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.pointerEvents = "none"; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
   const fallMs = () => Math.max(7500, 12000 - done*300);
@@ -1086,7 +1122,7 @@ function comecocos(){ markMode("arc-pac"); curGame = null; document.body.classLi
     toks.forEach(t=>pellets.delete(key(t.x,t.y)));
   }
   function slots(bad){ document.getElementById("pslots").innerHTML = want.map((w,i)=>`<i class="${i<idx?"ok":""}${i===idx&&bad?" bad":""}">${i<idx ? esc(w) : "&nbsp;"}</i>`).join(""); }
-  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(3-lives); document.getElementById("spts").textContent = pts;
+  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(Math.max(0,3-lives)); document.getElementById("spts").textContent = pts;
     const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
   function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
   function hold(ms){ running = false; setTimeout(()=>{ if(!over){ running = true; last = performance.now(); } }, ms); }
@@ -1289,7 +1325,7 @@ function bloques(){ document.body.classList.add("arc"); markMode("arc-blq"); cur
 
 /* ---------- routing: #unit-id opens a unit directly (good for QR codes) ---------- */
 function route(){
-  document.body.classList.remove("fr");
+  document.body.classList.remove("fr","amb-noche");
   const id = location.hash.slice(1);
   if(id==="album"){ U=null; album(); window.scrollTo(0,0); return; }
   if(id==="arcade"){ arcade(); window.scrollTo(0,0); return; }
