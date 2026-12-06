@@ -865,6 +865,7 @@ function comecocos(){ document.body.classList.add("arc");
   const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
   const cell = Math.floor(Math.min(app.clientWidth, 760) / C), dpr = window.devicePixelRatio || 1;
   cv.width = C*cell*dpr; cv.height = R*cell*dpr; cv.style.width = C*cell+"px"; cv.style.height = R*cell+"px"; ctx.scale(dpr, dpr);
+  const TFS = Math.max(12, Math.round(cell*.48));
   const wall = (x,y) => y<0||y>=R||x<0||x>=C || M[y][x] === "#";
   const find = ch => { const out = []; M.forEach((r,y)=>[...r].forEach((c,x)=>{ if(c===ch) out.push([x,y]); })); return out; };
   const P0 = find("P")[0], HOUSE = find("G"), open = []; M.forEach((r,y)=>[...r].forEach((c,x)=>{ if(c!=="#") open.push([x,y]); }));
@@ -880,8 +881,16 @@ function comecocos(){ document.body.classList.add("arc");
     slots();
     const far = open.filter(([x,y])=>M[y][x]!=="G" && Math.abs(x-fr.x)+Math.abs(y-fr.y) > 3 && !(x===P0[0]&&y===P0[1]));
     toks = [];
-    shuffle(want.map((w,i)=>({w, i}))).forEach(t=>{ const c = shuffle(far).find(([x,y])=>toks.every(o=>Math.abs(o.x-x)+Math.abs(o.y-y) >= 3) && !toks.some(o=>o.y===y && Math.abs(o.x-x) < 4));
-      const [x,y] = c || far[Math.floor(Math.random()*far.length)]; toks.push({w:t.w, x, y}); });
+    ctx.font = `900 ${TFS}px Nunito, system-ui, sans-serif`;
+    // each word sits in a horizontal corridor wide enough for its label, so it never overlaps a wall
+    const fits = (x,y,k) => { for(let dx=-k; dx<=k; dx++){ const c = M[y] && M[y][x+dx]; if(!c || c==="#" || c==="G") return false; } return true; };
+    shuffle(want.map((w,i)=>({w, i}))).sort((a,b)=>b.w.length-a.w.length).forEach(t=>{
+      const k = Math.max(0, Math.ceil(((ctx.measureText(t.w).width + 12)/cell - 1)/2));
+      const clear = ([x,y]) => toks.every(o=> o.y===y ? Math.abs(o.x-x) > o.k + k : Math.abs(o.x-x)+Math.abs(o.y-y) >= 3);
+      let c = shuffle(far.slice()).find(p=>fits(p[0],p[1],k) && clear(p));
+      if(!c) c = shuffle(open.filter(([x,y])=>M[y][x]!=="G")).find(p=>fits(p[0],p[1],k) && clear(p) && !(p[0]===fr.x&&p[1]===fr.y));
+      if(!c) c = far[Math.floor(Math.random()*far.length)];
+      toks.push({w:t.w, x:c[0], y:c[1], k}); });
     if(!pellets || pellets.size < open.length*.25){ pellets = new Set(open.filter(([x,y])=>M[y][x]===".").map(([x,y])=>key(x,y))); }
     toks.forEach(t=>pellets.delete(key(t.x,t.y)));
   }
@@ -966,10 +975,10 @@ function comecocos(){ document.body.classList.add("arc");
     if(fish){ ctx.font = `${Math.round(cell*.8)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🐟", fish.x*cell+cell/2, fish.y*cell+cell/2 + Math.sin(now/180)*2); }
     if(bonus && !(bonus.ttl < 2500 && Math.floor(now/180)%2)){ const s = cell*(1 + Math.sin(now/200)*.08), img = BON[bonus.type];
       if(ok(img)) ctx.drawImage(img, bonus.x*cell+cell/2-s/2, bonus.y*cell+cell/2-s/2, s, s); }
-    const fs = Math.max(11, Math.round(cell*.5));
+    const fs = TFS;
     ctx.font = `900 ${fs}px Nunito, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     toks.forEach(t=>{ const w = ctx.measureText(t.w).width + 12, cx = t.x*cell+cell/2, cy = t.y*cell+cell/2;
-      rr(cx-w/2, cy-fs*.8, w, fs*1.6, fs*.6); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = "#e4f21c"; ctx.shadowColor = "#e4f21c"; ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0;
+      rr(cx-w/2, cy-Math.min(fs*.8, cell*.42), w, Math.min(fs*1.6, cell*.84), fs*.6); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = "#e4f21c"; ctx.shadowColor = "#e4f21c"; ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0;
       ctx.fillStyle = "#141414"; ctx.fillText(t.w, cx, cy+1); });
     ghosts.forEach((g,i)=>{ const [x,y] = lerp(g, gStep(), now), s = cell*1.15, bob = Math.sin(now/220 + i)*cell*.05;
       const img = scared > 0 && !(scared < 1500 && Math.floor(now/150)%2) ? SCARED : g.img[Math.floor(now/400 + i)%2];
@@ -1007,7 +1016,7 @@ function comecocos(){ document.body.classList.add("arc");
     setTimeout(()=>finish(comecocos, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.pac}`), 1500);
   }
   document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
-  if(location.search.includes("aj-test")) window.__pac = ()=>({bonus, turbo, shield, fr:[fr.x,fr.y], dir:fr.dir, toks:toks.map(t=>[t.w,t.x,t.y]), want:want[idx], ghosts:ghosts.map(g=>[g.x,g.y]), scared, over, running, paused, M, done, lives});
+  if(location.search.includes("aj-test")) window.__pac = ()=>({bonus, turbo, shield, fr:[fr.x,fr.y], dir:fr.dir, toks:toks.map(t=>[t.w,t.x,t.y,t.k]), want:want[idx], ghosts:ghosts.map(g=>[g.x,g.y]), scared, over, running, paused, M, done, lives});
   resetPos(); newSentence(); hud(); tick(); requestAnimationFrame(frame);
 }
 
