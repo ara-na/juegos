@@ -7,7 +7,6 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ### Prioridad 1: recompensas (las ven todos los alumnos cada pocos minutos)
 | Id | Qué | Cantidad | Hoy | Dónde se integra |
 |---|---|---|---|---|
-| `album_01…30` | Pegatinas del álbum (una cada 10 ⭐) | 30 | ⚠️ emojis | `engine/assets.js` → `album` |
 | `logro_*` | Medallas de logros: primera, perfecto, cien, deletreo, detective, poliglota, racha, llave, oro | 9 | ⚠️ emojis | `engine/assets.js` → `achievements` |
 | `medalla_oro` | Medalla de oro por tema (¿una común o una por tema?) | 1 o 12 | ⚠️ círculo CSS + emoji | álbum |
 | `marco_legendaria` | Marco o fondo de las tarjetas legendarias | 1 | ⚠️ CSS | álbum |
@@ -40,6 +39,7 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## B. Recursos DEFINITIVOS ya integrados ✅
 | Carpeta | Contenido |
 |---|---|
+| `img/fresca/album/` | **Pegatinas normales del álbum** (6/12/2026): 60 pegatinas en 10 grupos (La pandilla Fresca, ¡Qué cara!, ¡Con las manos!, Cosas bonitas, ¡Lo has conseguido!, ¡A comer!, ¡De aventura!, Música y ritmo, Deportes, ¡Qué locura!). Se usan en los grupos y en Studion (English basics). |
 | `img/fresca.webp`, `img/pj/` | Fresca + Arándano, Banana, Coco, Durián, Manzana, Pera, Piña (imagen, tarjeta, icono) |
 | `img/*.webp` | ¡Vamos!, Planazo, ¡Qué fuerte!, Todo bien, ¡Hola!, ¡Chao pescao! |
 | `img/pegatinas/latina` · `navidad` · `frases` | Colecciones (28 · 15 · 23) |

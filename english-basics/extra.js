@@ -55,7 +55,7 @@ function album(){
   <div class="panel"><p class="label">👑 Legendary <span class="sv">Legendariska</span></p><div class="legends">${ACH.map(a=>{const on=!!state.ach[a.id];
     return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${a.pj}_card.webp" alt=""><b>${on?PJN[a.pj]:"???"}</b><span>${a.ico} ${a.n}</span></div>`;}).join("")}</div></div>
   <div class="panel"><p class="label">⭐ Stickers <span class="sv">${STARS_PER_STICKER - state.stars % STARS_PER_STICKER} ⭐ to the next one / till nästa</span></p>
-    <div class="shelf">${STICKERS.map((s,i)=>`<span class="${i<unlocked?'':'locked'}">${s}</span>`).join("")}</div></div>
+    <div class="shelf">${STICKERS.map((s,i)=>`<span class="${i<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div></div>
   <footer>Complete your album and show it to your teacher 😉 · Fyll albumet och visa det för din lärare</footer>`;
   document.getElementById("back").onclick = menu; window.scrollTo(0,0);
 }

@@ -55,7 +55,7 @@ Hay que revisar los tipos 2 y 3. Hay también dos lenguajes visuales mezclados: 
 ## 6. Emojis usados como ilustración
 | Dónde | Cantidad | Importancia |
 |---|---|---|
-| **Álbum de pegatinas** (1 cada 10 ⭐) | 30 | 🔴 alta: es la recompensa principal |
+| ~~Álbum de pegatinas~~ | ~~30~~ | ✅ sustituido el 6/12 por las pegatinas de la dirección artística |
 | **Logros** | 9 | 🔴 alta |
 | Medalla de oro (emoji del tema dentro) | 12 temas | 🟠 |
 | Iconos de temas y apartados | ~45 | 🟠 |

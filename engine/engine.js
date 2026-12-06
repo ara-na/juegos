@@ -171,7 +171,8 @@ function album(){ document.body.classList.remove("arc");
   <div class="panel"><p class="label">${S.legend}</p><div class="legends">${Object.entries(LEGEND).map(([aid,pj])=>{const a=ACH.find(x=>x.id===aid), on=!!state.ach[aid];
      return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${pj}_card.webp" alt="${PJ[pj]}"><b>${on?PJ[pj]:"???"}</b><span>${art(a.ico)} ${a.n[L]}</span></div>`;}).join("")}</div></div>
   <div class="panel"><p class="label">${S.common} <span class="sub">${S.toNext(PER - state.stars % PER)}</span></p>
-    <div class="shelf">${STICKERS.map((s,i)=>`<span class="${i<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div></div>
+    ${(FA.albumGroups||[""]).map((g,gi,all)=>{ const per = Math.ceil(STICKERS.length/all.length); const part = STICKERS.slice(gi*per, gi*per+per);
+      return `${g?`<p class="shelfg">${esc(g)}</p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${gi*per+k<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div>`; }).join("")}</div>
   <footer>${S.showTeacher}</footer>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
   app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));

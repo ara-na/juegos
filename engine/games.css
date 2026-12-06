@@ -333,3 +333,7 @@ body.arc .arcard.soon{box-shadow:none}
 @media (max-width:560px){.pacq small{display:none}.pacq{gap:8px;padding:6px 10px}.pacemo{font-size:30px}.pacslots i{min-width:30px;font-size:15px;padding:3px 7px}}
 /* hueco para recursos de FRESCA_ASSETS cuando pasen de emoji a imagen (sin efecto mientras sean emojis) */
 img.art{width:1.15em;height:1.15em;object-fit:contain;vertical-align:-.15em}
+/* álbum con pegatinas de la dirección artística */
+.shelf img.art{width:64px;height:64px}
+.shelfg{margin:12px 0 4px;font-weight:900;font-size:15px;color:var(--soft)}
+.newsticker img.art{width:140px;height:140px}

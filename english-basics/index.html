@@ -31,6 +31,7 @@
 <body>
 <div class="wrap" id="app"></div>
 
+<script src="../engine/assets.js"></script>
 <script>
 /* ---------------- DATA ---------------- */
 /* Restaurant pack (kitchen, menu, café) – own sentences and gaps */
@@ -141,7 +142,9 @@ const GAPS = [
   ["___ is my dad.",["She","He"],"He","👨"]
 ];
 
-const STICKERS = ["🦄","🐉","🦊","🐼","🐙","🦋","🚀","🌈","🍩","🎸","🏆","👑","🦖","🐬","🍀","⚡","🎮","🛹","🦁","🌟","🍔","🐧","🎈","💎","🦜","🏀","🎧","🐢","🌋","🛸"];
+const STICKERS = (window.FRESCA_ASSETS && FRESCA_ASSETS.album) || ["🦄","🐉","🦊","🐼","🐙","🦋","🚀","🌈","🍩","🎸","🏆","👑","🦖","🐬","🍀","⚡","🎮","🛹","🦁","🌟","🍔","🐧","🎈","💎","🦜","🏀","🎧","🐢","🌋","🛸"];
+/* image paths from engine/assets.js render as <img>; emoji fallbacks as text */
+const art = v => /\.(webp|png|svg|jpg)$/i.test(v||"") ? `<img class="art" src="../img/${v}" alt="">` : (v||"");
 const STARS_PER_STICKER = 10;
 const PRAISE = ["Great!","Super!","Well done!","Yes!","Perfect!","Good job!","Amazing!"];
 const PRAISE_SV = ["Bra jobbat!","Snyggt!","Toppen!","Rätt!","Jättebra!"];
@@ -249,7 +252,7 @@ function finish(gameFn, earned, newSticker, total){
     <img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="big">🏆</div>
     <h2 class="outline">${rnd(PRAISE)}</h2>
     <div style="font-size:24px;font-weight:800">Du fick / You got ${earned} ⭐ <span class="sv">${rnd(PRAISE_SV)}</span></div>
-    ${st?`<div class="newsticker">New sticker! / Nytt klistermärke!<span>${st}</span></div>`:""}
+    ${st?`<div class="newsticker">New sticker! / Nytt klistermärke!<span>${art(st)}</span></div>`:""}
     ${extra}
     <div class="opts" style="margin-top:22px">
       ${nextMission()?`<button class="next" id="nextM" style="background:var(--pink);color:#fff">▶ Next mission / Nästa uppdrag</button>`:""}
