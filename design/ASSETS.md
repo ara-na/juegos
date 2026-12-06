@@ -5,8 +5,6 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## A. Recursos que FALTAN
 | Id | Qué | Hoy |
 |---|---|---|
-| `fresca_cabeza` | Cabeza de Fresca sola, sonriente (se pidió como icono 8; llegó una nube) | ❌ |
-| `favicon` | Icono de la pestaña (puede salir de `fresca_cabeza`) | ❌ |
 | `tema_*` | Iconos de los temas | ⚠️ emojis (decidido: se mantienen por ahora) |
 | Dibujos del vocabulario | 238 emojis | ⚠️ decidido: se mantienen; encargo único más adelante |
 
@@ -19,7 +17,7 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 |---|---|
 | `img/fresca/recompensas/` | Marco de las tarjetas legendarias (personaje en la ventana, nombre en la cartela); medalla dorada de tema (`medalla_oro`, la web escribe el nombre en la cinta), 6 doradas legendarias, insignia PRO |
 | `img/fresca/arcade/` | Pez sorpresa, topo (asoma / sorpresa / golpe), serpiente (cabeza / cuerpo / cola), gota y nube de la lluvia |
-| `img/fresca/ui/` | Estrella, corazón, corazón vacío, trofeo, sonido (megáfono), candado, álbum |
+| `img/fresca/ui/` | Cabeza de Fresca (icono de pestaña en las páginas generales e icono de pantalla de inicio en todas: `icono_32/180/512.png`, `/favicon.ico`); estrella, corazón, corazón vacío, trofeo, sonido (megáfono), candado, álbum |
 | `img/fresca/logros/` | **Medallas de logros** (6/12/2026): 13 medallas (primera, perfecto, cien, deletreo, detective, poliglota, racha, llave, oro, explorador, coleccionista, sinrendirse, music). Compartidas por los grupos y Studion. |
 | `img/fresca/album/` | **Pegatinas normales del álbum**: 67 en 10 secciones (7·6·6·6·7·8·6·7·6·8). Base: segunda hoja de Ara; de la primera hoja: Durián, emoji de dormir, matasuegras, regalo, sandía, dónut, bola de discoteca, gafas de natación, caca y gato. Sin repetidas. Se usan en los grupos y en Studion. |
 | `img/fresca.webp`, `img/pj/` | Fresca + Arándano, Banana, Coco, Durián, Manzana, Pera, Piña (imagen, tarjeta, icono) |
