@@ -1,0 +1,32 @@
+/* ¡Escapa de los verbos! · Fase 2: valores del sistema Fresca */
+body.fr{font-family:var(--font-body)}
+.fr-langs{display:flex;gap:6px}
+.fr .fr-langs a{background:var(--white);border:var(--bd-s);border-radius:var(--r-pill);padding:6px 14px;font:900 var(--fs-small)/1 var(--font-body);color:var(--ink);text-decoration:none}
+.fr .fr-langs a.on{background:var(--ink);color:var(--white)}
+.fr .fr-header__guide{object-fit:contain}
+.fr-story{display:flex;align-items:center;gap:var(--sp-4);margin:0 0 var(--sp-5)}
+.fr-story .fresca{width:96px;flex:none}
+.fr .fr-story .fr-bubble{max-width:640px}
+.fr .rooms{gap:var(--sp-4)}
+.fr .room{transform:none;min-height:0;font-family:var(--font-body);text-align:left;align-items:flex-start;width:100%}
+.fr .room .fr-card__ico{height:72px}.fr .room .fr-card__ico img{height:72px;width:auto}
+.fr .room.is-locked{background:var(--paper)}
+.fr .room.is-locked .fr-card__ico img{filter:grayscale(1) opacity(.5)}
+.fr-tag--ok{background:var(--green)}
+.fr .timer.fr-stars{background:var(--white);font-size:20px;padding:4px var(--sp-4)}
+.fr .chests{gap:var(--sp-4)}
+.fr .chest{border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh);font-family:var(--font-body)}
+.fr .chest b{font:900 var(--fs-text)/1.2 var(--font-body)}
+.fr .chest .digit{font-family:var(--font-display);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.fr .lock input{border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh-s);font-family:var(--font-display)}
+.fr .open{border:var(--bd);border-radius:var(--r-pill);box-shadow:var(--sh-s);background:var(--lime);color:var(--ink);font:900 calc(var(--fs-text) + 3px)/1 var(--font-body);min-height:52px;padding:0 var(--sp-6)}
+.fr .stage .opt,.fr .stage .next,.fr .stage .letter,.fr .stage .word{font-family:var(--font-body);border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh-s)}
+.fr .stage .next{background:var(--lime)}
+.fr .typed input{border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh-s);font-family:var(--font-body)}
+.fr .acc{border:var(--bd-s);border-radius:var(--r-card);box-shadow:none}
+.fr .table .row.cur{background:var(--lime);outline:var(--bd-s);border-radius:var(--r-card)}
+.fr .stage.end{text-align:center}
+.fr .stage.end .fr-end__msg{color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+@media (max-width:559px){ .fr .rooms{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr .room{padding:var(--sp-3)} .fr .room .fr-card__ico,.fr .room .fr-card__ico img{height:54px} .fr .room .fr-card__title{font-size:18px} .fr-story .fresca{width:72px} .fr .chests{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr .lock input{width:48px;height:60px;font-size:32px} }
+.fr .stage.end img.door{display:block;margin:var(--sp-2) auto 0;animation:none}
+.fr .stage.end{overflow:visible;padding-top:var(--sp-5)}

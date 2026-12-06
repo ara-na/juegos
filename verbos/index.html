@@ -43,10 +43,13 @@
   .count{font-weight:900;color:var(--soft);margin-bottom:6px}
   .door{font-size:110px;animation:pop 1s}
 </style>
+<link rel="stylesheet" href="../engine/base.css">
+<link rel="stylesheet" href="../engine/components.css">
+<link rel="stylesheet" href="verbos-fr.css">
 <link rel="apple-touch-icon" href="../img/fresca/ui/icono_180.png">
 </head>
-<body>
-<div class="wrap" id="app"></div>
+<body class="fr">
+<div class="wrap fr-wrap" id="app"></div>
 <script>
 (function(){
 /* ---------------- language ---------------- */
@@ -199,6 +202,8 @@ function gloss(room, v, p){
 /* ---------------- helpers ---------------- */
 const app = document.getElementById("app");
 const IMG = "../img/";
+const SALA = i => `${IMG}fresca/escape/sala_0${i+1}.webp`, BACKICO = `<img class="ui" src="${IMG}fresca/ui/volver.webp" alt="">`;
+const backBtn = (id, label) => `<button class="fr-btn fr-btn--back" id="${id}">${BACKICO} ${label.replace(/^[←→\s]+/,"")}</button>`;
 const rnd = a => a[Math.floor(Math.random()*a.length)];
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -215,7 +220,7 @@ function pop(){ if(Date.now()-lastPop<900) return; lastPop=Date.now(); const im=
 function oops(fb,msg){ fb.innerHTML=`<img src="${IMG}fresca.webp" alt=""> ${msg||T.tryAgain}`; }
 function bad(el){ el.classList.add("bad"); setTimeout(()=>el.classList.remove("bad"),400); }
 function confetti(){ const e=["⭐","🎉","✨","🔓","🎊"]; for(let i=0;i<30;i++){ const s=document.createElement("div"); s.className="confetti"; s.textContent=rnd(e); s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(1.6+Math.random()*1.8)+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),3600); } }
-const langLinks = () => `<div class="langs"><a href="?lang=sv" class="${L==="sv"?"on":""}">SV</a><a href="?lang=en" class="${L==="en"?"on":""}">EN</a></div>`;
+const langLinks = () => `<div class="langs fr-langs"><a href="?lang=sv" class="${L==="sv"?"on":""}">SV</a><a href="?lang=en" class="${L==="en"?"on":""}">EN</a></div>`;
 
 /* ---------------- screens ---------------- */
 let R=null, S=null, tick=null;   // current room, room session
@@ -223,16 +228,17 @@ let R=null, S=null, tick=null;   // current room, room session
 function home(){
   clearInterval(tick); R=null;
   app.innerHTML = `
-  <div style="display:flex;justify-content:space-between;align-items:center"><a class="home" href="../index.html">${T.allGames}</a>${langLinks()}</div>
-  <header><h1 class="outline"><span class="w1">¡Escapa</span> <span class="w2">de los</span> <span class="w3">verbos!</span><span class="sub">🔐 ${T.sub}</span></h1></header>
-  <div class="fresca-row"><img class="fresca" src="${IMG}fresca.webp" alt="Fresca"><div class="bubble story">${T.story}</div></div>
-  <div class="panel"><p class="label">${T.choose}</p>
-   <div class="rooms">${ROOMS.map((r,i)=>{ const lock = r.secret && !secretOpen();
-     return `<button class="room ${lock?"lockedroom":""}" data-r="${i}" style="background:${r.col};${r.dark?"color:#fff;":""}${i%2?"transform:rotate(1deg)":"transform:rotate(-1deg)"}">
-     ${save[r.id]?`<i class="done">🔓 ${fmt(save[r.id])}</i>`:""}
-     <span class="ico">${lock?"🔒":r.icon}</span><b>${lock?"???":r.title}</b><span>${lock?T.secretLocked:r.sub[L]}</span><i class="lvl" style="color:var(--ink)">${r.lvl}</i></button>`;}).join("")}</div>
+  <div class="fr-top"><a class="fr-btn fr-btn--back" href="../index.html">${BACKICO} ¡A jugar!</a>${langLinks()}</div>
+  <div class="fr-header"><img class="fr-header__guide" src="${IMG}fresca/secciones/escape.webp" alt=""><div>
+    <h1 class="fr-rotulo">¡Escapa de los verbos!</h1><p class="fr-header__sub">${T.sub}</p></div></div>
+  <div class="fresca-row fr-story"><img class="fresca" src="${IMG}fresca.webp" alt="Fresca"><div class="fr-bubble bubble story">${T.story}</div></div>
+  <div class="fr-panel"><h2 class="fr-h2">${T.choose}</h2>
+   <div class="fr-grid rooms">${ROOMS.map((r,i)=>{ const lock = r.secret && !secretOpen();
+     return `<button class="fr-card room ${lock?"is-locked":""}" data-r="${i}">
+     ${save[r.id]?`<span class="fr-tag fr-tag--ok">${fmt(save[r.id])}</span>`:""}
+     <span class="fr-card__ico"><img src="${SALA(i)}" alt="#0${i+1}"></span><span class="fr-card__kicker">${r.lvl}</span><span class="fr-card__title">${lock?"???":r.title}</span><span class="fr-card__sub">${lock?T.secretLocked:r.sub[L]}</span></button>`;}).join("")}</div>
    <div class="feedback" id="hfb"></div></div>
-  <footer>✏️ Fresca: diseño de Elliot</footer>`;
+  <p class="fr-muted" style="margin-top:var(--sp-5);text-align:center">✏️ Fresca: diseño de Elliot</p>`;
   app.querySelectorAll(".room").forEach(b=>b.onclick=()=>{
     const r = ROOMS[+b.dataset.r];
     if(r.secret && !secretOpen()){ bad(b); oops(document.getElementById("hfb"), T.secretLocked); return; }
@@ -246,16 +252,17 @@ function startRoom(i){
   clearInterval(tick); tick=setInterval(()=>{ const t=document.getElementById("time"); if(t) t.textContent="⏱️ "+fmt(Math.floor((Date.now()-S.start)/1000)); },1000);
   roomView();
 }
-const timerHTML = () => `<div class="timer" id="time">⏱️ ${fmt(Math.floor((Date.now()-S.start)/1000))}</div>`;
+const timerHTML = () => `<div class="timer fr-stars" id="time">⏱️ ${fmt(Math.floor((Date.now()-S.start)/1000))}</div>`;
 
 function roomView(){
   app.innerHTML = `
-  <div class="topbar"><button class="back" id="toRooms">${T.rooms}</button><div style="flex:1"></div>${timerHTML()}</div>
-  <header><h1 class="outline"><span class="w1">${R.icon} ${R.title}</span><span class="sub">${R.lvl} · ${R.sub[L]}</span></h1></header>
-  <div class="fresca-row"><img class="fresca" src="${IMG}fresca.webp" alt="Fresca"><div class="bubble">${R.secret?T.secretStory+"<br>":""}${T.roomIntro}</div></div>
+  <div class="fr-top">${backBtn("toRooms", T.rooms)}${timerHTML()}</div>
+  <div class="fr-header"><img class="fr-header__guide" src="${SALA(S.i)}" alt=""><div>
+    <h1 class="fr-rotulo fr-rotulo--unit">${R.title}</h1><p class="fr-header__sub">${R.lvl} · ${R.sub[L]}</p></div></div>
+  <div class="fresca-row fr-story"><img class="fresca" src="${IMG}fresca.webp" alt="Fresca"><div class="fr-bubble bubble">${R.secret?T.secretStory+"<br>":""}${T.roomIntro}</div></div>
   <div class="chests">${R.puzzles.map((p,k)=>`<button class="chest ${S.solved[k]?"solved":""}" data-k="${k}">
      ${S.solved[k]?`<span class="digit">${S.digits[k]}</span>`:`<span class="big">🧰</span>`}<b>${k+1}. ${T.names[p]}</b></button>`).join("")}</div>
-  <div class="panel" style="margin-top:20px"><p class="label">${T.lock}</p>
+  <div class="fr-panel" style="margin-top:var(--sp-5)"><h2 class="fr-h2">${T.lock.replace(/^\S+\s/,"")}</h2>
    <div class="lock">${R.puzzles.map((p,k)=>`<div><input inputmode="numeric" maxlength="1" data-k="${k}" aria-label="${T.position} ${k+1}"><div class="pos">${T.position} ${k+1}</div></div>`).join("")}
    <button class="open" id="open">${T.open}</button></div><div class="feedback" id="fb"></div></div>`;
   document.getElementById("toRooms").onclick = home;
@@ -275,12 +282,12 @@ function win(){
   if(!save[R.id] || secs < save[R.id]){ save[R.id]=secs; store(); }
   confetti(); say("¡Chao pescao!");
   const nxt = S.i+1 < ROOMS.length && (!ROOMS[S.i+1].secret || secretOpen());
-  app.innerHTML = `<div class="stage end">
-    <div class="door">${R.secret?"🗝️🏆":"🚪🔓"}</div>
+  app.innerHTML = `<div class="stage end fr-panel">
+    <img class="door" src="${SALA(S.i)}" alt="" style="width:130px">
     <img src="${IMG}chao.webp" style="width:min(320px,75%);transform:rotate(-3deg)" alt="¡Chao pescao!"><br>
     <img class="fresca" src="${IMG}fresca.webp" alt="Fresca">
-    <h2 class="outline">${T.win} ${fmt(secs)}!</h2>
-    <div class="opts">${nxt?`<button class="next" id="nx">${T.next}</button>`:""}<button class="next" id="ag" style="background:var(--lime)">${T.again}</button><button class="next" id="hm" style="background:#fff">${T.rooms}</button></div></div>`;
+    <h2 class="fr-end__msg">${T.win} ${fmt(secs)}!</h2>
+    <div class="fr-actions">${nxt?`<button class="fr-btn fr-btn--main" id="nx">${T.next}</button>`:""}<button class="fr-btn ${nxt?"":"fr-btn--main"}" id="ag">${T.again.replace(/^\S+\s/,"")}</button><button class="fr-btn" id="hm">${T.rooms.replace(/^[←\s]+/,"")}</button></div></div>`;
   if(nxt) document.getElementById("nx").onclick=()=>startRoom(S.i+1);
   document.getElementById("ag").onclick=()=>startRoom(S.i);
   document.getElementById("hm").onclick=home;
@@ -290,9 +297,9 @@ function win(){
 function puzzle(k){
   const type = R.puzzles[k];
   app.innerHTML = `
-  <div class="topbar"><button class="back" id="toRoom">${T.room}</button><div class="bar"><i style="width:0%"></i></div>${timerHTML()}</div>
-  <div class="task outline">${k+1}. ${T.names[type]}<span class="sub">${T.how[type]}</span></div>
-  <div class="stage" id="stage"></div>`;
+  <div class="fr-gamebar">${backBtn("toRoom", T.room)}<div class="fr-progress bar"><i style="width:0%"></i></div>${timerHTML()}</div>
+  <div class="fr-gametitle"><h2 class="fr-rotulo">${k+1}. ${T.names[type]}</h2><p class="fr-muted" style="margin:6px 0 0">${T.how[type]}</p></div>
+  <div class="stage fr-panel fr-stage" id="stage"></div>`;
   document.getElementById("toRoom").onclick = roomView;
   const stage = document.getElementById("stage");
   const done = () => {
@@ -484,6 +491,7 @@ PUZ.traduceMix = (stage, done) => {
 };
 
 home();
+if(location.search.includes("aj-test")) window.__esc={ code:()=>S.digits.join("") };
 })();
 </script>
 </body>
