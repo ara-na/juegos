@@ -9,8 +9,14 @@
    FRESCA_STYLE_GUIDE.md y design/ASSETS.md (lista de lo que falta).
    ===================================================================== */
 window.FRESCA_ASSETS = {
+  /* marca, poses de Fresca, secciones, tipos de juego, salas del escape (dirección artística, 6/12/2026) */
+  logo: "fresca/marca/logo_ajugar.webp",
+  fresca: { saluda:"fresca/personajes/fresca_saluda.webp", piensa:"fresca/personajes/fresca_piensa.webp", celebra:"fresca/personajes/fresca_celebra.webp" },
+  sections: { arcade:"fresca/secciones/arcade.webp", mira:"fresca/secciones/mira.webp", escape:"fresca/secciones/escape.webp", album:"fresca/secciones/album.webp", reto:"fresca/secciones/reto.webp" },
+  gameTypes: { match:"fresca/juegos/emparejar.webp", choose:"fresca/juegos/elegir.webp", listen:"fresca/juegos/escuchar.webp", spell:"fresca/juegos/deletrear.webp", memory:"fresca/juegos/memoria.webp", sentence:"fresca/juegos/frase.webp", gap:"fresca/juegos/hueco.webp" },
+  escapeRooms: ["fresca/escape/sala_01.webp","fresca/escape/sala_02.webp","fresca/escape/sala_03.webp","fresca/escape/sala_04.webp","fresca/escape/sala_05.webp","fresca/escape/sala_06.webp"],
   /* iconos de interfaz (dirección artística) */
-  ui: { star:"fresca/ui/estrella.webp", heart:"fresca/ui/corazon.webp", heartEmpty:"fresca/ui/corazon_vacio.webp", trophy:"fresca/ui/trofeo.webp", sound:"fresca/ui/sonido.webp", lock:"fresca/ui/candado.webp", album:"fresca/ui/album.webp" },
+  ui: { back:"fresca/ui/volver.webp", menu:"fresca/ui/menu.webp", hint:"fresca/ui/pista.webp", lang:"fresca/ui/idioma.webp", close:"fresca/ui/cerrar.webp", clock:"fresca/ui/reloj.webp", next:"fresca/ui/siguiente.webp", star:"fresca/ui/estrella.webp", heart:"fresca/ui/corazon.webp", heartEmpty:"fresca/ui/corazon_vacio.webp", trophy:"fresca/ui/trofeo.webp", sound:"fresca/ui/sonido.webp", lock:"fresca/ui/candado.webp", album:"fresca/ui/album.webp" },
   /* Doradas legendarias (celebración) */
   doradas: { record:"fresca/recompensas/dorada_trofeo.webp", fiel:"fresca/recompensas/dorada_fresca.webp", estrellas:"fresca/recompensas/dorada_estrella.webp", seccion:"fresca/recompensas/dorada_medalla.webp", coleccion:"fresca/recompensas/dorada_podio.webp", album:"fresca/recompensas/dorada_corona.webp" },
   pro: "fresca/recompensas/insignia_pro.webp",

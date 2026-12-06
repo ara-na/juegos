@@ -17,10 +17,22 @@
 <!-- ======================= AMBIENTE PAPEL ======================= -->
 <main class="fr-wrap">
 
+<section class="demo-sec" id="sec-logo">
+  <p class="demo-label">0 · Logotipo y Fresca de portada</p>
+  <div class="fr-panel" style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center">
+    <img src="../img/fresca/marca/logo_ajugar.webp" alt="¡A jugar!" style="width:min(520px,100%)">
+    <img src="../img/fresca/personajes/fresca_saluda.webp" alt="" style="width:150px">
+  </div>
+  <div class="fr-panel" style="margin-top:16px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center;background:var(--arc-bg)">
+    <img src="../img/fresca/marca/logo_ajugar.webp" alt="" style="width:min(360px,100%)">
+    <img src="../img/fresca/marca/logo_ajugar.webp" alt="" style="width:140px">
+  </div>
+</section>
+
 <section class="demo-sec" id="sec-menu">
   <p class="demo-label">1 · Cabecera y menú de grupo (estructura actual)</p>
   <div class="fr-top">
-    <a class="fr-btn fr-btn--back" href="#">← ¡A jugar!</a>
+    <a class="fr-btn fr-btn--back" href="#"><img class="ui" src="../img/fresca/ui/volver.webp" alt=""> ¡A jugar!</a>
     <span class="fr-stars"><img src="../img/fresca/ui/estrella.webp" alt="">128</span>
   </div>
   <div class="fr-header">
@@ -34,9 +46,9 @@
   <div class="fr-panel">
     <h2 class="fr-h2">Välj ett tema</h2>
     <div class="fr-grid">
-      <a class="fr-card fr-card--now" href="#"><span class="fr-tag">NU</span><span class="fr-card__ico"><span class="fr-prov">🕵️</span></span><span class="fr-card__kicker">Projekt v.49–51</span><span class="fr-card__title">¿Cómo es?</span><span class="fr-card__sub">Beskriva personer: es / tiene / lleva</span></a>
-      <a class="fr-card" href="#"><span class="fr-card__ico"><span class="fr-prov">🎬</span></span><span class="fr-card__kicker">Kap 2</span><span class="fr-card__title">¿Qué están haciendo?</span><span class="fr-card__sub">estar + gerundium, yrken, drömmar</span></a>
-      <a class="fr-card" href="#"><span class="fr-card__ico"><span class="fr-prov">🍽️</span></span><span class="fr-card__kicker">Kap 1</span><span class="fr-card__title">¡Buen provecho!</span><span class="fr-card__sub">Mat, beställa på restaurang, recept</span></a>
+      <a class="fr-card fr-card--now" href="#"><span class="fr-tag">NU</span><span class="fr-code">P1</span><span class="fr-card__kicker">Projekt v.49–51</span><span class="fr-card__title">¿Cómo es?</span><span class="fr-card__sub">Beskriva personer: es / tiene / lleva</span></a>
+      <a class="fr-card" href="#"><span class="fr-code">K2</span><span class="fr-card__kicker">Kap 2</span><span class="fr-card__title">¿Qué están haciendo?</span><span class="fr-card__sub">estar + gerundium, yrken, drömmar</span></a>
+      <a class="fr-card" href="#"><span class="fr-code">K1</span><span class="fr-card__kicker">Kap 1</span><span class="fr-card__title">¡Buen provecho!</span><span class="fr-card__sub">Mat, beställa på restaurang, recept</span></a>
     </div>
   </div>
   <div class="fr-grid" style="grid-template-columns:1fr;margin-top:var(--sp-4)">
@@ -44,17 +56,17 @@
       <span class="fr-arcstrip"><img src="../img/arcade/snake.webp" alt=""><img src="../img/arcade/topos.webp" alt=""><img src="../img/arcade/rain.webp" alt=""><img src="../img/arcade/lad.webp" alt=""><img src="../img/arcade/pac.webp" alt=""><img src="../img/arcade/bloques.webp" alt=""></span>
       <span><span class="fr-card__title">Arcade</span><br><span class="fr-card__sub">Snabba spel med ordförrådet · 6 spel</span></span>
     </a>
-    <a class="fr-card fr-card--wide" href="#"><span class="fr-card__ico"><span class="fr-prov">🔐</span></span><span><span class="fr-card__title">¡Escapa de los verbos!</span><br><span class="fr-card__sub">Escape room: presens, ser/estar/tener/ir, futurum, perfekt, gerundium</span></span></a>
-    <a class="fr-card fr-card--wide" href="#"><span class="fr-card__ico"><span class="fr-prov">🎬</span></span><span><span class="fr-card__title">Mira y piensa</span><br><span class="fr-card__sub">Titta på en låt och svara på frågor</span></span></a>
-    <a class="fr-card fr-card--wide" href="#"><span class="fr-card__ico"><img src="../img/fresca/ui/album.webp" alt=""></span><span><span class="fr-card__title">Mitt album</span><br><span class="fr-card__sub">Aprendiz · 14/67 klistermärken</span></span><span class="fr-btn fr-btn--main fr-card__cta">Öppna</span></a>
+    <a class="fr-card fr-card--wide" href="#"><span class="fr-card__ico"><img src="../img/fresca/secciones/escape.webp" alt=""></span><span><span class="fr-card__title">¡Escapa de los verbos!</span><br><span class="fr-card__sub">Escape room: presens, ser/estar/tener/ir, futurum, perfekt, gerundium</span></span></a>
+    <a class="fr-card fr-card--wide" href="#"><span class="fr-card__ico"><img src="../img/fresca/secciones/mira.webp" alt=""></span><span><span class="fr-card__title">Mira y piensa</span><br><span class="fr-card__sub">Titta på en låt och svara på frågor</span></span></a>
+    <a class="fr-card fr-card--wide" href="#"><span class="fr-card__ico"><img src="../img/fresca/secciones/album.webp" alt=""></span><span><span class="fr-card__title">Mitt album</span><br><span class="fr-card__sub">Aprendiz · 14/67 klistermärken</span></span><span class="fr-btn fr-btn--main fr-card__cta">Öppna</span></a>
   </div>
-  <p class="fr-muted" style="margin-top:12px">Los iconos con borde discontinuo y etiqueta PROV son provisionales: se sustituyen por los iconos Fresca en cuanto lleguen.</p>
+  <p class="fr-muted" style="margin-top:12px">Temas identificados por su código de libro (K = kapitel, U = unit, P = proyecto) en la tipografía de rótulos con reborde oscuro: sin icono por tema.</p>
 </section>
 
 <section class="demo-sec" id="sec-juego">
   <p class="demo-label">2 · Pantalla de juego (distribución actual de respuestas)</p>
   <div class="fr-gamebar">
-    <a class="fr-btn fr-btn--back" href="#">← Meny</a>
+    <a class="fr-btn fr-btn--back" href="#"><img class="ui" src="../img/fresca/ui/volver.webp" alt=""> Meny</a>
     <div class="fr-progress"><i style="width:40%"></i></div>
     <span class="fr-stars"><img src="../img/fresca/ui/estrella.webp" alt="">128</span>
   </div>
@@ -75,7 +87,7 @@
 <section class="demo-sec" id="sec-final">
   <p class="demo-label">3 · Pantalla final (con logro nuevo en esta partida)</p>
   <div class="fr-panel fr-end">
-    <img class="fr-end__guide" src="../img/pj/coco.webp" alt="">
+    <img class="fr-end__guide" src="../img/fresca/personajes/fresca_celebra.webp" alt="">
     <p class="fr-end__msg">¡Qué fuerte!</p>
     <p class="fr-end__stars"><img src="../img/fresca/ui/estrella.webp" alt="" style="width:26px;vertical-align:-5px"> +8 estrellas</p>
     <div class="fr-rewards">
@@ -106,7 +118,7 @@
 <section class="demo-sec" id="sec-arcade">
   <p class="demo-label">5 · Noche neón: Arcade (seis juegos)</p>
   <div class="fr-top">
-    <a class="fr-btn fr-btn--back" href="#">← Teman</a>
+    <a class="fr-btn fr-btn--back" href="#"><img class="ui" src="../img/fresca/ui/volver.webp" alt=""> Teman</a>
     <span class="fr-stars"><img src="../img/fresca/ui/estrella.webp" alt="">128</span>
   </div>
   <h1 class="fr-rotulo" style="margin-bottom:24px">Arcade</h1>
