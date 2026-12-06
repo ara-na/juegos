@@ -245,3 +245,8 @@ body.amb-noche{min-height:100vh}
 .fr-counter--pro{background:var(--arc-hole)!important;color:var(--pro-green)!important;border-color:var(--pro-green)!important;font-family:var(--font-mono)}
 @media (max-width:559px){ .fr-arcgrid{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr-arccard{padding:var(--sp-3)} .fr-arccard img.logo{height:84px} .fr-arccard > span:not(.fr-counter){font-size:13px} }
 .fr-code--chip{margin-right:6px}
+/* Fase 2 · Pantalla final del Arcade (noche neón, mismo marco que las tarjetas del Arcade) */
+.fr-end--noche{background:var(--ink);border:var(--bd);border-radius:var(--r-panel);box-shadow:var(--neon-frame);padding:var(--sp-5);color:var(--white)}
+.fr-end--noche .fr-end__msg,.fr-end--noche .fr-end__stars{color:var(--white)}
+.fr-end--noche .fr-reward{color:var(--ink)}
+@media (max-width:559px){ .fr-end--noche{padding:var(--sp-4)} }

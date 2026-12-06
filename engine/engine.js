@@ -399,12 +399,14 @@ function finish(again, earned, newSticker, total, menu, extra){
   const today=new Date().toISOString().slice(0,10); if(!state.days.includes(today)) state.days.push(today);
   save(); const fresh = checkAch();
   const drops = ALB.takeFresh(), st = drops.filter(d=>d.type==="album").map(d=>STICKERS[d.i]), colD = drops.filter(d=>d.type==="col");
-  if(G.fase2 && !document.body.classList.contains("arc")){ document.body.classList.add("fr");
+  const isArc = document.body.classList.contains("arc");
+  if(G.fase2 && isArc){ const g0 = again; again = ()=>{ plainBody(); g0(); }; document.body.classList.add("amb-noche"); }
+  if(G.fase2){ document.body.classList.add("fr");
     const cel = (FA.fresca||{}).celebra, rw = (k, body, cls="") => `<div class="fr-reward ${cls}"><span class="fr-reward__kicker">${plain(k).split("!")[0].replace(/^¡/,"")}</span>${body}</div>`;
     const plain = t => String(t).replace(/[^\p{L}\p{N}!¡?¿ .,]/gu,"").trim();
     app.innerHTML = `
   <div class="fr-top">${backBtn("back", S.back)}${frStars()}</div>
-  <div class="fr-panel fr-end stage end">
+  <div class="${isArc?"fr-end--noche":"fr-panel"} fr-end stage end">
     <img class="fr-end__guide" src="${cel && MASC==="fresca" ? IMG+cel : IMG+"pj/"+MASC+".webp"}" alt="">
     <p class="fr-end__msg">${rnd(PRAISE)}</p>
     <p class="fr-end__stars">${UI("star","⭐")} ${plain(S.youGot(earned))}</p>${extra?`<p class="fr-end__stars">${extra}</p>`:""}

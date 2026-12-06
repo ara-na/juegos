@@ -52,13 +52,15 @@
     .tbox{border:2px solid #000;border-radius:8px;padding:2px 10px;font-size:12px;font-weight:800}
   }
 </style>
-<script>if(new URLSearchParams(location.search).get("lang")==="es") document.write('<link rel="stylesheet" href="../engine/base.css"><link rel="stylesheet" href="../engine/components.css"><link rel="stylesheet" href="watch-fr.css">');</script>
+<link rel="stylesheet" href="../engine/base.css">
+<link rel="stylesheet" href="../engine/components.css">
+<link rel="stylesheet" href="watch-fr.css">
 <link rel="apple-touch-icon" href="../img/fresca/ui/icono_180.png">
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <div id="print"></div>
-<script>window.WQ=new URLSearchParams(location.search); window.WLANG=WQ.get("lang")==="es"?"es":"en"; window.WUI=WQ.get("ui")==="en"?"en":"sv"; window.FR=WLANG==="es"; if(FR){ document.body.classList.add("fr"); document.getElementById("app").className="wrap fr-wrap"; }</script>
+<script>window.WQ=new URLSearchParams(location.search); window.WLANG=WQ.get("lang")==="es"?"es":"en"; window.WUI=WQ.get("ui")==="en"?"en":"sv"; window.FR=true; if(FR){ document.body.classList.add("fr"); document.getElementById("app").className="wrap fr-wrap"; }</script>
 <script src="videos.js"></script>
 <script>if(WLANG==="es") document.write('<script src="videos-es.js"><\/script>');</script>
 <script>
@@ -94,8 +96,8 @@ function home(){
   const allSeen=LIVE().every(v=>S.log[v.id]);
   const n=Object.keys(S.log).length;
   app.innerHTML=`
-  ${FR?`<div class="fr-top"><a class="fr-btn fr-btn--back" href="../index.html">${BACKICO} ¡A jugar!</a><span class="fr-stars"><img src="../img/fresca/secciones/mira.webp" alt=""><span>${n}</span></span></div>
-  <div class="fr-header fresca-row"><img class="fr-header__guide fresca" src="../img/pj/pera.webp" alt="Pera"><div><h1 class="fr-rotulo">Mira y piensa</h1><div class="fr-bubble bubble" style="margin-top:12px">`:`${WLANG==="es"?`<a class="home" href="../index.html">🏠 ¡A jugar!</a>`:`<a class="home" href="../english-basics/">🍐 English Fun</a>`}
+  ${FR?`<div class="fr-top">${WLANG==="es"?`<a class="fr-btn fr-btn--back" href="../index.html">${BACKICO} ¡A jugar!</a>`:`<a class="fr-btn fr-btn--back" href="../english-basics/">${BACKICO} English Fun</a>`}<span class="fr-stars"><img src="../img/fresca/secciones/mira.webp" alt=""><span>${n}</span></span></div>
+  <div class="fr-header fresca-row"><img class="fr-header__guide fresca" src="../img/pj/pera.webp" alt="Pera"><div><h1 class="fr-rotulo">${WLANG==="es"?"Mira y piensa":"Watch & think"}</h1><div class="fr-bubble bubble" style="margin-top:12px">`:`${WLANG==="es"?`<a class="home" href="../index.html">🏠 ¡A jugar!</a>`:`<a class="home" href="../english-basics/">🍐 English Fun</a>`}
   <header><h1 class="outline">${WLANG==="es"?`<span class="w3">Mira</span> <span class="w1">y piensa</span>`:`<span class="w3">Watch</span> <span class="w1">& think</span>`}</h1>
     <div class="stars">🎬 <span>${n}</span></div></header>
   <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">`}${allSeen?`Wow, you watched them all! 🏆 Ask your teacher for new videos.<span class="sv">Du har sett alla! Fråga din lärare efter nya videor.</span>`:`Pick one video. Watch it, then think!<span class="sv">Välj en video. Titta och tänk sen!</span>`}</div>${FR?"</div>":""}</div>

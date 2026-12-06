@@ -1,0 +1,54 @@
+/* English Fun (Studion) · Fase 2: clases antiguas con los valores del sistema Fresca (solo body.fr).
+   Mismo criterio que watch/watch-fr.css y engine/fr-legacy.css. Sin colores ni efectos nuevos. */
+body.fr{font-family:var(--font-body)}
+.fr .sv{display:block;font-family:var(--font-body);font-size:var(--fs-small);font-weight:800;color:var(--soft);letter-spacing:0;text-shadow:none;-webkit-text-stroke:0}
+.fr .fr-h2 .sv,.fr .label .sv{display:inline;margin-left:var(--sp-2)}
+.fr .fr-card__title + .sv{display:block}
+.fr .fr-end__stars .sv{margin-top:var(--sp-2)}
+
+/* cabeceras y barras de las pantallas que aún usan el marcado antiguo (extra.js, reading.js) */
+.fr h1.outline{font:400 var(--fs-rotulo)/1 var(--font-display);letter-spacing:.5px}
+.fr h1.outline span:not(.sv){color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+.fr .topbar{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-5)}
+.fr .back,.fr a.home{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-4);border:var(--bd);border-radius:var(--r-pill);background:var(--white);box-shadow:var(--sh-s);font:900 var(--fs-small)/1 var(--font-body);color:var(--ink);text-decoration:none;cursor:pointer}
+.fr .stars{display:inline-flex;align-items:center;gap:var(--sp-2);border:var(--bd);border-radius:var(--r-pill);background:var(--lime);box-shadow:var(--sh-s);font:900 22px/1 var(--font-body);color:var(--ink);padding:4px var(--sp-4) 4px var(--sp-2)}
+.fr .stars img.ui{width:30px;height:30px}
+.fr .task.outline{font:400 var(--fs-rotulo)/1 var(--font-display);color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink);text-align:center;margin-bottom:var(--sp-4)}
+
+/* paneles */
+.fr .panel{background:var(--white);border:var(--bd);border-radius:var(--r-panel);box-shadow:var(--sh);padding:var(--sp-5);margin:0 0 var(--sp-4);transform:none;color:var(--ink)}
+.fr .panel .label{font:900 var(--fs-h2)/1.2 var(--font-body);margin:0 0 var(--sp-3);color:var(--ink)}
+.fr .note{font-weight:700;color:var(--soft);font-size:var(--fs-small)}
+.fr .fresca-row .bubble,.fr .panel .bubble{border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh-s);font-family:var(--font-body)}
+.fr .panel .fresca-row{display:flex;align-items:center;gap:var(--sp-4);margin:var(--sp-3) 0}
+.fr .panel .fresca-row .fresca,.fr .titlebox .fresca{width:90px}
+.fr .ttl{font:400 28px/1.1 var(--font-display);color:var(--ink)}
+
+/* botones antiguos */
+.fr .topic{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--sp-4);border:var(--bd-s);border-radius:var(--r-pill);background:var(--white);font:800 var(--fs-small)/1 var(--font-body);color:var(--ink);box-shadow:none}
+.fr .topic.on{background:var(--pink);color:var(--white)}
+.fr .next{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);height:auto;padding:8px var(--sp-5);border:var(--bd);border-radius:var(--r-pill);box-shadow:var(--sh-s);font:900 var(--fs-text)/1.1 var(--font-body);color:var(--ink)!important;background:var(--white)!important;text-align:center}
+.fr .next#goMission,.fr .next#go,.fr .next#done,.fr .next#fin{background:var(--lime)!important;min-height:52px}
+.fr .opts{gap:var(--sp-3)}
+.fr .act:not(.fr-card){background:var(--white)!important;color:var(--ink)!important;border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh);transform:none;font-family:var(--font-body);font-weight:900;letter-spacing:0;font-size:var(--fs-h2);min-height:0;gap:var(--sp-2)}
+.fr .act:not(.fr-card) .sv{color:var(--soft)!important}
+
+/* misión del día */
+.fr .mission{background:var(--white)}
+.fr .mission.complete{background:var(--lime)}
+.fr .mi{border:var(--bd-s);border-radius:var(--r-card);background:var(--white);font-family:var(--font-body)}
+.fr .mi .box{border:var(--bd-s);border-radius:8px}
+.fr .feel{background:var(--white);border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh-s);font-family:var(--font-body)}
+.fr .feel.on{background:var(--lime)}
+.fr .row2{border-bottom:2px dashed var(--soft)}
+
+/* recompensas al terminar (mismo contenedor que .fr-reward) */
+.fr .newsticker,.fr .newsticker.gold,.fr .newsticker.colsticker{display:inline-flex;flex-direction:column;align-items:center;gap:var(--sp-2);margin:var(--sp-3) var(--sp-2) 0;padding:var(--sp-4) var(--sp-5);border:var(--bd);border-radius:var(--r-panel);background:var(--paper);color:var(--ink);box-shadow:none;font:900 var(--fs-small)/1.2 var(--font-body)}
+
+@media (max-width:559px){
+  .fr .panel{padding:var(--sp-4)}
+  .fr .fr-header__guide{width:84px}
+  .fr h1.outline,.fr .task.outline{font-size:34px}
+  .fr .fr-h2 .sv,.fr .label .sv{display:block;margin:2px 0 0}
+  .fr .newsticker{padding:var(--sp-3)}
+}
