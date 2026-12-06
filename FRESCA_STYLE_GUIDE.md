@@ -85,6 +85,13 @@ Pendientes de diseño, hoy son provisionales:
 - Una pegatina cada **15 ⭐** (`engine/album.js`). Con un 20 % de probabilidad es de una colección especial; si no, del álbum. Siempre una que el alumno no tenga, al azar.
 - Migración: se conservaron hasta 30 pegatinas del álbum anterior y las de colección ya conseguidas.
 
+## 7c. Código de tema (en lugar de icono)
+- Los temas no llevan icono: se identifican por su código en la tipografía de rótulos con reborde oscuro (`.fr-code`).
+- Capítulo del libro: **K** + número + letra (K1a, K2b, K2c). En MYP, **U** + número + letra (U1a…).
+- Todo lo que no es capítulo (verbos, describir personas, tiempo libre, una región, una receta…) es proyecto: **P** + número.
+- El código se deriva de la etiqueta del grupo (`labels` en la página de cada grupo); la fuente de verdad es la programación de Ara.
+- Estado (dic 2026): todos los grupos han llegado hasta la unidad 2c de su nivel. Revisión completa con el índice de los libros en Navidad.
+
 ## 8. Interfaz ⏳
 - Botones (primario, secundario, de nivel), tarjetas, paneles, barra de progreso, contador de estrellas, vidas, récords.
 - ✅ Arcade (decidido 6/12/2026): mantiene estética propia **oscura con brillos neón**. Los tokens `--arc-*` y los brillos del arcade quedan aprobados.
