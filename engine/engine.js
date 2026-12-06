@@ -420,8 +420,8 @@ function arcade(){ document.body.classList.add("arc");
     <button class="arcard" id="goSnake"><img class="arlogo" src="${IMG}arcade/snake.webp" alt="${AR.snake}"><span>${AR.snakeSub}</span><i>🏆 ${AR.best}: ${best}</i></button>
     <button class="arcard" id="goTopos"><img class="arlogo" src="${IMG}arcade/topos.webp" alt="${AR.topos}"><span>${AR.toposSub}</span><i>🏆 ${AR.best}: ${state.arc.best.topos||0}</i></button>
     <button class="arcard" id="goRain"><img class="arlogo" src="${IMG}arcade/rain.webp" alt="${AR.rain}"><span>${AR.rainSub}</span><i>🏆 ${AR.best}: ${state.arc.best.rain||0}</i></button>
-    <button class="arcard" id="goPac"><img class="arlogo" src="${IMG}pj/fresca.webp" alt="" style="height:130px"><b>🍓 ${AR.pac}</b><span>${AR.pacSub}</span><i>🏆 ${AR.best}: ${state.arc.best.pac||0}</i></button>
-    <button class="arcard" id="goLad"><span class="ladico">🪜</span><b>${AR.lad}</b><span>${AR.ladSub}</span><i>🕶️ PRO: ${(state.arc.pro||[]).length}</i></button>
+    <button class="arcard" id="goPac"><img class="arlogo" src="${IMG}arcade/pac.webp" alt="${AR.pac}"><span>${AR.pacSub}</span><i>🏆 ${AR.best}: ${state.arc.best.pac||0}</i></button>
+    <button class="arcard" id="goLad"><img class="arlogo" src="${IMG}arcade/lad.webp" alt="${AR.lad}"><span>${AR.ladSub}</span><i>🕶️ PRO: ${(state.arc.pro||[]).length}</i></button>
     <div class="arcard soon"><b>🔜</b><span>${AR.soon}</span></div>
   </div>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
