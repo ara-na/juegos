@@ -82,9 +82,9 @@ Pendientes de diseño, hoy son provisionales:
 
 ## 8. Interfaz ⏳
 - Botones (primario, secundario, de nivel), tarjetas, paneles, barra de progreso, contador de estrellas, vidas, récords.
-- Arcade: ¿estética oscura propia o la misma que el resto de la web?
+- ✅ Arcade (decidido 6/12/2026): mantiene estética propia **oscura con brillos neón**. Los tokens `--arc-*` y los brillos del arcade quedan aprobados.
 - Iconografía de interfaz (🔊, 🔒, ⭐, ❤️…): ¿iconos propios o se mantienen emojis?
-- Dibujos del vocabulario: ¿se mantienen los emojis como apoyo didáctico o se ilustran?
+- ✅ Dibujos del vocabulario (decidido 6/12/2026): **se mantienen los emojis** por ahora. Si se ilustran más adelante: primero se cierra la lista completa de necesidades y luego se encarga todo de una vez siguiendo este manual.
 
 ## 9. Especificaciones de entrega
 - **Coherencia de las hojas:** cada hoja nueva debe respetar la lista cerrada de elementos que se pidió (mismos elementos, mismo orden, sin repetidos entre secciones). Si una regeneración cambia elementos o el trazo, hay que revisarla antes de integrarla.
