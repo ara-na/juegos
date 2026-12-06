@@ -289,7 +289,7 @@ const ACTS = [
   {id:"gap", ico:"✍️", col:"var(--orange)", need:"gaps"}, {id:"qa", ico:"💬", col:"var(--red)", need:"qa", min:3},
   {id:"read", ico:"📖", col:"var(--cyan)", need:"readings"}
 ];
-function unitMenu(){ document.body.classList.remove("arc");
+function unitMenu(){ document.body.classList.remove("arc"); if(G.fase2) return unitMenuFr();
   const cur = state.topics[U.id] || Object.keys(U.topics)[0];
   const acts = ACTS.filter(a=>!a.need || (U[a.need] && U[a.need].length >= (a.min||1)));
   app.innerHTML = `
@@ -306,9 +306,41 @@ function unitMenu(){ document.body.classList.remove("arc");
   app.querySelectorAll(".act").forEach(b=>b.onclick=()=>GAMES[b.dataset.a]());
 }
 
+function backBtn(id, label){ const up = FA.ui||{}; return `<button class="fr-btn fr-btn--back" id="${id}">${up.back?`<img class="ui" src="${IMG+up.back}" alt="">`:"←"} ${esc(String(label).replace(/^[^\wÅÄÖåäö¡¿]+\s*/u,""))}</button>`; }
+const frStars = () => `<span class="fr-stars">${UI("star","⭐")}<span id="starCount">${state.stars}</span></span>`;
+function unitMenuFr(){ document.body.classList.add("fr");
+  const cur = state.topics[U.id] || Object.keys(U.topics)[0];
+  const acts = ACTS.filter(a=>!a.need || (U[a.need] && U[a.need].length >= (a.min||1)));
+  const gt = FA.gameTypes || {}, lab = G.labels && G.labels[U.id] ? G.labels[U.id] : "";
+  app.innerHTML = `
+  <div class="fr-top">${backBtn("toUnits", S.units)}${frStars()}</div>
+  <div class="fr-header fresca-row">
+    <img class="fr-header__guide fresca" src="${IMG}pj/${MASC}.webp" alt="${PJ[MASC]}">
+    <div>
+      <span class="fr-code">${themeCode(lab)}</span>${lab?` <span class="fr-card__kicker">${esc(lab)}</span>`:""}
+      <h1 class="fr-rotulo fr-rotulo--unit">${esc(U.title)}${state.gold[U.id]?` <img class="ui" src="${IMG}fresca/recompensas/medalla_oro.webp" alt="🥇">`:""}</h1>
+      <p class="fr-header__sub">${esc(G.name)} · ${esc(tr(U.sub))}</p>
+      <div class="fr-bubble" style="margin-top:12px">${S.pick}</div>
+    </div>
+  </div>
+  <div class="fr-panel"><h2 class="fr-h2">${S.chooseTopic}</h2>
+    <div class="fr-chips">${Object.entries(U.topics).map(([k,v])=>`<button class="topic fr-chip" aria-pressed="${k===cur}" data-t="${k}">${v.icon} ${esc(tr(v.name))}</button>`).join("")}</div>
+    <p class="fr-muted" style="margin:var(--sp-3) 0 0">${S.topicNote}</p></div>
+  <div class="fr-panel" style="margin-top:var(--sp-4)"><h2 class="fr-h2">${S.chooseGame}</h2>
+    <div class="fr-grid fr-grid--acts">${acts.map(a=>`<button class="act fr-card fr-act" data-a="${a.id}"><span class="fr-act__ico">${gt[a.id]?`<img src="${IMG+gt[a.id]}" alt="">`:`<span class="fr-prov" title="provisional">${a.ico}</span>`}</span><span class="fr-card__title">${S.g[a.id][0]}</span><span class="fr-card__sub">${S.g[a.id][1]}</span></button>`).join("")}</div></div>`;
+  document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
+  app.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{ state.topics[U.id]=b.dataset.t; save(); unitMenu(); });
+  app.querySelectorAll(".act").forEach(b=>b.onclick=()=>GAMES[b.dataset.a]());
+  proDoor();
+}
+
 /* ---------- shell ---------- */
 function shell(id){ document.body.classList.remove("arc"); markMode(id); curGame = (U ? U.id : "") + ":" + id;
-  app.innerHTML = `
+  if(G.fase2){ document.body.classList.add("fr"); app.innerHTML = `
+  <div class="fr-gamebar">${backBtn("back", S.back)}<div class="fr-progress bar"><i style="width:0%"></i></div>${frStars()}</div>
+  <div class="fr-gametitle"><h2 class="fr-rotulo">${S.g[id][0]}</h2><p class="fr-muted" style="margin:6px 0 0">${S.g[id][2]}</p></div>
+  <div class="stage fr-panel fr-stage" id="stage"></div>`; }
+  else app.innerHTML = `
   <div class="topbar"><button class="back" id="back">${S.back}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
   <div class="task outline">${S.g[id][0]}<span class="sub">${S.g[id][2]}</span></div>
   <div class="stage" id="stage"></div>`;
@@ -326,7 +358,24 @@ function finish(again, earned, newSticker, total, menu, extra){
   const today=new Date().toISOString().slice(0,10); if(!state.days.includes(today)) state.days.push(today);
   save(); const fresh = checkAch();
   const drops = ALB.takeFresh(), st = drops.filter(d=>d.type==="album").map(d=>STICKERS[d.i]), colD = drops.filter(d=>d.type==="col");
-  app.innerHTML = `
+  if(G.fase2 && !document.body.classList.contains("arc")){ document.body.classList.add("fr");
+    const cel = (FA.fresca||{}).celebra, rw = (k, body, cls="") => `<div class="fr-reward ${cls}"><span class="fr-reward__kicker">${plain(k).split("!")[0].replace(/^¡/,"")}</span>${body}</div>`;
+    const plain = t => String(t).replace(/[^\p{L}\p{N}!¡?¿ .,]/gu,"").trim();
+    app.innerHTML = `
+  <div class="fr-top">${backBtn("back", S.back)}${frStars()}</div>
+  <div class="fr-panel fr-end stage end">
+    <img class="fr-end__guide" src="${cel && MASC==="fresca" ? IMG+cel : IMG+"pj/"+MASC+".webp"}" alt="">
+    <p class="fr-end__msg">${rnd(PRAISE)}</p>
+    <p class="fr-end__stars">${UI("star","⭐")} ${plain(S.youGot(earned))}</p>${extra?`<p class="fr-end__stars">${extra}</p>`:""}
+    ${(st.length||colD.length||newGold||fresh.length)?`<div class="fr-rewards">
+      ${st.map(x=>rw(plain(S.newSticker), art(x))).join("")}
+      ${colD.map(({c,i})=>rw(plain(S.newSticker), `<img src="${colImg(c,i)}" alt=""><b>${esc(c.items[i][1])}</b>`, "colsticker")).join("")}
+      ${newGold?rw(plain(S.newGold), goldBadge(U,true,true), "gold"):""}
+      ${fresh.map(a=>rw(plain(S.newAch), `${a.rare?`<img src="${IMG}${a.rare}.webp" alt="">`:art(a.ico)}<b>${a.n[L]}</b>${LEGEND[a.id]?`<img src="${IMG}pj/${LEGEND[a.id]}_card.webp" alt="" style="width:110px">`:""}`, "fr-reward--ach")).join("")}
+    </div>`:""}
+    <div class="fr-actions"><button class="fr-btn fr-btn--main" id="again">${plain(S.again)}</button><button class="fr-btn" id="tomenu">${plain(S.menu)}</button>${(fresh.length||newGold||drops.length)?`<button class="fr-btn" id="toAlb">${plain(S.album)}</button>`:""}</div>
+  </div>`;
+  } else app.innerHTML = `
   <div class="topbar"><button class="back" id="back">${S.back}</button><div style="flex:1"></div>${starsHTML()}</div>
   <div class="stage end"><img src="${IMG}chao.webp" style="width:min(320px,75%);transform:rotate(-3deg)" alt="¡Chao pescao!"><br>${guide()}<h2 class="outline">${rnd(PRAISE)}</h2>
     <div style="font-size:24px;font-weight:800">${S.youGot(earned)}</div>${extra?`<div style="font-size:22px;font-weight:900;margin-top:6px">${extra}</div>`:""}

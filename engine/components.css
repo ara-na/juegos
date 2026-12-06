@@ -176,3 +176,30 @@
 .fr-btn--back img.ui{width:24px;height:24px}
 button.fr-card{text-align:left;align-items:flex-start;font:inherit;width:100%}
 .fr-card__title img.ui{width:26px;height:26px;vertical-align:-5px}
+/* Fase 2 · menú de tema y pantallas de juego */
+.fr-rotulo--unit{font-size:40px;margin-top:var(--sp-2)}
+.fr-header .fr-code + .fr-card__kicker{vertical-align:middle}
+.fr-chips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.fr .topic.fr-chip{font-size:var(--fs-text)}
+.fr-grid--acts{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.fr .fr-act{transform:none;min-height:0;font-family:var(--font-body);letter-spacing:0;text-align:left;align-items:flex-start}
+.fr .fr-act:hover{transform:translateY(-2px)}
+.fr .fr-act:active{transform:translate(3px,3px);box-shadow:var(--sh-s)}
+.fr-act__ico{height:64px;display:flex;align-items:center;font-size:44px;line-height:1}
+.fr-act__ico img{height:64px;width:auto}
+.fr .fr-act .fr-card__sub{color:var(--soft);opacity:1;font-size:var(--fs-small)}
+.fr .fr-progress.bar{height:16px;border:var(--bd-s)}
+.fr .fr-progress.bar i{background:var(--pink);transition:width .3s}
+.fr .fr-stage{box-shadow:var(--sh);text-align:center;overflow:hidden}
+.fr .stage .opt,.fr .stage .next{font-family:var(--font-body);border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh-s)}
+.fr .stage .next{background:var(--lime)}
+.fr .fr-end{text-align:center}
+.fr .fr-end .fr-reward img{max-width:150px}
+@media (max-width:559px){ .fr-rotulo--unit{font-size:30px} .fr-grid--acts{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr-act__ico,.fr-act__ico img{height:48px} .fr .fr-act .fr-card__title{font-size:18px} .fr-gametitle .fr-rotulo{font-size:28px} .fr .fr-stage{padding:var(--sp-4)} }
+.fr-reward .art{width:150px;height:150px;font-size:110px;line-height:150px}
+.fr-reward.gold{background:var(--legend-glow,var(--paper))}
+.fr-reward.colsticker img{width:130px}
+.fr-reward__kicker{overflow-wrap:anywhere;text-align:center}
+.fr-reward.gold > :not(.fr-reward__kicker){max-width:100%;transform-origin:top center}
+@media (max-width:559px){ .fr .fr-end .fr-rewards{flex-wrap:wrap} .fr .fr-end .fr-reward{flex:1 1 40%} .fr-reward.gold > :not(.fr-reward__kicker){transform:scale(.8)} }
+@media (max-width:559px){ .fr .fr-end .fr-reward img{max-width:110px} .fr .fr-end .fr-reward__kicker{font-size:11px;overflow-wrap:normal;hyphens:auto} }
