@@ -4,84 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¡A jugar! · Juegos de idiomas</title>
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="engine/games.css">
 <link rel="icon" type="image/png" sizes="32x32" href="img/fresca/ui/icono_32.png">
+<link rel="stylesheet" href="engine/base.css">
+<link rel="stylesheet" href="engine/components.css">
 <style>
-  .hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:10px 0 24px}
-  .hero .fresca{width:150px}
-  .hero h1{font-size:60px}
-  .school{font-family:'Luckiest Guy',sans-serif;font-size:26px;margin:26px 0 12px;color:var(--cyan)}
-  .doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-  a.door{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border:var(--bd);box-shadow:var(--sh);border-radius:22px;padding:16px;min-height:140px;transition:transform .12s}
-  a.door:nth-child(odd){transform:rotate(-1.2deg)} a.door:nth-child(even){transform:rotate(1deg)}
-  a.door:hover{transform:rotate(0) translateY(-4px)}
-  a.door b{font-family:'Luckiest Guy',sans-serif;font-weight:400;font-size:34px;line-height:1}
-  a.door span{font-size:15px;font-weight:800}
-  a.door .ico{font-size:40px;line-height:1}
-  a.door .ico img{width:64px;height:64px;filter:drop-shadow(2px 2px 0 #141414)}
-  .contest{background:#fff;border:var(--bd);box-shadow:var(--sh);border-radius:22px;padding:18px;margin-top:6px}
-  .stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;margin:12px 0}
-  .stk{text-align:center;font-weight:900}
-  .stk img{width:100%;max-width:180px;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(3px 3px 0 #141414);transition:transform .15s}
-  .stk:nth-child(odd) img{transform:rotate(-4deg)} .stk:nth-child(even) img{transform:rotate(3deg)}
-  .stk img:hover{transform:rotate(0) scale(1.06)}
-  .stk span{display:block;font-family:'Luckiest Guy',sans-serif;font-weight:400;font-size:22px;margin-top:4px}
-  .cta{font-weight:800;line-height:1.5}
-  .stk .by{display:block;font-style:normal;font-weight:800;font-size:15px;color:#555}
+  .fr-home-hero{display:flex;align-items:center;justify-content:center;gap:var(--sp-5);flex-wrap:wrap;margin:var(--sp-3) 0 var(--sp-2)}
+  .fr-home-hero .logo{width:min(520px,100%)}
+  .fr-home-hero .guide{width:150px}
+  .fr-home-sub{text-align:center;margin:0 0 var(--sp-6)}
+  .fr-school{font:900 var(--fs-h2)/1.2 var(--font-body);margin:var(--sp-6) 0 var(--sp-3)}
+  .fr-door .fr-card__ico{height:64px}.fr-door .fr-card__ico img{height:64px}
+  .fr-door .fr-card__title{font-size:26px}
+  .fr-stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-4);margin:var(--sp-4) 0}
+  .fr-stk{text-align:center}
+  .fr-stk img{width:100%;max-width:170px;aspect-ratio:1;object-fit:contain}
+  .fr-stk b{display:block;font:900 var(--fs-text)/1.2 var(--font-body);margin-top:var(--sp-1)}
+  .fr-stk small{display:block;color:var(--soft);font-weight:800}
+  @media (max-width:559px){ .fr-wrap > .fr-grid{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr-door{padding:var(--sp-3)} .fr-door .fr-card__ico,.fr-door .fr-card__ico img{height:48px} .fr-home-hero .guide{width:110px} .fr-stickers{grid-template-columns:repeat(2,1fr)} .fr-door .fr-card__title{font-size:19px} }
 </style>
 <link rel="apple-touch-icon" href="img/fresca/ui/icono_180.png">
 </head>
-<body>
-<div class="wrap">
-  <div class="hero">
-    <img class="fresca" src="img/fresca.webp" alt="Fresca">
-    <div>
-      <img class="hello" src="img/hola.webp" alt="¡Hola caracola!" style="width:220px;max-width:100%">
-      <h1 class="outline"><span class="w1">¡A</span> <span class="w2">jugar!</span></h1>
-      <span class="sub">Juegos de idiomas · Spel på spanska · Spanish games</span>
+<body class="fr">
+<main class="fr-wrap">
+  <div class="fr-home-hero">
+    <img class="logo" src="img/fresca/marca/logo_ajugar.webp" alt="¡A jugar!">
+    <img class="guide" src="img/fresca/personajes/fresca_saluda.webp" alt="Fresca">
+  </div>
+  <p class="fr-muted fr-home-sub">Juegos de idiomas · Spel på spanska · Spanish games</p>
+
+  <h2 class="fr-school">ISK · International School of Karlskrona</h2>
+  <div class="fr-grid">
+    <a class="fr-card fr-door" href="myp12/"><span class="fr-card__ico"><img src="img/pj/manzana_icon.webp" alt=""></span><span class="fr-card__title">MYP 1-2</span><span class="fr-card__sub">Spanish · Units 1–3</span></a>
+    <a class="fr-card fr-door" href="myp34/"><span class="fr-card__ico"><img src="img/pj/pina_icon.webp" alt=""></span><span class="fr-card__title">MYP 3-4</span><span class="fr-card__sub">Spanish · Units 1–2</span></a>
+  </div>
+
+  <h2 class="fr-school">Wämöskolan</h2>
+  <div class="fr-grid">
+    <a class="fr-card fr-door" href="ak6/"><span class="fr-card__ico"><img src="img/pj/banana_icon.webp" alt=""></span><span class="fr-card__title">Åk 6</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
+    <a class="fr-card fr-door" href="ak7/"><span class="fr-card__ico"><img src="img/pj/arandano_icon.webp" alt=""></span><span class="fr-card__title">Åk 7</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
+    <a class="fr-card fr-door" href="ak8/"><span class="fr-card__ico"><img src="img/pj/durian_icon.webp" alt=""></span><span class="fr-card__title">Åk 8</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
+    <a class="fr-card fr-door" href="ak9/"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">Åk 9</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
+    <a class="fr-card fr-door" href="english-basics/"><span class="fr-card__ico"><img src="img/pj/pera_icon.webp" alt=""></span><span class="fr-card__title">English</span><span class="fr-card__sub">English basics · Engelska</span></a>
+  </div>
+
+  <h2 class="fr-school">Concurso de pegatinas</h2>
+  <div class="fr-panel">
+    <p style="margin:0;font-weight:800">¡Ya tenemos las primeras propuestas! / Här är de första bidragen! / Here are the first entries!</p>
+    <div class="fr-stickers">
+      <div class="fr-stk"><img src="img/concurso/chili.webp" alt="Pegatina: un chili con bigote y sombrero"><b>El Chili</b><small>de Sri</small></div>
+      <div class="fr-stk"><img src="img/concurso/rambutan.webp" alt="Pegatina: un rambután sonriente"><b>El Rambután</b><small>de Elliot</small></div>
+      <div class="fr-stk"><img src="img/concurso/reloj.webp" alt="Pegatina: un reloj con cara"><b>El Reloj</b><small>de Sila</small></div>
+      <div class="fr-stk"><img src="img/concurso/chaopescao.webp" alt="Pegatina: una serpiente que se come un pez y dice ¡Chao pescao!"><b>¡Chao pescao!</b><small>de Ben</small></div>
+      <div class="fr-stk"><img src="img/concurso/patoso.webp" alt="Pegatina: un gato mareado con una piel de plátano en la cabeza y dice ¡Qué patoso!"><b>¡Qué patoso!</b><small>de Paula</small></div>
+      <div class="fr-stk"><img src="img/concurso/baloncesto.webp" alt="Pegatina: una canasta y un balón con cara que celebran"><b>Baloncesto</b><small>de Samuel</small></div>
     </div>
+    <p style="margin:0;font-weight:800">✏️ ¿Y tú? Diseña tu pegatina y dásela a tu profe. Las ganadoras entran en la web.</p>
+    <p class="fr-muted" style="margin:var(--sp-1) 0 0">Rita ditt eget klistermärke och ge det till din lärare – vinnarna kommer med på sidan! · Draw your own sticker and give it to your teacher – the winners go on the website!</p>
   </div>
 
-  <div class="school">🌍 ISK · International School of Karlskrona</div>
-  <div class="doors">
-    <a class="door" href="myp12/" style="background:var(--lime)"><span class="ico"><img src="img/pj/manzana_icon.webp" alt=""></span><b>MYP 1-2</b><span>Spanish · Units 1–3</span></a>
-    <a class="door" href="myp34/" style="background:var(--pink)"><span class="ico"><img src="img/pj/pina_icon.webp" alt=""></span><b>MYP 3-4</b><span>Spanish · Units 1–2</span></a>
+  <h2 class="fr-school">Escape room · ¡En directo! · Reto</h2>
+  <div class="fr-grid">
+    <a class="fr-card fr-door" href="verbos/?lang=sv"><span class="fr-card__ico"><img src="img/fresca/secciones/escape.webp" alt=""></span><span class="fr-card__title">¡Escapa de los verbos!</span><span class="fr-card__sub">Åk 7–9 · på svenska</span></a>
+    <a class="fr-card fr-door" href="verbos/?lang=en"><span class="fr-card__ico"><img src="img/fresca/secciones/escape.webp" alt=""></span><span class="fr-card__title">¡Escapa de los verbos!</span><span class="fr-card__sub">MYP 1-4 · in English</span></a>
+    <a class="fr-card fr-door" href="live/"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">¡En directo!</span><span class="fr-card__sub">Skriv koden · Enter the code</span></a>
+    <a class="fr-card fr-door" href="reto/"><span class="fr-card__ico"><img src="img/pj/fresca_icon.webp" alt=""></span><span class="fr-card__title">¡Reto de clase!</span><span class="fr-card__sub">Projektor · Projector · Klassen mot Fresca</span></a>
   </div>
 
-  <div class="school">🏫 Wämöskolan</div>
-  <div class="doors">
-    <a class="door" href="ak6/" style="background:var(--lime)"><span class="ico"><img src="img/pj/banana_icon.webp" alt=""></span><b>Åk 6</b><span>Spanska · Kap 1–2</span></a>
-    <a class="door" href="ak7/" style="background:var(--pink)"><span class="ico"><img src="img/pj/arandano_icon.webp" alt=""></span><b>Åk 7</b><span>Spanska · Kap 1–2</span></a>
-    <a class="door" href="ak8/" style="background:var(--cyan)"><span class="ico"><img src="img/pj/durian_icon.webp" alt=""></span><b>Åk 8</b><span>Spanska · Kap 1–2</span></a>
-    <a class="door" href="ak9/" style="background:var(--orange)"><span class="ico"><img src="img/pj/coco_icon.webp" alt=""></span><b>Åk 9</b><span>Spanska · Kap 1–2</span></a>
-    <a class="door" href="english-basics/" style="background:#fff"><span class="ico"><img src="img/pj/pera_icon.webp" alt=""></span><b>English</b><span>English basics · Engelska</span></a>
-  </div>
-
-  <div class="school">🏆 Concurso de pegatinas</div>
-  <div class="contest">
-    <p class="cta">¡Ya tenemos las primeras propuestas! 🎉 / Här är de första bidragen! / Here are the first entries!</p>
-    <div class="stickers">
-      <div class="stk"><img src="img/concurso/chili.webp" alt="Pegatina: un chili con bigote y sombrero"><span>El Chili</span><i class="by">de Sri</i></div>
-      <div class="stk"><img src="img/concurso/rambutan.webp" alt="Pegatina: un rambután sonriente"><span>El Rambután</span><i class="by">de Elliot</i></div>
-      <div class="stk"><img src="img/concurso/reloj.webp" alt="Pegatina: un reloj con cara"><span>El Reloj</span><i class="by">de Sila</i></div>
-      <div class="stk"><img src="img/concurso/chaopescao.webp" alt="Pegatina: una serpiente que se come un pez y dice ¡Chao pescao!"><span>¡Chao pescao!</span><i class="by">de Ben</i></div>
-      <div class="stk"><img src="img/concurso/patoso.webp" alt="Pegatina: un gato mareado con una piel de plátano en la cabeza y dice ¡Qué patoso!"><span>¡Qué patoso!</span><i class="by">de Paula</i></div>
-      <div class="stk"><img src="img/concurso/baloncesto.webp" alt="Pegatina: una canasta y un balón con cara que celebran"><span>Baloncesto</span><i class="by">de Samuel</i></div>
-    </div>
-    <p class="cta">✏️ ¿Y tú? Diseña tu pegatina y dásela a tu profe. Las ganadoras entran en la web.<br>
-    <span class="sub">Rita ditt eget klistermärke och ge det till din lärare – vinnarna kommer med på sidan! · Draw your own sticker and give it to your teacher – the winners go on the website!</span></p>
-  </div>
-
-  <div class="school">🎮 Escape room · ¡En directo! · Reto</div>
-  <div class="doors">
-    <a class="door" href="verbos/?lang=sv" style="background:var(--purple);color:#fff"><span class="ico">🔐</span><b>¡Escapa de los verbos!</b><span>Åk 7–9 · på svenska</span></a>
-    <a class="door" href="verbos/?lang=en" style="background:var(--purple);color:#fff"><span class="ico">🔐</span><b>¡Escapa de los verbos!</b><span>MYP 1-4 · in English</span></a>
-    <a class="door" href="live/" style="background:var(--cyan)"><span class="ico"><img src="img/pj/coco_icon.webp" alt=""></span><b>¡En directo!</b><span>Skriv koden · Enter the code</span></a>
-    <a class="door" href="reto/" style="background:var(--lime)"><span class="ico"><img src="img/pj/fresca_icon.webp" alt=""></span><b>¡Reto de clase!</b><span>Projektor · Projector · Klassen mot Fresca</span></a>
-  </div>
-
-  <footer>✏️ <b>Fresca</b>, nuestra mascota, es un diseño original de <b>Elliot</b>. ¡Gracias, Elliot! Sus amigos frutales nacieron a partir de ella.<br> No accounts, no personal data · Inga konton, inga personuppgifter. · <a href="live/host.html" style="color:inherit">👩‍🏫 Profe: crear partida en directo</a></footer>
-</div>
+  <p class="fr-muted" style="margin-top:var(--sp-6);text-align:center">✏️ <b>Fresca</b>, nuestra mascota, es un diseño original de <b>Elliot</b>. ¡Gracias, Elliot! Sus amigos frutales nacieron a partir de ella.<br> No accounts, no personal data · Inga konton, inga personuppgifter. · <a href="live/host.html" style="color:inherit">Profe: crear partida en directo</a></p>
+</main>
 </body>
 </html>
