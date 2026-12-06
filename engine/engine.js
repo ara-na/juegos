@@ -182,7 +182,7 @@ function home(){ document.body.classList.remove("arc");
   <div class="panel"><p class="label">${S.chooseUnit}</p>
     <div class="units">${units.map(id=>{const u=window.UNITS[id]; return `<button class="unitcard ${id===G.current?'now':''}" data-u="${id}">${id===G.current?`<i class="badge">${S.now}</i>`:""}<span class="ico">${u.icon}${state.gold[id]?` <i class="goldmini">🥇</i>`:""}</span>${G.labels&&G.labels[id]?`<i class="kap">${esc(G.labels[id])}</i>`:""}<b>${esc(u.title)}</b><span>${esc(tr(u.sub))}</span></button>`;}).join("")}</div>
   </div>
-  <a class="unitcard arcadecard" href="#arcade"><span class="ico">🕹️</span><b>Arcade</b><span>${L==="sv"?"Snabba spel med ordförrådet · 🐍 Ormen · 🔨 Mullvadsjakten":"Fast games with the vocabulary · 🐍 The snake · 🔨 Whack-a-mole"}</span><i class="badge">NEW</i></a>
+  <a class="unitcard arcadecard" href="#arcade"><span class="ico">🕹️</span><b>Arcade</b><span>${L==="sv"?"Snabba spel med ordförrådet · 🐍 Ormen · 🔨 Mullvadsjakten · 🌧️ Ordregnet":"Fast games with the vocabulary · 🐍 The snake · 🔨 Whack-a-mole · 🌧️ Word rain"}</span><i class="badge">NEW</i></a>
   <a class="unitcard" href="../verbos/?lang=${L}" style="background:var(--purple);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🔐</span><b>¡Escapa de los verbos!</b><span style="color:#fff">${S.escape}</span></a>
   <a class="unitcard" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}" style="background:var(--pink);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🎬</span><b>Mira y piensa</b><span style="color:#fff">${L==="sv"?"Korta videor på spanska med frågor":"Short videos in Spanish with questions"}</span></a>
   ${albumSummary()}
@@ -389,12 +389,12 @@ GAMES.read = function(){
 /* ---------- 🕹️ ARCADE: games for using vocabulary with rhythm ---------- */
 const AR = {
   en:{ title:"Arcade", sub:"Play fast with the words you know", unit:"Vocabulary", all:"🎲 Everything", best:"Record",
-       snake:"The snake", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
+       snake:"The snake", rain:"Word rain", rainSub:"Write the word before it lands!", rainPh:"Write in Spanish…", rainHint:"Accents are a bonus: without them it still counts", rainAcc:"Watch the accent:", fishTip:"Type «pez» to catch the fish 🐟", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
        start:"Press an arrow key (or swipe) to start", lives:"Lives", eat:"Find and eat:",
        wrongW:"Oops! The right one:", howTo:"Arrow keys / WASD · swipe on a phone", fish:"A fish! Eat it for bonus points",
        newBest:"New record!", by:"Snake inspired by Ben's sticker", learnFirst:"Tip: learn the words in the units first, then play here." },
   sv:{ title:"Arcade", sub:"Spela snabbt med orden du kan", unit:"Ordförråd", all:"🎲 Allt", best:"Rekord",
-       snake:"Ormen", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
+       snake:"Ormen", rain:"Ordregnet", rainSub:"Skriv ordet innan det landar!", rainPh:"Skriv på spanska…", rainHint:"Accenter är bonus: utan dem räknas det ändå", rainAcc:"Tänk på accenten:", fishTip:"Skriv «pez» för att fånga fisken 🐟", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
        start:"Tryck på en piltangent (eller svep) för att börja", lives:"Liv", eat:"Hitta och ät:",
        wrongW:"Hoppsan! Rätt svar:", howTo:"Piltangenter / WASD · svep på mobilen", fish:"En fisk! Ät den för bonuspoäng",
        newBest:"Nytt rekord!", by:"Ormen är inspirerad av Bens klistermärke", learnFirst:"Tips: lär dig orden i temana först, spela sedan här." }
@@ -418,6 +418,7 @@ function arcade(){ document.body.classList.add("arc");
     <p class="note">${AR.learnFirst}</p></div>
   <div class="arcgrid">
     <button class="arcard" id="goSnake"><img src="${IMG}concurso/chaopescao.webp" alt=""><b>🐍 ${AR.snake}</b><span>${AR.snakeSub}</span><i>🏆 ${AR.best}: ${best}</i></button>
+    <button class="arcard" id="goRain"><span class="rnico">☁️<i>💧</i><i>✏️</i></span><b>🌧️ ${AR.rain}</b><span>${AR.rainSub}</span><i>🏆 ${AR.best}: ${state.arc.best.rain||0}</i></button>
     <button class="arcard" id="goTopos"><span class="tpico">${MOLE}</span><b>🔨 ${AR.topos}</b><span>${AR.toposSub}</span><i>🏆 ${AR.best}: ${state.arc.best.topos||0}</i></button>
     <div class="arcard soon"><b>🔜</b><span>${AR.soon}</span></div>
   </div>`;
@@ -426,6 +427,7 @@ function arcade(){ document.body.classList.add("arc");
   app.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{ state.arcT=b.dataset.at; save(); arcade(); });
   document.getElementById("goSnake").onclick = snake;
   document.getElementById("goTopos").onclick = topos;
+  document.getElementById("goRain").onclick = rain;
 }
 
 /* 🐍 La serpiente: a Spanish word appears, the snake eats the right picture. */
@@ -657,6 +659,97 @@ function topos(){ document.body.classList.add("arc");
   document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
   if(location.search.includes("aj-test")) window.__tp = ()=>({up:Object.fromEntries(Object.entries(up).map(([k,v])=>[k, v.fish?"fish":v.ok])), busy, over});
   hud();
+}
+
+
+/* 🌧️ Lluvia de palabras: pictures fall, write the Spanish word before they land (production + spelling). */
+const rnNorm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¡!¿?.,…]/g,"").replace(/\s+/g," ").trim();
+const rnBare = t => rnNorm(t).replace(/^(el|la|los|las|un|una|unos|unas) /,"");
+function rain(){ document.body.classList.add("arc");
+  const pool = arcPool(); if(pool.length < 3) return;
+  const ROUND = 15;
+  app.innerHTML = `
+  <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
+  <div class="snkhud"><div class="snkq rnq"><small>✏️</small><span id="rnlast">${AR.rainHint}</span></div>
+    <div class="snkst"><span id="slives"></span><span>🏆 <b id="spts">0</b></span></div></div>
+  <div class="rnboard" id="rnb"><div class="rnground"></div><div class="snkmsg" id="smsg" style="pointer-events:auto;cursor:pointer">▶ ${AR.tapStart}</div></div>
+  <form class="rnform" id="rnf" autocomplete="off"><input id="rni" lang="es" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${AR.rainPh}" aria-label="${AR.rainPh}">
+    <div class="rnacc">${["á","é","í","ó","ú","ñ","ü"].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join("")}</div></form>
+  <p class="note" style="text-align:center">${AR.fishTip}</p>`;
+  const board = document.getElementById("rnb"), inp = document.getElementById("rni");
+  let drops = [], lives = 3, pts = 0, done = 0, launched = 0, earned = 0, sticker = false, over = false, started = false, last = 0, nextAt = 0, missQ = [], deck = shuffle(pool), raf = 0, holdUntil = 0;
+  const H = () => board.clientHeight;
+  function hud(){ document.getElementById("slives").innerHTML = "❤️".repeat(lives) + "🖤".repeat(3-lives); document.getElementById("spts").textContent = pts;
+    const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
+  function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.pointerEvents = "none"; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
+  const fallMs = () => Math.max(5200, 9500 - done*300);
+  const smallPic = p => typeof p==="string" ? `<span style="font-size:48px;line-height:1">${p}</span>` : picHTML(p, 48);
+  function hintOf(w){ return w.split(" ").map(x=>x[0] + x.slice(1).replace(/[^\s]/g,"_")).join(" "); }
+  function spawn(fish){
+    let it = null;
+    if(!fish){ it = missQ.length && missQ[0].due <= launched ? missQ.shift().it : (deck.length ? deck.pop() : (deck = shuffle(pool)).pop());
+      if(drops.some(d=>d.it && d.it[0]===it[0])) return; launched++; }
+    const el = document.createElement("div"); el.className = "rndrop" + (fish ? " fishy" : "");
+    el.innerHTML = fish ? `<span class="tpemo">🐟</span>` : signHTML(it[1]) + `<small class="rnhint"></small>`;
+    board.appendChild(el);
+    const x = 8 + Math.random()*68;
+    el.style.left = x + "%";
+    drops.push({el, it, fish, t:0, dur: fish ? 6500 : fallMs(), hinted:false});
+  }
+  function pop(d, good){
+    drops = drops.filter(x=>x!==d);
+    d.el.classList.add(good ? "caught" : "splash"); setTimeout(()=>d.el.remove(), 500);
+  }
+  function lose(d){
+    pop(d, false); if(d.fish) return;
+    lives--; done++; missQ.push({it:d.it, due:launched+2}); hud(); say(d.it[0]);
+    board.classList.add("shake"); setTimeout(()=>board.classList.remove("shake"), 400);
+    msg(`<small>${AR.missed}</small><b>${esc(d.it[0])}</b><span>= ${smallPic(d.it[1])}</span>`, 1600);
+    holdUntil = performance.now() + 1700;
+    if(lives <= 0) return end();
+    if(done >= ROUND && !drops.some(x=>!x.fish)) end();
+  }
+  function frame(now){
+    if(over || !document.body.contains(board)) return stop();
+    const dt = last ? Math.min(60, now - last) : 0; last = now;
+    if(started && now >= holdUntil){
+      drops.forEach(d=>{ d.t += dt; const f = d.t / d.dur; d.el.style.transform = `translateY(${f*(H()-64)}px)`;
+        if(!d.fish && !d.hinted && f > .55){ d.hinted = true; d.el.querySelector(".rnhint").textContent = hintOf(d.it[0]); }
+        if(f >= 1) lose(d); });
+      const live = drops.filter(d=>!d.fish).length, max = done < 4 ? 1 : 2;
+      if(!over && launched < ROUND + missQ.length && done + live < ROUND && live < max && now >= nextAt){ spawn(false); nextAt = now + (live ? 2600 : 900); }
+      if(!over && done >= 3 && !drops.some(d=>d.fish) && Math.random() < .0015) spawn(true);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function check(final){
+    const v = inp.value; if(!v.trim()) return;
+    const nv = rnNorm(v), bv = rnBare(v);
+    const d = drops.find(d=> d.fish ? nv === "pez" || bv === "pez" : (nv === rnNorm(d.it[0]) || bv === rnBare(d.it[0])));
+    if(!d){ if(final){ inp.classList.add("no"); setTimeout(()=>inp.classList.remove("no"), 350); } return; }
+    inp.value = "";
+    if(d.fish){ pop(d, true); pts += 5; hud(); say("¡Chao pescao!");
+      msg(`<img src="${IMG}concurso/chaopescao.webp" alt="¡Chao pescao!" style="width:min(220px,55%)"><b style="font-size:26px">+5</b>`, 1300); return; }
+    pop(d, true); done++; earned++; pts += 10 + (d.hinted ? 0 : 5); if(addStar()) sticker = true; say(d.it[0]); hud();
+    const exactAcc = v.trim().toLowerCase().replace(/^(el|la|los|las|un|una|unos|unas) /,"") === d.it[0].toLowerCase().replace(/^(el|la|los|las|un|una|unos|unas) /,"");
+    const hasAcc = /[áéíóúñü]/i.test(d.it[0]);
+    document.getElementById("rnlast").innerHTML = hasAcc && !exactAcc ? `✓ ${AR.rainAcc} <b>${esc(d.it[0])}</b>` : `✓ <b>${esc(d.it[0])}</b>`;
+    if(done >= ROUND && !drops.some(x=>!x.fish)) end();
+  }
+  inp.addEventListener("input", ()=>check(false));
+  document.getElementById("rnf").onsubmit = e=>{ e.preventDefault(); check(true); };
+  app.querySelectorAll(".rnacc button").forEach(b=>b.onpointerdown = e=>{ e.preventDefault(); const st = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0,st) + b.dataset.c + inp.value.slice(inp.selectionEnd ?? st); inp.setSelectionRange(st+1, st+1); inp.focus(); check(false); });
+  function stop(){ over = true; cancelAnimationFrame(raf); }
+  function end(){
+    if(over) return; stop(); drops.forEach(d=>d.el.remove()); drops = []; inp.disabled = true;
+    const rec = pts > (state.arc.best.rain || 0); if(rec){ state.arc.best.rain = pts; save(); }
+    setTimeout(()=>finish(rain, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.rain}`), 1400);
+  }
+  const startBtn = document.getElementById("smsg");
+  startBtn.onclick = ()=>{ startBtn.style.display = "none"; startBtn.onclick = null; started = true; inp.focus(); };
+  document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
+  if(location.search.includes("aj-test")) window.__rn = ()=>({drops:drops.map(d=>d.fish ? "pez" : d.it[0]), over, done});
+  hud(); raf = requestAnimationFrame(frame);
 }
 
 /* ---------- routing: #unit-id opens a unit directly (good for QR codes) ---------- */

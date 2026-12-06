@@ -280,3 +280,25 @@ body.arc .arcard.soon{box-shadow:none}
 .tpk{position:absolute;right:6%;top:4%;font-size:12px;font-weight:900;color:rgba(207,200,255,.45)}
 @media (hover:none){.tpk{display:none}}
 .tphole.miss::before{box-shadow:inset 0 6px 0 #000,0 0 0 3px #ff4d4d}
+/* lluvia de palabras */
+.rnico{position:relative;font-size:64px;line-height:1;height:100px;display:block}
+.rnico i{position:absolute;font-size:30px;font-style:normal;background:none;padding:0}
+.rnico i:nth-child(1){left:8px;top:58px}.rnico i:nth-child(2){right:-6px;top:56px}
+.rnq span{flex:1;font-weight:800;color:var(--soft)}
+.rnq b{color:var(--pink);font-size:22px}
+.rnboard{position:relative;height:min(58vh,460px);max-width:700px;margin:0 auto;background:linear-gradient(#1b1140,#2a1766);border:4px solid var(--ink);border-radius:18px;box-shadow:0 0 0 3px var(--pink),6px 6px 0 3px var(--ink),0 0 28px rgba(255,47,160,.45);overflow:hidden}
+.rnboard.shake{animation:shake .4s}
+.rnground{position:absolute;left:0;right:0;bottom:0;height:10px;background:#33d4f2;box-shadow:0 0 18px #33d4f2}
+.rndrop{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:3px solid #33d4f2;box-shadow:0 0 12px rgba(51,212,242,.7);border-radius:16px 16px 22px 22px;padding:6px 10px;min-width:64px;max-width:44%;will-change:transform}
+.rndrop.fishy{border-color:var(--lime);box-shadow:0 0 16px var(--lime)}
+.rndrop .rnhint{font-weight:900;font-size:15px;letter-spacing:2px;color:var(--pink);white-space:nowrap}
+.rndrop .rnhint:empty{display:none}
+.rndrop.caught{animation:rncatch .5s forwards}
+.rndrop.splash{animation:rnsplash .5s forwards}
+@keyframes rncatch{to{transform:translateY(-40px) scale(1.4);opacity:0;border-color:var(--lime)}}
+@keyframes rnsplash{to{opacity:0;filter:blur(3px)}}
+.rnform{max-width:700px;margin:14px auto 0;display:flex;flex-direction:column;gap:8px}
+.rnform input{font:900 24px Nunito,system-ui,sans-serif;padding:12px 18px;border:4px solid var(--ink);border-radius:16px;box-shadow:0 0 0 3px #33d4f2;outline:none;width:100%;box-sizing:border-box}
+.rnform input.no{animation:shake .35s;box-shadow:0 0 0 3px #ff4d4d}
+.rnacc{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.rnacc button{background:#fff;border:3px solid var(--ink);border-radius:10px;font:900 18px Nunito,sans-serif;width:40px;height:38px;box-shadow:2px 2px 0 var(--ink)}
