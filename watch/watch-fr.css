@@ -1,0 +1,34 @@
+/* Mira y piensa (es) · Fase 2: clases antiguas con los valores del sistema Fresca (solo body.fr) */
+body.fr{font-family:var(--font-body)}
+.fr .sv{font-family:var(--font-body)}
+.fr .panel{background:var(--white);border:var(--bd);border-radius:var(--r-panel);box-shadow:var(--sh);padding:var(--sp-5);margin:0 0 var(--sp-4);transform:none}
+.fr .panel .label{font:900 var(--fs-h2)/1.2 var(--font-body);margin:0 0 var(--sp-3);color:var(--ink)}
+.fr .label .sv{font-size:var(--fs-small)}
+.fr .note{font-weight:700;color:var(--soft);font-size:var(--fs-small)}
+.fr .topic{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--sp-4);border:var(--bd-s);border-radius:var(--r-pill);background:var(--white);font:800 var(--fs-small)/1 var(--font-body);color:var(--ink);box-shadow:none}
+.fr .topic.on{background:var(--pink);color:var(--white)}
+.fr .next{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-5);border:var(--bd);border-radius:var(--r-pill);box-shadow:var(--sh-s);font:900 var(--fs-text)/1.1 var(--font-body);color:var(--ink);background:var(--white)!important}
+.fr .next#go,.fr .next#done,.fr .next#fin,.fr .next#rs,.fr .next#more{background:var(--lime)!important;color:var(--ink)!important;min-height:52px}
+.fr .act{background:var(--white)!important;border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh);transform:none;font-family:var(--font-body);font-weight:900;letter-spacing:0;font-size:var(--fs-h2);min-height:0;gap:var(--sp-2)}
+.fr .act .sv{font-size:var(--fs-small)}
+.fr .vcard{border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh);font-family:var(--font-body)}
+.fr .vcard img{border-bottom:var(--bd-s)}
+.fr .tag{font-family:var(--font-body)}
+.fr .player{border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh)}
+.fr .q{border:var(--bd-s);border-radius:var(--r-card);font-family:var(--font-body)}
+.fr .q textarea,.fr .panel textarea,.fr .panel input[type=text]{border:var(--bd-s);border-radius:var(--r-card);font-family:var(--font-body)}
+.fr .q .told,.fr .chk{border:var(--bd-s);border-radius:var(--r-pill);font-family:var(--font-body);padding:4px 12px}
+.fr .steps span{border:var(--bd-s);border-radius:var(--r-pill);padding:4px 12px;font-family:var(--font-body)}
+.fr .steps span.on{background:var(--lime)}
+.fr .rate button{border:var(--bd-s);border-radius:var(--r-card)}
+.fr .rate button.on{background:var(--lime)}
+.fr .stage.end{background:var(--white)!important;border:var(--bd);border-radius:var(--r-panel);box-shadow:var(--sh);padding:var(--sp-6) var(--sp-4);text-align:center}
+.fr .stage.end h2.outline{font:400 36px/1 var(--font-display);color:var(--pink)!important;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+.fr .fr-stars img{width:30px;height:30px}
+.fr .panel .fresca-row{display:flex;align-items:center;gap:var(--sp-4);margin:var(--sp-3) 0}
+.fr .panel .fresca-row .fresca{width:90px}
+.fr .panel .bubble{border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh-s);font-family:var(--font-body)}
+@media (max-width:559px){ .fr .panel{padding:var(--sp-4)} .fr .fr-header__guide{width:84px} .fr .fr-rotulo{font-size:36px} }
+.fr .next{height:auto;padding:8px var(--sp-5);text-align:center}
+.fr .fr-header{margin-bottom:var(--sp-4)}
+.fr .opts{gap:var(--sp-3)}

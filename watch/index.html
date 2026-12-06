@@ -50,12 +50,13 @@
     .tbox{border:2px solid #000;border-radius:8px;padding:2px 10px;font-size:12px;font-weight:800}
   }
 </style>
+<script>if(new URLSearchParams(location.search).get("lang")==="es") document.write('<link rel="stylesheet" href="../engine/base.css"><link rel="stylesheet" href="../engine/components.css"><link rel="stylesheet" href="watch-fr.css">');</script>
 <link rel="apple-touch-icon" href="../img/fresca/ui/icono_180.png">
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <div id="print"></div>
-<script>window.WQ=new URLSearchParams(location.search); window.WLANG=WQ.get("lang")==="es"?"es":"en"; window.WUI=WQ.get("ui")==="en"?"en":"sv";</script>
+<script>window.WQ=new URLSearchParams(location.search); window.WLANG=WQ.get("lang")==="es"?"es":"en"; window.WUI=WQ.get("ui")==="en"?"en":"sv"; window.FR=WLANG==="es"; if(FR){ document.body.classList.add("fr"); document.getElementById("app").className="wrap fr-wrap"; }</script>
 <script src="videos.js"></script>
 <script>if(WLANG==="es") document.write('<script src="videos-es.js"><\/script>');</script>
 <script>
@@ -75,6 +76,8 @@ const today=()=>new Date().toISOString().slice(0,10);
 const V=id=>VIDEOS.find(v=>v.id===id);
 const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 let picks=null, cat=null;
+const BACKICO='<img class="ui" src="../img/fresca/ui/volver.webp" alt="">';
+const BACK=()=>FR?`<div class="fr-top"><a class="fr-btn fr-btn--back" href="#" id="back">${BACKICO} Videos</a></div>`:`<a class="home" href="#" id="back">⬅ Videos</a>`;
 
 function card(v){
   return `<button class="vcard ${S.log[v.id]?"seen":""}" data-v="${v.id}"><img src="${thumb(v.id)}" alt="" loading="lazy">
@@ -87,10 +90,11 @@ function home(){
   const allSeen=LIVE().every(v=>S.log[v.id]);
   const n=Object.keys(S.log).length;
   app.innerHTML=`
-  ${WLANG==="es"?`<a class="home" href="../index.html">🏠 ¡A jugar!</a>`:`<a class="home" href="../english-basics/">🍐 English Fun</a>`}
+  ${FR?`<div class="fr-top"><a class="fr-btn fr-btn--back" href="../index.html">${BACKICO} ¡A jugar!</a><span class="fr-stars"><img src="../img/fresca/secciones/mira.webp" alt=""><span>${n}</span></span></div>
+  <div class="fr-header fresca-row"><img class="fr-header__guide fresca" src="../img/pj/pera.webp" alt="Pera"><div><h1 class="fr-rotulo">Mira y piensa</h1><div class="fr-bubble bubble" style="margin-top:12px">`:`${WLANG==="es"?`<a class="home" href="../index.html">🏠 ¡A jugar!</a>`:`<a class="home" href="../english-basics/">🍐 English Fun</a>`}
   <header><h1 class="outline">${WLANG==="es"?`<span class="w3">Mira</span> <span class="w1">y piensa</span>`:`<span class="w3">Watch</span> <span class="w1">& think</span>`}</h1>
     <div class="stars">🎬 <span>${n}</span></div></header>
-  <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">${allSeen?`Wow, you watched them all! 🏆 Ask your teacher for new videos.<span class="sv">Du har sett alla! Fråga din lärare efter nya videor.</span>`:`Pick one video. Watch it, then think!<span class="sv">Välj en video. Titta och tänk sen!</span>`}</div></div>
+  <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">`}${allSeen?`Wow, you watched them all! 🏆 Ask your teacher for new videos.<span class="sv">Du har sett alla! Fråga din lärare efter nya videor.</span>`:`Pick one video. Watch it, then think!<span class="sv">Välj en video. Titta och tänk sen!</span>`}</div>${FR?"</div>":""}</div>
   ${WLANG==="es"&&VIDEOS.some(v=>v.edad)?`<div class="cats" style="justify-content:center;margin-bottom:10px">${[["jr","🧒 11–13"],["sr","🧑 14–16"],["","🌍 "+(WUI==="en"?"All":"Alla")]].map(([k,n])=>`<button class="topic ${(EDAD||"")===k?"on":""}" data-e="${k}">${n}</button>`).join("")}</div>`:""}
   <div class="panel"><p class="label">⭐ Today's picks <span class="sv">Dagens förslag</span></p>
     <div class="vgrid">${picks.map(id=>card(V(id))).join("")}</div>
@@ -114,7 +118,7 @@ let cur=null;
 function steps(i){ return `<div class="steps">${["1 Guess","2 Watch","3 Think"].map((s,k)=>`<span class="${k===i?"on":""}">${s}</span>`).join("")}</div>`; }
 function before(id){
   const v=V(id); cur={id, guess:"", ans:["","",""], told:[false,false,false], cc:true, stars:0, word:""};
-  app.innerHTML=`<a class="home" href="#" id="back">⬅ Videos</a>${steps(0)}
+  app.innerHTML=`${BACK()}${steps(0)}
   <div class="panel"><p class="label">🎬 ${esc(v.t)} <span class="sv">${esc(v.ch)}${v.min?" · "+v.min:""}</span></p>
     <img src="${thumb(id)}" alt="" style="width:100%;max-width:520px;border:var(--bd);border-radius:16px;display:block;margin:0 auto 8px">
     ${v.teacher?`<p class="note">🙋 Watch this one together with your teacher. / Titta på den här tillsammans med din lärare.</p>`:""}
@@ -129,7 +133,7 @@ function before(id){
 function watch(){
   const v=V(cur.id);
   const src=()=>`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&cc_lang_pref=${WLANG}&hl=${WLANG}${cur.cc?"&cc_load_policy=1":""}`;
-  app.innerHTML=`<a class="home" href="#" id="back">⬅ Videos</a>${steps(1)}
+  app.innerHTML=`${BACK()}${steps(1)}
   <div class="panel"><p class="label">🎬 ${esc(v.t)}</p>
     ${v.noembed?`<a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" class="player" style="display:block;text-decoration:none"><img src="${thumb(v.id)}" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.75"><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:900;font-size:24px;text-shadow:0 2px 6px #000">▶ YouTube<span style="font-size:15px">Den här videon öppnas på YouTube · This video opens on YouTube</span></span></a>`
       :`<div class="player"><iframe id="yt" src="${src()}" title="${esc(v.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`}
@@ -145,7 +149,7 @@ function watch(){
 }
 function think(){
   const v=V(cur.id);
-  app.innerHTML=`<a class="home" href="#" id="back">⬅ Videos</a>${steps(2)}
+  app.innerHTML=`${BACK()}${steps(2)}
   <div class="panel"><p class="label">🧠 Think <span class="sv">Tänk</span></p>
     <p class="note">${WLANG==="es"?"Responde en español si puedes – o en sueco o inglés. Escribe o habla. ¡No hay respuestas incorrectas! / Svara på spanska om du kan – annars svenska eller engelska. Det finns inga fel svar.":"Answer in English or Swedish, write or talk — you choose. There are no wrong answers. / Svara på engelska eller svenska, skriv eller prata – du väljer. Det finns inga fel svar."}</p>
     ${cur.guess?`<div class="q" style="background:#fff8d6">🤔 Your guess: <span style="font-weight:800">${esc(cur.guess)}</span><span class="sv">Hade du rätt? / Were you right?</span></div>`:""}
@@ -165,7 +169,7 @@ function think(){
 }
 function finished(){
   const n=Object.keys(S.log).length, id=cur.id, has=S.log[id].ans.some(a=>a);
-  app.innerHTML=`<div class="stage end" style="background:var(--lime)"><div style="font-size:90px">🎬</div>
+  app.innerHTML=`<div class="stage end" style="background:var(--lime)">${FR?`<img src="../img/fresca/secciones/mira.webp" alt="" style="width:120px">`:`<div style="font-size:90px">🎬</div>`}
     <h2 class="outline" style="color:#fff">Well done!</h2><div style="font-weight:900;font-size:20px">Bra jobbat! You have watched ${n} video${n===1?"":"s"}.</div>
     <div style="font-weight:900;font-size:18px;margin-top:8px">📓 Put it in your Logbook! · Lägg in det i din loggbok!</div>
     <div class="opts" style="margin-top:10px">
@@ -206,7 +210,7 @@ function copyText(ids,btn){
   function fallback(){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} a.remove(); ok(); }
 }
 function recommend(){
-  app.innerHTML=`<a class="home" href="#" id="back">⬅ Videos</a>
+  app.innerHTML=`${BACK()}
   <div class="panel"><p class="label">🙋 Recommend me a video <span class="sv">Tipsa mig om en video</span></p>
     <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">What do you like to watch? Tell me! Maybe I will put it here.<span class="sv">Vad gillar du att titta på? Berätta! Kanske lägger jag in den här.</span></div></div>
     <input type="text" id="rt" placeholder="Title, channel or link / Titel, kanal eller länk">
@@ -220,7 +224,7 @@ function recommend(){
 function teacher(){
   const ids=Object.keys(S.log).filter(id=>V(id));
   const days=[...new Set(ids.map(id=>S.log[id].d))].sort().reverse();
-  app.innerHTML=`<a class="home" href="#" id="back">⬅ Videos</a>
+  app.innerHTML=`${BACK()}
   <div class="panel"><p class="label">📒 For my teacher <span class="sv">Till min lärare · ${ids.length} 🎬</span></p>
     ${days.length?days.map(d=>{ const di=ids.filter(id=>S.log[id].d===d); return `<div class="day"><p class="label">📅 ${d} <span class="sv">${di.length} video${di.length>1?"s":""}</span></p>
       <div class="opts" style="justify-content:flex-start"><button class="next" data-pa="${d}" style="background:#fff;font-size:15px">🖨 With answers</button><button class="next" data-pb="${d}" style="background:#fff;font-size:15px">✏️ To write by hand</button><button class="next" data-cp="${d}" style="background:#fff;font-size:15px">📋 Copy</button></div>
