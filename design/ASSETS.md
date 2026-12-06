@@ -5,7 +5,6 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## A. Recursos que FALTAN (por prioridad)
 
 ### Prioridad 1: recompensas (las ven todos los alumnos cada pocos minutos)
-| `logro_music` | Medalla «Music star» (solo Studion / English basics) | 1 | ⚠️ emoji 🎧 | `english-basics/extra.js` |
 | Id | Qué | Cantidad | Hoy | Dónde se integra |
 |---|---|---|---|---|
 | `medalla_oro` | Medalla de oro por tema (¿una común o una por tema?) | 1 o 12 | ⚠️ círculo CSS + emoji | álbum |
@@ -39,11 +38,11 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## B. Recursos DEFINITIVOS ya integrados ✅
 | Carpeta | Contenido |
 |---|---|
-| `img/fresca/logros/` | **Medallas de logros** (6/12/2026): 12 medallas (primera, perfecto, cien, deletreo, detective, poliglota, racha, llave, oro, explorador, coleccionista, sinrendirse). En Studion también, salvo «Music star», que aún no tiene medalla. |
+| `img/fresca/logros/` | **Medallas de logros** (6/12/2026): 13 medallas (primera, perfecto, cien, deletreo, detective, poliglota, racha, llave, oro, explorador, coleccionista, sinrendirse, music). Compartidas por los grupos y Studion. |
 | `img/fresca/album/` | **Pegatinas normales del álbum**: 67 en 10 secciones (7·6·6·6·7·8·6·7·6·8). Base: segunda hoja de Ara; de la primera hoja: Durián, emoji de dormir, matasuegras, regalo, sandía, dónut, bola de discoteca, gafas de natación, caca y gato. Sin repetidas. Se usan en los grupos y en Studion. |
 | `img/fresca.webp`, `img/pj/` | Fresca + Arándano, Banana, Coco, Durián, Manzana, Pera, Piña (imagen, tarjeta, icono) |
 | `img/*.webp` | ¡Vamos!, Planazo, ¡Qué fuerte!, Todo bien, ¡Hola!, ¡Chao pescao! |
-| `img/pegatinas/latina` · `navidad` · `frases` | Colecciones (28 · 15 · 23) |
+| `img/pegatinas/latina` · `navidad` · `frases` | Colecciones (28 · 15 · 23), en los grupos y, desde el 6/12, también en Studion |
 | `img/concurso/` | Chili (Sri), Rambután (Elliot), Reloj (Sila), ¡Chao pescao! (Ben) |
 | `img/arcade/*.webp` | Logos: Serpiente, Cazatopos, Lluvia de palabras, Palabras, Comecocos, Bloques |
 | `img/arcade/pac/` | Sprites Fresca Arcade: 8 personajes × 4 poses, golpeado, power-up, derrota, rayo, cerezas, estrella |
