@@ -327,3 +327,12 @@ body.arc .arcard.soon{box-shadow:none}
 .lmeta b{color:#fff}
 .ladwin{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px auto;color:#fff;font-size:22px}
 .ladwin span{color:var(--lime);font-weight:900}
+/* comecocos */
+.pacq{flex-wrap:wrap}
+.pacemo{font-size:40px;line-height:1}
+.pacslots{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.pacslots i{font-style:normal;min-width:44px;padding:4px 10px;border-radius:10px;border:3px dashed #33d4f2;font-weight:900;font-size:18px;text-align:center}
+.pacslots i.ok{border-style:solid;border-color:var(--ink);background:var(--lime)}
+.pacslots i.bad{border-color:#ff4d4d;background:#ffd6d6;animation:shake .35s}
+.pacslots{flex:1 1 160px}
+@media (max-width:560px){.pacq small{display:none}.pacq{gap:8px;padding:6px 10px}.pacemo{font-size:30px}.pacslots i{min-width:30px;font-size:15px;padding:3px 7px}}
