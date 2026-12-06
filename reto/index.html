@@ -6,6 +6,9 @@
 <title>¡Reto de clase! · ¡A jugar!</title>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../engine/games.css">
+<link rel="stylesheet" href="../engine/base.css">
+<link rel="stylesheet" href="../engine/components.css">
+<link rel="stylesheet" href="../engine/fr-legacy.css">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/fresca/ui/icono_32.png">
 <style>
   .wrap{max-width:1400px}
@@ -16,7 +19,7 @@
   .go{background:var(--lime);border:var(--bd);box-shadow:var(--sh);border-radius:22px;padding:16px 40px;font-family:'Luckiest Guy',sans-serif;font-size:40px;margin-top:10px}
   .score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-bottom:12px}
   .team{border:var(--bd);box-shadow:var(--sh);border-radius:22px;padding:8px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between}
-  .team.clase{background:var(--cyan)} .team.fr{background:var(--pink);color:#fff}
+  .team.clase{background:var(--cyan)} .team.frs{background:var(--pink);color:#fff}
   .team b{font-family:'Luckiest Guy',sans-serif;font-weight:400;font-size:clamp(22px,3vw,40px)}
   .team .pts{font-family:'Luckiest Guy',sans-serif;font-size:clamp(40px,6vw,80px);line-height:1}
   .team img{height:clamp(50px,7vw,90px)}
@@ -52,7 +55,7 @@
 </style>
 <link rel="apple-touch-icon" href="../img/fresca/ui/icono_180.png">
 </head>
-<body>
+<body class="fr">
 <div class="wrap" id="app"></div>
 <script src="../engine/base.js"></script>
 <script src="../units/es-de-donde-eres.js"></script>
@@ -192,7 +195,7 @@ function scoreHTML(){
   return `<div class="score">
     <div class="team clase"><b>${t.clase}</b><span class="pts" id="pc">${G.clase}</span></div>
     <div class="qnum">${t.q} ${Math.min(G.i+1,G.qs.length)} ${t.of} ${G.qs.length}</div>
-    <div class="team fr"><span class="pts" id="pf">${G.fresca}</span><b>Fresca</b><img src="${IMG}pj/fresca_icon.webp" alt=""></div></div>`;
+    <div class="team frs"><span class="pts" id="pf">${G.fresca}</span><b>Fresca</b><img src="${IMG}pj/fresca_icon.webp" alt=""></div></div>`;
 }
 function show(){
   clearInterval(timer);
@@ -258,7 +261,7 @@ function end(){
   app.innerHTML = `
   <div class="score">
     <div class="team clase"><b>${t.clase}</b><span class="pts">${G.clase}</span></div><div></div>
-    <div class="team fr"><span class="pts">${G.fresca}</span><b>Fresca</b><img src="${IMG}pj/fresca_icon.webp" alt=""></div></div>
+    <div class="team frs"><span class="pts">${G.fresca}</span><b>Fresca</b><img src="${IMG}pj/fresca_icon.webp" alt=""></div></div>
   <div class="board winner">
     <img class="st" src="${IMG}${st}.webp" alt=""><br><img class="fresca" src="${IMG}fresca.webp" alt="Fresca" style="width:auto;height:min(130px,16vh)">
     <div class="tit outline" style="color:${res==="win"?"var(--lime)":"var(--pink)"}">${t[res]}</div>

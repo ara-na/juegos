@@ -1,0 +1,19 @@
+/* Fase 2 · capa de compatibilidad: páginas especiales (Reto, En directo, Cartas) con clases antiguas
+   y valores del sistema Fresca. Solo actúa con body.fr. */
+body.fr{font-family:var(--font-body)}
+.fr h1.outline{font:400 var(--fs-rotulo)/1 var(--font-display);letter-spacing:.5px}
+.fr h1.outline span:not(.sub){color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+.fr h1.outline .sub{font-family:var(--font-body);color:var(--soft);font-weight:800;text-shadow:none;-webkit-text-stroke:0}
+.fr .panel{background:var(--white);border:var(--bd);border-radius:var(--r-panel);box-shadow:var(--sh);transform:none}
+.fr .panel .label{font:900 var(--fs-h2)/1.2 var(--font-body);color:var(--ink)}
+.fr .back,.fr a.home{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-4);border:var(--bd);border-radius:var(--r-pill);background:var(--white);box-shadow:var(--sh-s);font:900 var(--fs-small)/1 var(--font-body);color:var(--ink);text-decoration:none}
+.fr .stars{border:var(--bd);border-radius:var(--r-pill);background:var(--lime);box-shadow:var(--sh-s);font-family:var(--font-body)}
+.fr .pick button{border:var(--bd);border-radius:var(--r-pill);box-shadow:var(--sh-s);font-family:var(--font-body)}
+.fr .pick button.on{background:var(--pink);color:var(--white)}
+.fr .go{border:var(--bd);border-radius:var(--r-pill);box-shadow:var(--sh);background:var(--lime);font-family:var(--font-display)}
+.fr .ctrl button{border:var(--bd);border-radius:var(--r-pill);box-shadow:var(--sh-s);font-family:var(--font-body)}
+.fr .board,.fr .team,.fr .ans,.fr .la,.fr .ba{border:var(--bd);border-radius:var(--r-panel);box-shadow:var(--sh)}
+.fr .bubble{border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh-s);font-family:var(--font-body)}
+.fr input[type=text],.fr .codein,.fr .nick{border:var(--bd);border-radius:var(--r-card);font-family:var(--font-body)}
+.fr footer{color:var(--soft);font-weight:700}
+@media (max-width:559px){ .fr h1.outline{font-size:40px} }
