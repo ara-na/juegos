@@ -302,3 +302,5 @@ body.arc .arcard.soon{box-shadow:none}
 .rnform input.no{animation:shake .35s;box-shadow:0 0 0 3px #ff4d4d}
 .rnacc{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .rnacc button{background:#fff;border:3px solid var(--ink);border-radius:10px;font:900 18px Nunito,sans-serif;width:40px;height:38px;box-shadow:2px 2px 0 var(--ink)}
+.arcard img.arlogo{width:min(100%,250px);height:150px;object-fit:contain;transform:none;transition:transform .15s}
+.arcard:hover img.arlogo{transform:rotate(-3deg) scale(1.05)}

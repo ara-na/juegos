@@ -417,9 +417,9 @@ function arcade(){ document.body.classList.add("arc");
     <div class="topics" style="margin-top:12px">${[["*",AR.all]].concat(Object.entries(u.topics).map(([k,v])=>[k,v.icon+" "+tr(v.name)])).map(([k,n])=>`<button class="topic ${k===t?'on':''}" data-at="${k}" style="font-size:15px;padding:6px 13px">${esc(n)}</button>`).join("")}</div>
     <p class="note">${AR.learnFirst}</p></div>
   <div class="arcgrid">
-    <button class="arcard" id="goSnake"><img src="${IMG}concurso/chaopescao.webp" alt=""><b>🐍 ${AR.snake}</b><span>${AR.snakeSub}</span><i>🏆 ${AR.best}: ${best}</i></button>
-    <button class="arcard" id="goRain"><span class="rnico">☁️<i>💧</i><i>✏️</i></span><b>🌧️ ${AR.rain}</b><span>${AR.rainSub}</span><i>🏆 ${AR.best}: ${state.arc.best.rain||0}</i></button>
-    <button class="arcard" id="goTopos"><span class="tpico">${MOLE}</span><b>🔨 ${AR.topos}</b><span>${AR.toposSub}</span><i>🏆 ${AR.best}: ${state.arc.best.topos||0}</i></button>
+    <button class="arcard" id="goSnake"><img class="arlogo" src="${IMG}arcade/snake.webp" alt="${AR.snake}"><span>${AR.snakeSub}</span><i>🏆 ${AR.best}: ${best}</i></button>
+    <button class="arcard" id="goTopos"><img class="arlogo" src="${IMG}arcade/topos.webp" alt="${AR.topos}"><span>${AR.toposSub}</span><i>🏆 ${AR.best}: ${state.arc.best.topos||0}</i></button>
+    <button class="arcard" id="goRain"><img class="arlogo" src="${IMG}arcade/rain.webp" alt="${AR.rain}"><span>${AR.rainSub}</span><i>🏆 ${AR.best}: ${state.arc.best.rain||0}</i></button>
     <div class="arcard soon"><b>🔜</b><span>${AR.soon}</span></div>
   </div>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
