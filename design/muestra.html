@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muestra del sistema visual · ¡A jugar!</title>
+<link rel="icon" type="image/png" href="../img/fresca/ui/icono_32.png">
+<link rel="stylesheet" href="../engine/base.css">
+<link rel="stylesheet" href="../engine/components.css">
+<style>
+  /* solo para esta página de muestra: etiquetas de sección */
+  .demo-label{font:900 13px/1 var(--font-body);letter-spacing:1px;text-transform:uppercase;color:var(--soft);margin:var(--sp-7) 0 var(--sp-3)}
+  .amb-noche .demo-label{color:var(--arc-muted)}
+  .demo-row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}
+</style>
+</head>
+<body class="fr">
+
+<!-- ======================= AMBIENTE PAPEL ======================= -->
+<main class="fr-wrap" id="papel">
+  <p class="demo-label">1 · Cabecera de grupo</p>
+  <div class="fr-top">
+    <a class="fr-btn fr-btn--back" href="#">← ¡A jugar!</a>
+    <span class="fr-stars"><img src="../img/fresca/ui/estrella.webp" alt="">128</span>
+  </div>
+  <div class="fr-header">
+    <img class="fr-header__guide" src="../img/pj/coco.webp" alt="Coco">
+    <div>
+      <h1 class="fr-rotulo">¡Juega en español!</h1>
+      <p class="fr-header__sub">Åk 9 · Spanska</p>
+      <div class="fr-bubble" style="margin-top:12px">¡Hola! Jag heter Coco och är Frescas kompis. Välj ett tema!</div>
+    </div>
+  </div>
+
+  <p class="demo-label">2 · Menú de grupo: tema actual, temas, accesos</p>
+  <div class="fr-grid">
+    <a class="fr-card fr-card--now fr-card--wide" href="#">
+      <span class="fr-tag">AHORA</span>
+      <span class="fr-card__ico">🕵️</span>
+      <span><span class="fr-card__kicker">Proyecto v.49–51</span><br><span class="fr-card__title">¿Cómo es?</span><br><span class="fr-card__sub">Beskriva personer: es / tiene / lleva</span></span>
+    </a>
+    <a class="fr-card" href="#"><span class="fr-card__ico">🎬</span><span class="fr-card__kicker">Kap 2</span><span class="fr-card__title">¿Qué están haciendo?</span><span class="fr-card__sub">estar + gerundium, yrken, drömmar</span></a>
+    <a class="fr-card" href="#"><span class="fr-card__ico">🍽️</span><span class="fr-card__kicker">Kap 1</span><span class="fr-card__title">¡Buen provecho!</span><span class="fr-card__sub">Mat, beställa på restaurang, recept</span></a>
+    <a class="fr-card" href="#"><span class="fr-card__ico"><img src="../img/arcade/snake.webp" alt=""></span><span class="fr-card__title">Arcade</span><span class="fr-card__sub">6 snabba spel med ordförrådet</span></a>
+    <a class="fr-card" href="#"><span class="fr-card__ico">🎬</span><span class="fr-card__title">Mira y piensa</span><span class="fr-card__sub">Låtar med frågor</span></a>
+    <a class="fr-card" href="#"><span class="fr-card__ico"><img src="../img/fresca/ui/album.webp" alt=""></span><span class="fr-card__title">Mitt album</span><span class="fr-card__sub">14/67 klistermärken</span></a>
+  </div>
+  <p class="fr-muted" style="margin-top:8px">Los emojis de tema son provisionales: se sustituyen cuando lleguen los iconos de tema (sección 6 de la auditoría).</p>
+
+  <p class="demo-label">3 · Botones</p>
+  <div class="fr-panel">
+    <div class="demo-row">
+      <button class="fr-btn fr-btn--main">¡A jugar!</button>
+      <button class="fr-btn">Otra vez</button>
+      <button class="fr-btn fr-btn--back">← Temas</button>
+      <button class="fr-iconbtn" aria-label="Escuchar"><img src="../img/fresca/ui/sonido.webp" alt=""></button>
+    </div>
+    <div class="demo-row" style="margin-top:16px">
+      <button class="fr-chip" aria-pressed="true">Todo</button>
+      <button class="fr-chip" aria-pressed="false">Personas</button>
+      <button class="fr-chip" aria-pressed="false">Pelo y ojos</button>
+      <button class="fr-chip" aria-pressed="false">Ropa</button>
+    </div>
+  </div>
+
+  <p class="demo-label">4 · Pantalla de juego</p>
+  <div class="fr-gamebar">
+    <a class="fr-btn fr-btn--back" href="#">← Temas</a>
+    <div class="fr-progress"><i style="width:40%"></i></div>
+    <span class="fr-stars"><img src="../img/fresca/ui/estrella.webp" alt="">128</span>
+  </div>
+  <div class="fr-panel">
+    <div class="fr-prompt">
+      <span class="fr-prompt__pic">👱‍♀️</span>
+      <div class="fr-prompt__text"><span class="fr-muted">Vilken mening passar?</span><br><span class="fr-es">Tiene el pelo rubio y largo.</span><br><span class="fr-tr">Hon har långt, blont hår.</span></div>
+      <button class="fr-iconbtn" aria-label="Escuchar"><img src="../img/fresca/ui/sonido.webp" alt=""></button>
+    </div>
+    <div class="fr-options">
+      <button class="fr-opt is-ok">rubia</button>
+      <button class="fr-opt">moreno</button>
+      <button class="fr-opt is-bad">pelirrojo</button>
+      <button class="fr-opt">calvo</button>
+    </div>
+  </div>
+
+  <p class="demo-label">5 · Pantalla final</p>
+  <div class="fr-panel fr-end">
+    <img class="fr-end__guide" src="../img/pj/coco.webp" alt="">
+    <p class="fr-end__msg">¡Qué fuerte!</p>
+    <p class="fr-end__stars"><img class="ui" src="../img/fresca/ui/estrella.webp" alt="" style="width:26px;vertical-align:-5px"> +8 estrellas</p>
+    <div class="fr-reward"><img src="../img/fresca/album/album_23.webp" alt=""><b>¡Nueva pegatina!</b></div>
+    <div class="fr-actions"><button class="fr-btn fr-btn--main">Otra vez</button><button class="fr-btn">Menú</button><button class="fr-btn">Mi álbum</button></div>
+  </div>
+
+  <p class="demo-label">6 · Álbum: bloques separados, lo conseguido primero</p>
+  <div class="fr-panel">
+    <div class="fr-albumhead">
+      <img src="../img/pj/coco.webp" alt="">
+      <div><span class="fr-muted">Din titel</span><h2 class="fr-rotulo" style="font-size:36px">Aprendiz</h2>
+        <div class="fr-counters"><span class="fr-counter">Álbum 14/67</span><span class="fr-counter">Colecciones 5/66</span><span class="fr-counter">Medallas 2/12</span><span class="fr-counter">Logros 4/13</span><span class="fr-counter">Legendarias 3/8</span><span class="fr-counter">Doradas 1/6</span></div></div>
+    </div>
+
+    <section class="fr-block">
+      <div class="fr-block__head"><h3 class="fr-block__title">Álbum</h3><span class="fr-block__count">14/67</span></div>
+      <p class="fr-sectitle">La pandilla Fresca · 4/7</p>
+      <div class="fr-shelf" id="s1"></div>
+      <p class="fr-sectitle">¡Qué cara! · 2/6</p>
+      <div class="fr-shelf" id="s2"></div>
+    </section>
+
+    <section class="fr-block">
+      <div class="fr-block__head"><h3 class="fr-block__title">Colecciones</h3><span class="fr-block__count">5/66</span></div>
+      <p class="fr-sectitle">🌎 Latina · 3/28</p>
+      <div class="fr-shelf" id="s3"></div>
+    </section>
+
+    <section class="fr-block">
+      <div class="fr-block__head"><h3 class="fr-block__title">Medallas de tema</h3><span class="fr-block__count">2/12</span></div>
+      <div class="fr-shelf fr-shelf--medals"><span><img src="../img/fresca/recompensas/medalla_oro.webp" alt=""></span><span><img src="../img/fresca/recompensas/medalla_oro.webp" alt=""></span><span class="is-locked"><img src="../img/fresca/recompensas/medalla_oro.webp" alt=""></span><span class="is-locked"><img src="../img/fresca/recompensas/medalla_oro.webp" alt=""></span></div>
+    </section>
+
+    <section class="fr-block">
+      <div class="fr-block__head"><h3 class="fr-block__title">Logros</h3><span class="fr-block__count">4/13</span></div>
+      <div class="fr-shelf fr-shelf--medals" id="s4"></div>
+    </section>
+
+    <section class="fr-block">
+      <div class="fr-block__head"><h3 class="fr-block__title">Doradas</h3><span class="fr-block__count">1/6</span></div>
+      <div class="fr-shelf fr-shelf--medals"><span><img src="../img/fresca/recompensas/dorada_fresca.webp" alt=""></span><span class="is-locked"><img src="../img/fresca/recompensas/dorada_trofeo.webp" alt=""></span><span class="is-locked"><img src="../img/fresca/recompensas/dorada_estrella.webp" alt=""></span><span class="is-locked"><img src="../img/fresca/recompensas/dorada_medalla.webp" alt=""></span><span class="is-locked"><img src="../img/fresca/recompensas/dorada_podio.webp" alt=""></span><span class="is-locked"><img src="../img/fresca/recompensas/dorada_corona.webp" alt=""></span></div>
+    </section>
+
+    <section class="fr-block">
+      <div class="fr-block__head"><h3 class="fr-block__title">Legendarias</h3><span class="fr-block__count">3/8</span></div>
+      <p class="fr-muted">Las tarjetas con marco dorado se mantienen como están hoy (ya usan el marco de dirección artística).</p>
+    </section>
+  </div>
+</main>
+
+<!-- ======================= AMBIENTE NOCHE NEÓN ======================= -->
+<div class="amb-noche">
+<main class="fr-wrap" id="noche">
+  <p class="demo-label">7 · Noche neón: Arcade</p>
+  <div class="fr-top">
+    <a class="fr-btn fr-btn--back" href="#">← Temas</a>
+    <span class="fr-stars"><img src="../img/fresca/ui/estrella.webp" alt="">128</span>
+  </div>
+  <h1 class="fr-rotulo" style="margin-bottom:24px">Arcade</h1>
+  <div class="fr-arcgrid">
+    <div class="fr-arccard"><img class="logo" src="../img/arcade/snake.webp" alt=""><span>¡Cómete la imagen correcta!</span><span class="fr-counter"><img class="ui" src="../img/fresca/ui/trofeo.webp" alt="" style="width:18px"> Récord 140</span></div>
+    <div class="fr-arccard"><img class="logo" src="../img/arcade/topos.webp" alt=""><span>¡Dale al topo correcto!</span><span class="fr-counter"><img class="ui" src="../img/fresca/ui/trofeo.webp" alt="" style="width:18px"> Récord 90</span></div>
+    <div class="fr-arccard"><img class="logo" src="../img/arcade/rain.webp" alt=""><span>Escribe la palabra antes de que caiga</span><span class="fr-counter"><img class="ui" src="../img/fresca/ui/trofeo.webp" alt="" style="width:18px"> Récord 0</span></div>
+  </div>
+
+  <p class="demo-label">8 · Noche neón: Misión PRO (terminal conservada)</p>
+  <div class="fr-term" style="position:relative">
+    <h2>&gt; MISIÓN PRO_</h2>
+    <p class="dim">// conexión segura establecida · agente: desconocido</p>
+    <p>Has encontrado la puerta secreta. Muy pocas personas llegan hasta aquí.</p>
+    <p>Pista 1 de 4: [texto de ejemplo]</p>
+    <p>&gt; <input aria-label="Respuesta" placeholder="escribe tu respuesta"><span class="cursor">&nbsp;</span></p>
+    <img src="../img/fresca/recompensas/insignia_pro.webp" alt="Insignia PRO" style="width:110px;position:absolute;right:24px;bottom:24px;filter:grayscale(1) opacity(.35)">
+  </div>
+</main>
+</div>
+
+<script>
+  const fill = (id, files, have) => document.getElementById(id).innerHTML = files.map((f,i)=>`<span class="${i<have?'':'is-locked'}"><img src="../img/${f}" alt=""></span>`).join("");
+  const n = i => String(i).padStart(2,"0");
+  fill("s1", [1,2,3,4,5,6,7].map(i=>`fresca/album/album_${n(i)}.webp`), 4);
+  fill("s2", [8,9,10,11,12,13].map(i=>`fresca/album/album_${n(i)}.webp`), 2);
+  fill("s3", [1,2,3,4,5,6,7,8].map(i=>`pegatinas/latina/${n(i)}.webp`), 3);
+  fill("s4", ["primera","perfecto","cien","racha","deletreo","detective","poliglota","music"].map(k=>`fresca/logros/logro_${k}.webp`), 4);
+</script>
+</body></html>

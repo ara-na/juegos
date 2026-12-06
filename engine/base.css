@@ -1,0 +1,26 @@
+/* =====================================================================
+   FRESCA · base (fase 2)
+   Fuentes locales, ambientes Papel / Noche neón y escala móvil.
+   Todos los valores vienen de tokens.css. Ver FRESCA_STYLE_GUIDE.md §4.
+   ===================================================================== */
+@import url("tokens.css");
+
+@font-face{font-family:"Luckiest Guy";src:url("fonts/luckiest-guy.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("fonts/nunito.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("fonts/nunito-italic.woff2") format("woff2");font-weight:200 1000;font-style:italic;font-display:swap}
+
+/* Ambiente Papel (por defecto): papel liso, sin rayas ni brillos */
+.fr{margin:0;background:var(--paper);color:var(--ink);font:700 var(--fs-text)/1.45 var(--font-body);-webkit-font-smoothing:antialiased}
+.fr *,.fr *::before,.fr *::after{box-sizing:border-box}
+.fr img{max-width:100%}
+.fr :focus-visible{outline:none;box-shadow:var(--focus)}
+.fr-wrap{max-width:var(--w-content);margin:0 auto;padding:var(--sp-5) var(--sp-4) var(--sp-7)}
+
+/* Ambiente Noche neón: solo Arcade y Misión PRO */
+.amb-noche{background:var(--arc-bg) radial-gradient(circle at 50% 0,var(--arc-bg-2) 0,var(--arc-bg) 60%);color:var(--white)}
+
+@media (max-width:559px){
+  :root{--fs-rotulo:34px;--fs-h2:19px;--fs-text:16px}
+  .fr-wrap{padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+}
+@media (prefers-reduced-motion:reduce){.fr *{animation:none!important;transition:none!important}}
