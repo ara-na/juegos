@@ -1,0 +1,107 @@
+# FRESCA_STYLE_GUIDE.md
+**Manual de identidad visual de Fresca · ¡A jugar!**
+
+> Referencia obligatoria para cualquier cambio visual en la web.
+> La dirección artística la hace Ara, que desarrolla los recursos fuera de la web. La implementación técnica integra fielmente lo que este manual define.
+> **Estado:** esqueleto preparado el 6/12/2026. Las secciones marcadas con ⏳ esperan la definición de la dirección artística. Los valores que aparecen como «actual» son los que hay hoy en la web y **no están aprobados**.
+
+---
+
+## 0. Reglas de trabajo (vinculantes)
+
+1. La implementación técnica **no inventa** estilos de ilustración, pegatinas, personajes ni medallas.
+2. **No se sustituyen** ilustraciones existentes por emojis, iconos genéricos, gráficos vectoriales ni imágenes generadas automáticamente.
+3. **No se improvisan** colores, efectos, sombras, degradados ni adornos. Todo valor visual sale de `engine/tokens.css`, y todo valor de `tokens.css` tiene que estar en este manual.
+4. **No se modifica** la identidad de los personajes entregados: proporciones, colores, expresiones y accesorios se respetan.
+5. Las medallas, recompensas y pegatinas **solo se rediseñan** a partir de las referencias visuales entregadas.
+6. Si falta un recurso, **no se crea un sustituto**: se apunta en `design/ASSETS.md` como «falta» y se pide a la dirección artística.
+7. Un recurso solo se integra cuando cumple las especificaciones de entrega (sección 9).
+
+---
+
+## 1. Esencia de la marca ⏳
+- Personalidad de Fresca:
+- Tono visual (tres palabras):
+- Qué NO es Fresca:
+- Créditos: Fresca está basada en un diseño de **Elliot** (alumno), y su crédito aparece en la web.
+
+## 2. Paleta de color ⏳
+Cada color aprobado tendrá nombre, valor y uso. La implementación lo traslada a `engine/tokens.css`.
+
+| Token | Valor actual (provisional) | Uso actual | Aprobado |
+|---|---|---|---|
+| `--lime` | `#e4f21c` | acentos, estrellas, botones | ⏳ |
+| `--pink` | `#ff2fa0` | títulos, acentos, marcos arcade | ⏳ |
+| `--cyan` | `#33d4f2` | acentos, paredes arcade | ⏳ |
+| `--purple` | `#9b3cf0` | botones de juego | ⏳ |
+| `--red` | `#ff5236` | errores, botones | ⏳ |
+| `--orange` | `#ff9a1f` | botones | ⏳ |
+| `--green` | `#22c56b` | aciertos | ⏳ |
+| `--ink` | `#141414` | contornos y texto | ⏳ |
+| `--paper` | `#fbfbe9` | fondo general | ⏳ |
+| Arcade (`--arc-*`) | morados oscuros | fondo y tableros arcade | ⏳ **improvisado** |
+| Recompensas (`--gold-*`, `--pro-*`) | dorados, arcoíris | medallas CSS | ⏳ **improvisado** |
+
+Excepción de contenido: los colores del vocabulario («rojo», «azul»…) son contenido didáctico, no marca, y se definen en `engine/base.js`.
+
+## 3. Tipografía ⏳
+| Rol | Actual (provisional) | Aprobado |
+|---|---|---|
+| Rótulos y títulos | Luckiest Guy (Google Fonts) | ⏳ |
+| Texto y botones | Nunito 600/800/900 (Google Fonts) | ⏳ |
+- Tamaños mínimos y jerarquía: ⏳
+- ¿Se sirven las fuentes desde la propia web en lugar de Google? ⏳
+
+## 4. Contornos, sombras, formas y efectos ⏳
+- Contorno: actual `4px` sólido `--ink`.
+- Sombra: actual desplazada `5px 5px 0 --ink` (sin desenfoque).
+- Radio: actual `22px`.
+- Brillos neón (glow) del arcade: **improvisados**, pendientes de aprobar o eliminar.
+- Degradados: hay 5 en la web, todos **improvisados**, pendientes de aprobar o eliminar.
+- Animaciones permitidas: ⏳
+
+## 5. Personajes ⏳
+Para cada personaje: ficha, proporciones, colores, expresiones permitidas y poses entregadas.
+- Fresca (protagonista)
+- Arándano · Banana · Coco · Durián · Manzana · Pera · Piña
+- Sprites arcade entregados: `img/arcade/pac/` (boca cerrada/abierta, golpeado, power-up, derrota).
+- Normas de uso: tamaño mínimo, orientación (¿se puede voltear horizontalmente?), fondo.
+
+## 6. Pegatinas y colecciones ⏳
+- Estilo de pegatina: borde blanco, contorno negro, rotulación.
+- Colecciones existentes: Latina (28), Navidad (15), Frases (23), y las expresiones sueltas (¡Vamos!, Planazo, ¡Qué fuerte!, Todo bien, ¡Hola!, ¡Chao pescao!).
+- Pegatinas del concurso de alumnos: siempre con el nombre del autor.
+
+## 7. Recompensas y medallas ⏳
+Pendientes de diseño, hoy son provisionales:
+- Álbum de 30 pegatinas (hoy emojis).
+- 9 logros (hoy emojis).
+- Medalla de oro por tema (hoy círculo dorado CSS con emoji).
+- Legendarias (hoy tarjeta del personaje con marco CSS).
+- Insignia PRO (hoy círculo arcoíris CSS).
+
+## 8. Interfaz ⏳
+- Botones (primario, secundario, de nivel), tarjetas, paneles, barra de progreso, contador de estrellas, vidas, récords.
+- Arcade: ¿estética oscura propia o la misma que el resto de la web?
+- Iconografía de interfaz (🔊, 🔒, ⭐, ❤️…): ¿iconos propios o se mantienen emojis?
+- Dibujos del vocabulario: ¿se mantienen los emojis como apoyo didáctico o se ilustran?
+
+## 9. Especificaciones de entrega
+- **Formato:** PNG con fondo transparente (preferido) o hoja de sprites con fondo transparente.
+- **Tamaño:** mínimo 512 px en el lado mayor para personajes y pegatinas, y 1024 px para logos y fondos.
+- **Un archivo por recurso**, o una hoja con cuadrícula regular si son muchos.
+- **Nombres:** minúsculas, sin tildes ni espacios: `fresca_feliz.png`, `album_01.png`.
+- **Dónde:** la implementación los convierte a `.webp` y los guarda en `img/fresca/<carpeta>/` (ver `img/fresca/README.md`).
+- **Lista de lo que falta:** `design/ASSETS.md`.
+
+## 10. Implementación técnica (referencia)
+| Qué | Dónde |
+|---|---|
+| Valores visuales (colores, fuentes, contornos, sombras) | `engine/tokens.css` (importado por `engine/games.css`) |
+| Huecos de recursos que hoy son emojis (álbum, logros) | `engine/assets.js`: se cambia el emoji por la ruta de la imagen |
+| Colores en los juegos dibujados con código (canvas) | se leen de `tokens.css` con `TK("--token")` en `engine/engine.js` |
+| Inventario y faltantes | `design/ASSETS.md` |
+| Auditoría inicial | `design/AUDITORIA.md` |
+
+## Historial
+- 6/12/2026: esqueleto inicial y auditoría. Ningún cambio visual.

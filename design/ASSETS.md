@@ -1,0 +1,57 @@
+# Recursos gráficos · inventario y faltantes
+
+Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo) · ❌ falta
+
+## A. Recursos que FALTAN (por prioridad)
+
+### Prioridad 1: recompensas (las ven todos los alumnos cada pocos minutos)
+| Id | Qué | Cantidad | Hoy | Dónde se integra |
+|---|---|---|---|---|
+| `album_01…30` | Pegatinas del álbum (una cada 10 ⭐) | 30 | ⚠️ emojis | `engine/assets.js` → `album` |
+| `logro_*` | Medallas de logros: primera, perfecto, cien, deletreo, detective, poliglota, racha, llave, oro | 9 | ⚠️ emojis | `engine/assets.js` → `achievements` |
+| `medalla_oro` | Medalla de oro por tema (¿una común o una por tema?) | 1 o 12 | ⚠️ círculo CSS + emoji | álbum |
+| `marco_legendaria` | Marco o fondo de las tarjetas legendarias | 1 | ⚠️ CSS | álbum |
+| `insignia_pro` | Insignia PRO | 1 | ⚠️ círculo arcoíris CSS | álbum y Misión PRO |
+
+### Prioridad 2: juegos arcade
+| Id | Qué | Hoy |
+|---|---|---|
+| `topo_*` | Topo del caza topos: escondido / asomado / golpeado (el del logo serviría de referencia) | ⚠️ SVG dibujado en código |
+| `serpiente_*` | Cabeza y cuerpo de la serpiente (referencia: pegatina de Ben) | ⚠️ dibujo en código |
+| `gota`, `nube` | Gota y nube de la lluvia de palabras | ⚠️ tarjetas CSS |
+| `bloque_*` | Piezas de Bloques (próximo juego) | ❌ |
+| `pez` | Pez sorpresa (hoy 🐟; al atraparlo sale la pegatina de Ben) | ⚠️ emoji |
+| `tablero_arcade` | Especificación del fondo y los tableros arcade (o imagen de fondo) | ⚠️ improvisado |
+
+### Prioridad 3: interfaz
+| Id | Qué | Hoy |
+|---|---|---|
+| `ui_estrella` | Estrella del contador | ⚠️ ⭐ |
+| `ui_vida` / `ui_vida_vacia` | Vidas | ⚠️ ❤️ 🖤 (la hoja arcade tiene un corazón ✅) |
+| `ui_record` | Récord | ⚠️ 🏆 |
+| `ui_sonido`, `ui_candado`, `ui_album` | Iconos de interfaz | ⚠️ 🔊 🔒 📒 |
+| `tema_*` | Iconos de los 12 temas | ⚠️ emojis |
+| `favicon` | Icono de la pestaña | ❌ |
+
+### Pendiente de decisión (sin pedir todavía)
+- Dibujos del vocabulario (238 emojis en 12 temas): ¿se mantienen?
+- Categorías de «Mira y piensa» (6 emojis).
+
+## B. Recursos DEFINITIVOS ya integrados ✅
+| Carpeta | Contenido |
+|---|---|
+| `img/fresca.webp`, `img/pj/` | Fresca + Arándano, Banana, Coco, Durián, Manzana, Pera, Piña (imagen, tarjeta, icono) |
+| `img/*.webp` | ¡Vamos!, Planazo, ¡Qué fuerte!, Todo bien, ¡Hola!, ¡Chao pescao! |
+| `img/pegatinas/latina` · `navidad` · `frases` | Colecciones (28 · 15 · 23) |
+| `img/concurso/` | Chili (Sri), Rambután (Elliot), Reloj (Sila), ¡Chao pescao! (Ben) |
+| `img/arcade/*.webp` | Logos: Serpiente, Cazatopos, Lluvia de palabras, Palabras, Comecocos, Bloques |
+| `img/arcade/pac/` | Sprites Fresca Arcade: 8 personajes × 4 poses, golpeado, power-up, derrota, rayo, cerezas, estrella |
+
+Recursos de la hoja Fresca Arcade todavía sin usar: corazón y punto. El punto se usa solo como referencia del color de los puntitos.
+
+## C. Cómo se sustituye un recurso
+1. Ara entrega el archivo (ver especificaciones en `FRESCA_STYLE_GUIDE.md` §9).
+2. Se convierte a `.webp` y se guarda en `img/fresca/<carpeta>/`.
+3. **Álbum y logros:** en `engine/assets.js`, se cambia el emoji por la ruta (p. ej. `"fresca/album/album_01.webp"`).
+4. **Archivos que ya son imagen:** se sobrescribe el archivo con el mismo nombre.
+5. Se marca como ✅ en esta lista.

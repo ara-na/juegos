@@ -59,9 +59,15 @@ const S = {
            read:["Lee y responde","Läs en kort text och svara","Läs texten och välj svaret – 💡 visar var det står"] }, trBtn:"👀 Översättning", where:"💡 Var står svaret?" }
 }[L];
 
-const STICKERS = ["🌮","🪅","🦜","🌵","🎸","💃","⚽","🦙","🌶️","🏖️","🐂","🥘","🎺","🌞","🦩","🍉","🏆","👑","🚀","🌈","🐬","🦄","🎧","🛹","💎","🐢","🌋","🍦","🎮","🛸"];
+/* graphic resources come from engine/assets.js (FRESCA_ASSETS); emoji values are provisional placeholders */
+const FA = window.FRESCA_ASSETS || {};
+const STICKERS = FA.album || ["🌮","🪅","🦜","🌵","🎸","💃","⚽","🦙","🌶️","🏖️","🐂","🥘","🎺","🌞","🦩","🍉","🏆","👑","🚀","🌈","🐬","🦄","🎧","🛹","💎","🐢","🌋","🍦","🎮","🛸"];
+/* art(v): an image path (…webp/png/svg) renders as <img>, anything else (provisional emoji) as text */
+const art = (v, cls="art") => /\.(webp|png|svg|jpg)$/i.test(v||"") ? `<img class="${cls}" src="${(G.base || "../") + "img/" + v}" alt="">` : (v||"");
 const PER = 10;
 const IMG = (G.base || "../") + "img/";
+/* visual tokens live in engine/tokens.css; canvas code reads them here */
+const TKC = {}, TK = n => TKC[n] || (TKC[n] = getComputedStyle(document.documentElement).getPropertyValue(n).trim());
 const PJ = {fresca:"Fresca",arandano:"Arándano",banana:"Banana",coco:"Coco",durian:"Durián",manzana:"Manzana",pera:"Pera",pina:"Piña"};
 const MASC = PJ[G.mascot] ? G.mascot : "fresca";
 const guide = (cls="fresca") => `<img class="${cls}" src="${IMG}pj/${MASC}.webp" alt="${PJ[MASC]}">`;
@@ -126,6 +132,7 @@ const ACH = [
   {id:"llave",   ico:"🗝️", n:{en:"Master key",sv:"Huvudnyckel"},                               d:{en:"Escape from the secret room",sv:"Rym från det hemliga rummet"}, ok:()=>!!escapeSave().secreto},
   {id:"oro",     ico:"🥇", n:{en:"Golden album",sv:"Guldalbum"},                               d:{en:"Get every gold sticker",sv:"Få alla guldklistermärken"}, ok:()=>groupUnits().every(u=>state.gold[u])}
 ];
+ACH.forEach(a=>{ if(FA.achievements && FA.achievements[a.id]) a.ico = FA.achievements[a.id]; });
 const RARES = ACH.filter(a=>a.rare);
 const LEGEND = {primera:"manzana", perfecto:"pera", cien:"banana", deletreo:"arandano", detective:"durian", poliglota:"pina", racha:"coco", oro:"fresca"};
 const TITLES = [[0,"Aprendiz"],[50,"Explorador/a"],[150,"Experto/a"],[300,"Maestro/a del español"]];
@@ -158,13 +165,13 @@ function album(){ document.body.classList.remove("arc");
   ${COLS().map(c=>{ const n=colN(c); return `<div class="panel"><p class="label">${c.ico} ${esc(c.nombre.es)}${isNewCol(c)?' <span class="newtag">NEW</span>':''} <span class="sub">${n}/${c.items.length} · ${S.colHow}</span></p>
     <div class="colgrid">${c.items.map((it,i)=>i<n?`<button class="colst on" data-say="${esc(it[1])}"><img src="${colImg(c,i)}" alt="${esc(it[1])}" loading="lazy"><b>${esc(it[1])}</b><span>${esc(colGloss(it))}</span></button>`:`<div class="colst"><img src="${colImg(c,i)}" alt="" loading="lazy"><b>?</b></div>`).join("")}</div></div>`; }).join("")}
   ${SOON().map(c=>`<div class="panel" style="text-align:center"><p class="label">${c.ico} ${esc(c.nombre.es)}</p><p style="font-weight:900;font-size:20px">🔒 ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)} · ${c.items.length} ${S.colNum}</p></div>`).join("")}
-  <div class="panel"><p class="label">${S.ach}</p><div class="achs">${ACH.map(a=>`<div class="achv ${state.ach[a.id]?"on":""}"><span class="ai">${a.ico}</span><b>${a.n[L]}</b><span>${a.d[L]}</span>${a.rare?`<i>✨</i>`:""}</div>`).join("")}</div></div>
+  <div class="panel"><p class="label">${S.ach}</p><div class="achs">${ACH.map(a=>`<div class="achv ${state.ach[a.id]?"on":""}"><span class="ai">${art(a.ico)}</span><b>${a.n[L]}</b><span>${a.d[L]}</span>${a.rare?`<i>✨</i>`:""}</div>`).join("")}</div></div>
   <div class="panel"><p class="label">${S.rare}</p><div class="rares">${RARES.map(a=>`<div class="rarest ${state.ach[a.id]?"on":""}"><img src="${IMG}${a.rare}.webp" alt=""><span>${state.ach[a.id]?"":a.ico+" "+a.n[L]}</span></div>`).join("")}</div></div>
   <div class="panel"><p class="label">${S.gold}</p><p class="note" style="margin-top:0">${S.goldHow}</p><div class="golds">${us.map(id=>`<div class="goldcell">${goldBadge(UNITS[id], state.gold[id], true)}<span>${esc(UNITS[id].title)}</span></div>`).join("")}</div></div>
   <div class="panel"><p class="label">${S.legend}</p><div class="legends">${Object.entries(LEGEND).map(([aid,pj])=>{const a=ACH.find(x=>x.id===aid), on=!!state.ach[aid];
-     return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${pj}_card.webp" alt="${PJ[pj]}"><b>${on?PJ[pj]:"???"}</b><span>${a.ico} ${a.n[L]}</span></div>`;}).join("")}</div></div>
+     return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${pj}_card.webp" alt="${PJ[pj]}"><b>${on?PJ[pj]:"???"}</b><span>${art(a.ico)} ${a.n[L]}</span></div>`;}).join("")}</div></div>
   <div class="panel"><p class="label">${S.common} <span class="sub">${S.toNext(PER - state.stars % PER)}</span></p>
-    <div class="shelf">${STICKERS.map((s,i)=>`<span class="${i<unlocked?'':'locked'}">${s}</span>`).join("")}</div></div>
+    <div class="shelf">${STICKERS.map((s,i)=>`<span class="${i<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div></div>
   <footer>${S.showTeacher}</footer>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
   app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
@@ -211,7 +218,7 @@ function unitMenu(){ document.body.classList.remove("arc");
     <div class="topics">${Object.entries(U.topics).map(([k,v])=>`<button class="topic ${k===cur?'on':''}" data-t="${k}">${v.icon} ${esc(tr(v.name))}</button>`).join("")}</div>
     <p class="note">${S.topicNote}</p></div>
   <div class="panel"><p class="label">${S.chooseGame}</p>
-    <div class="grid">${acts.map(a=>`<button class="act" style="background:${a.col}" data-a="${a.id}"><span class="ico">${a.ico}</span><span>${S.g[a.id][0]}<span class="sub">${S.g[a.id][1]}</span></span></button>`).join("")}</div></div>`;
+    <div class="grid">${acts.map(a=>`<button class="act" style="background:${a.col}" data-a="${a.id}"><span class="ico">${art(a.ico)}</span><span>${S.g[a.id][0]}<span class="sub">${S.g[a.id][1]}</span></span></button>`).join("")}</div></div>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
   app.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{ state.topics[U.id]=b.dataset.t; save(); unitMenu(); });
   app.querySelectorAll(".act").forEach(b=>b.onclick=()=>GAMES[b.dataset.a]());
@@ -240,10 +247,10 @@ function finish(again, earned, newSticker, total, menu, extra){
   <div class="topbar"><button class="back" id="back">${S.back}</button><div style="flex:1"></div>${starsHTML()}</div>
   <div class="stage end"><img src="${IMG}chao.webp" style="width:min(320px,75%);transform:rotate(-3deg)" alt="¡Chao pescao!"><br>${guide()}<h2 class="outline">${rnd(PRAISE)}</h2>
     <div style="font-size:24px;font-weight:800">${S.youGot(earned)}</div>${extra?`<div style="font-size:22px;font-weight:900;margin-top:6px">${extra}</div>`:""}
-    ${st?`<div class="newsticker">${S.newSticker}<span>${st}</span></div>`:""}
+    ${st?`<div class="newsticker">${S.newSticker}<span>${art(st)}</span></div>`:""}
     ${colFresh.map(([c,i])=>`<div class="newsticker">${c.ico} ${S.newSticker}<span><img src="${colImg(c,i)}" alt="" style="width:120px;vertical-align:middle"> <b>${esc(c.items[i][1])}</b></span></div>`).join("")}
     ${newGold?`<div class="newsticker gold">${S.newGold}<span>${goldBadge(U,true,true)}</span></div>`:""}
-    ${fresh.map(a=>`<div class="newsticker">${S.newAch} ${a.ico} <b>${a.n[L]}</b><span>${a.rare?`<img src="${IMG}${a.rare}.webp" alt="" style="width:150px">`:""}${LEGEND[a.id]?`<img src="${IMG}pj/${LEGEND[a.id]}_card.webp" alt="" style="width:120px;margin-left:8px">`:""}</span></div>`).join("")}
+    ${fresh.map(a=>`<div class="newsticker">${S.newAch} ${art(a.ico)} <b>${a.n[L]}</b><span>${a.rare?`<img src="${IMG}${a.rare}.webp" alt="" style="width:150px">`:""}${LEGEND[a.id]?`<img src="${IMG}pj/${LEGEND[a.id]}_card.webp" alt="" style="width:120px;margin-left:8px">`:""}</span></div>`).join("")}
     <div class="opts" style="margin-top:22px"><button class="next" id="again">${S.again}</button>
     <button class="next" id="tomenu" style="background:var(--green)">${S.menu}</button>${(fresh.length||newGold||colFresh.length)?`<button class="next" id="toAlb" style="background:var(--lime)">${S.album}</button>`:""}</div></div>`;
   const ta=document.getElementById("toAlb"); if(ta) ta.onclick=()=>{ location.hash="album"; };
@@ -502,12 +509,12 @@ function snake(){ document.body.classList.add("arc");
       if(!over){ if(done >= ROUND) return end(); newQ(); } }
   }
   function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
-  const INK = "#141414", SKIN = "#fff3d6", DOT = "#ff2fa0", NEON = "#33d4f2";
+  const INK = TK("--ink"), SKIN = TK("--arc-snake-skin"), DOT = TK("--pink"), NEON = TK("--cyan");
   function drawTok(t){
     const x = t.x*cell, y = t.y*cell, cx = x + t.w*cell/2, cy = y + cell/2, p = t.pic;
     ctx.lineWidth = 3; ctx.strokeStyle = NEON; ctx.shadowColor = NEON; ctx.shadowBlur = 12;
     if(p && p.c){ ctx.beginPath(); ctx.arc(cx, cy, cell*.4, 0, 7); ctx.fillStyle = p.c; ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0; return; }
-    rr(x+3, y+3, t.w*cell-6, cell-6, cell*.28); ctx.fillStyle = "#fff"; ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+    rr(x+3, y+3, t.w*cell-6, cell-6, cell*.28); ctx.fillStyle = TK("--white"); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
     ctx.fillStyle = INK;
     if(typeof p === "string"){ ctx.font = `${Math.round(cell*.68)}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif`; ctx.fillText(p, cx, cy+cell*.04); }
     else if(p && p.n !== undefined){ ctx.font = `900 ${Math.round(cell*.6)}px Nunito, sans-serif`; ctx.fillStyle = DOT; ctx.fillText(p.n, cx, cy+1); }
@@ -530,8 +537,8 @@ function snake(){ document.body.classList.add("arc");
   }
   function draw(now){
     const W = COLS_*cell, H = ROWS_*cell;
-    ctx.fillStyle = "#1b1140"; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle = "#21164d"; for(let x=0;x<COLS_;x++) for(let y=0;y<ROWS_;y++) if((x+y)%2) ctx.fillRect(x*cell,y*cell,cell,cell);
+    ctx.fillStyle = TK("--arc-board"); ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = TK("--arc-board-2"); for(let x=0;x<COLS_;x++) for(let y=0;y<ROWS_;y++) if((x+y)%2) ctx.fillRect(x*cell,y*cell,cell,cell);
     ctx.fillStyle = "rgba(51,212,242,.35)"; for(let x=1;x<COLS_;x++) for(let y=1;y<ROWS_;y++){ ctx.beginPath(); ctx.arc(x*cell, y*cell, 1.3, 0, 7); ctx.fill(); }
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     tokens.forEach(drawTok);
@@ -544,11 +551,11 @@ function snake(){ document.body.classList.add("arc");
     for(let i=1;i<P.length-1;i++){ const nx = P[i-1][1]-P[i+1][1], ny = P[i+1][0]-P[i-1][0], nl = Math.hypot(nx,ny) || 1, s = (i%2 ? 1 : -1)*cell*.08, r = cell*(.17 - .08*i/P.length);
       ctx.beginPath(); ctx.arc(P[i][0] + nx/nl*s, P[i][1] + ny/nl*s, r, 0, 7); ctx.fillStyle = DOT; ctx.fill(); }
     const [hx, hy] = P[0], dx = dir[0], dy = dir[1];
-    if(Math.floor(now/1400)%3 === 0 && now%1400 < 260){ ctx.strokeStyle = "#e53935"; ctx.lineWidth = 2; const tx = hx+dx*cell*.42, ty = hy+dy*cell*.42, e = cell*.22;
+    if(Math.floor(now/1400)%3 === 0 && now%1400 < 260){ ctx.strokeStyle = TK("--arc-tongue"); ctx.lineWidth = 2; const tx = hx+dx*cell*.42, ty = hy+dy*cell*.42, e = cell*.22;
       ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx+dx*e, ty+dy*e); ctx.lineTo(tx+dx*e*1.5+dy*e*.4, ty+dy*e*1.5+dx*e*.4); ctx.moveTo(tx+dx*e, ty+dy*e); ctx.lineTo(tx+dx*e*1.5-dy*e*.4, ty+dy*e*1.5-dx*e*.4); ctx.stroke(); }
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(Math.atan2(dy, dx));
     ctx.beginPath(); ctx.ellipse(cell*.06, 0, cell*.52, cell*.44, 0, 0, 7); ctx.fillStyle = SKIN; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
-    [-1,1].forEach(sd=>{ ctx.beginPath(); ctx.arc(cell*.14, sd*cell*.17, cell*.12, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 1.8; ctx.stroke();
+    [-1,1].forEach(sd=>{ ctx.beginPath(); ctx.arc(cell*.14, sd*cell*.17, cell*.12, 0, 7); ctx.fillStyle = TK("--white"); ctx.fill(); ctx.lineWidth = 1.8; ctx.stroke();
       ctx.beginPath(); ctx.arc(cell*.18, sd*cell*.17, cell*.065, 0, 7); ctx.fillStyle = INK; ctx.fill(); });
     ctx.beginPath(); ctx.arc(cell*.4, -cell*.06, cell*.025, 0, 7); ctx.arc(cell*.4, cell*.06, cell*.025, 0, 7); ctx.fillStyle = INK; ctx.fill();
     ctx.restore();
@@ -581,7 +588,7 @@ function snake(){ document.body.classList.add("arc");
 
 
 /* 🔨 Caza topos: a Spanish word is heard/shown, moles pop up holding pictures, bonk the right one. */
-const MOLE = `<svg viewBox="0 0 100 90" class="mole" aria-hidden="true"><path d="M12 90 C10 40 28 8 50 8 C72 8 90 40 88 90Z" fill="#9a6440" stroke="#141414" stroke-width="4"/><path d="M30 90 C30 62 38 46 50 46 C62 46 70 62 70 90Z" fill="#e8b98c"/><g class="eyes"><circle cx="38" cy="34" r="6" fill="#141414"/><circle cx="62" cy="34" r="6" fill="#141414"/><circle cx="40" cy="32" r="2" fill="#fff"/><circle cx="64" cy="32" r="2" fill="#fff"/></g><g class="ko" style="display:none" stroke="#141414" stroke-width="4" stroke-linecap="round"><path d="M33 29l10 10M43 29l-10 10M57 29l10 10M67 29l-10 10"/></g><ellipse cx="50" cy="46" rx="9" ry="6.5" fill="#ff2fa0" stroke="#141414" stroke-width="3"/><rect x="45" y="53" width="10" height="8" rx="2" fill="#fff" stroke="#141414" stroke-width="2.5"/><line x1="50" y1="53" x2="50" y2="61" stroke="#141414" stroke-width="2"/></svg>`;
+const MOLE = `<svg viewBox="0 0 100 90" class="mole" aria-hidden="true"><path d="M12 90 C10 40 28 8 50 8 C72 8 90 40 88 90Z" fill="#9a6440" stroke=TK("--ink") stroke-width="4"/><path d="M30 90 C30 62 38 46 50 46 C62 46 70 62 70 90Z" fill="#e8b98c"/><g class="eyes"><circle cx="38" cy="34" r="6" fill=TK("--ink")/><circle cx="62" cy="34" r="6" fill=TK("--ink")/><circle cx="40" cy="32" r="2" fill=TK("--white")/><circle cx="64" cy="32" r="2" fill=TK("--white")/></g><g class="ko" style="display:none" stroke=TK("--ink") stroke-width="4" stroke-linecap="round"><path d="M33 29l10 10M43 29l-10 10M57 29l10 10M67 29l-10 10"/></g><ellipse cx="50" cy="46" rx="9" ry="6.5" fill=TK("--pink") stroke=TK("--ink") stroke-width="3"/><rect x="45" y="53" width="10" height="8" rx="2" fill=TK("--white") stroke=TK("--ink") stroke-width="2.5"/><line x1="50" y1="53" x2="50" y2="61" stroke=TK("--ink") stroke-width="2"/></svg>`;
 function signHTML(p){
   if(typeof p === "string") return `<span class="tpemo">${p}</span>`;
   if(p.c) return `<span class="tpcol" style="background:${p.c}"></span>`;
@@ -967,19 +974,19 @@ function comecocos(){ document.body.classList.add("arc");
   function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
   const lerp = (e, step, now) => { const f = running && !paused && e.t0 ? Math.min(1, (now - e.t0)/step) : 1; return [(e.px + (e.x-e.px)*f + .5)*cell, (e.py + (e.y-e.py)*f + .5)*cell]; };
   function draw(now){
-    ctx.fillStyle = "#120a2e"; ctx.fillRect(0,0,C*cell,R*cell);
-    ctx.strokeStyle = "#33d4f2"; ctx.lineWidth = 2.5; ctx.shadowColor = "#33d4f2"; ctx.shadowBlur = 8;
+    ctx.fillStyle = TK("--arc-bg"); ctx.fillRect(0,0,C*cell,R*cell);
+    ctx.strokeStyle = TK("--cyan"); ctx.lineWidth = 2.5; ctx.shadowColor = TK("--cyan"); ctx.shadowBlur = 8;
     for(let y=0;y<R;y++) for(let x=0;x<C;x++) if(M[y][x]==="#"){ rr(x*cell+3, y*cell+3, cell-6, cell-6, cell*.25); ctx.stroke(); }
     ctx.shadowBlur = 0;
-    ctx.fillStyle = "#ffe81c"; ctx.strokeStyle = "#141414"; ctx.lineWidth = 1.5; pellets.forEach(k=>{ const [x,y] = k.split(",").map(Number); ctx.beginPath(); ctx.arc(x*cell+cell/2, y*cell+cell/2, Math.max(2.5, cell*.1), 0, 7); ctx.fill(); ctx.stroke(); });
+    ctx.fillStyle = TK("--arc-pellet"); ctx.strokeStyle = TK("--ink"); ctx.lineWidth = 1.5; pellets.forEach(k=>{ const [x,y] = k.split(",").map(Number); ctx.beginPath(); ctx.arc(x*cell+cell/2, y*cell+cell/2, Math.max(2.5, cell*.1), 0, 7); ctx.fill(); ctx.stroke(); });
     if(fish){ ctx.font = `${Math.round(cell*.8)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🐟", fish.x*cell+cell/2, fish.y*cell+cell/2 + Math.sin(now/180)*2); }
     if(bonus && !(bonus.ttl < 2500 && Math.floor(now/180)%2)){ const s = cell*(1 + Math.sin(now/200)*.08), img = BON[bonus.type];
       if(ok(img)) ctx.drawImage(img, bonus.x*cell+cell/2-s/2, bonus.y*cell+cell/2-s/2, s, s); }
     const fs = TFS;
     ctx.font = `900 ${fs}px Nunito, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     toks.forEach(t=>{ const w = ctx.measureText(t.w).width + 12, cx = t.x*cell+cell/2, cy = t.y*cell+cell/2;
-      rr(cx-w/2, cy-Math.min(fs*.8, cell*.42), w, Math.min(fs*1.6, cell*.84), fs*.6); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = "#e4f21c"; ctx.shadowColor = "#e4f21c"; ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0;
-      ctx.fillStyle = "#141414"; ctx.fillText(t.w, cx, cy+1); });
+      rr(cx-w/2, cy-Math.min(fs*.8, cell*.42), w, Math.min(fs*1.6, cell*.84), fs*.6); ctx.fillStyle = TK("--white"); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = TK("--lime"); ctx.shadowColor = TK("--lime"); ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.fillStyle = TK("--ink"); ctx.fillText(t.w, cx, cy+1); });
     ghosts.forEach((g,i)=>{ const [x,y] = lerp(g, gStep(), now), s = cell*1.15, bob = Math.sin(now/220 + i)*cell*.05;
       const img = scared > 0 && !(scared < 1500 && Math.floor(now/150)%2) ? SCARED : g.img[Math.floor(now/400 + i)%2];
       ctx.save(); ctx.translate(x, y + bob); if(scared <= 0 && g.dir[0] < 0) ctx.scale(-1, 1);
@@ -988,13 +995,13 @@ function comecocos(){ document.body.classList.add("arc");
     const [fx, fy] = lerp(fr, fStep(), now), fsz = cell*1.25, moving = running && !paused && (fr.dir[0] || fr.dir[1]);
     const fimg = now < hitUntil ? FS.hit : (moving && Math.floor(now/(turbo > 0 ? 90 : 140))%2 ? FS.o : (scared > 0 || shield > 0 ? FS.power : FS.a));
     ctx.save(); ctx.translate(fx, fy); if(fr.dir[0] < 0 && now >= hitUntil) ctx.scale(-1, 1);
-    ctx.shadowColor = shield > 0 ? "#ff2fa0" : turbo > 0 ? "#33d4f2" : scared > 0 ? "#e4f21c" : "#ff2fa0"; ctx.shadowBlur = shield > 0 || turbo > 0 || scared > 0 ? 24 : 12;
-    if(shield > 0 && !(shield < 1500 && Math.floor(now/150)%2)){ ctx.strokeStyle = "#ff2fa0"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, fsz*.58, 0, 7); ctx.stroke(); }
+    ctx.shadowColor = shield > 0 ? TK("--pink") : turbo > 0 ? TK("--cyan") : scared > 0 ? TK("--lime") : TK("--pink"); ctx.shadowBlur = shield > 0 || turbo > 0 || scared > 0 ? 24 : 12;
+    if(shield > 0 && !(shield < 1500 && Math.floor(now/150)%2)){ ctx.strokeStyle = TK("--pink"); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, fsz*.58, 0, 7); ctx.stroke(); }
     if(ok(fimg)) ctx.drawImage(fimg, -fsz/2, -fsz/2, fsz, fsz); else { ctx.beginPath(); ctx.arc(0,0,fsz/2.4,0,7); ctx.fillStyle="#ff2f5a"; ctx.fill(); }
     ctx.restore();
     if(toast && now < toast.until){ const a = Math.min(1, (toast.until - now)/400); ctx.globalAlpha = a; ctx.font = `900 ${Math.round(cell*.9)}px Nunito, system-ui, sans-serif`;
       const tw = ctx.measureText(toast.t).width, tx = Math.max(tw/2+4, Math.min(C*cell - tw/2 - 4, fx)), ty = Math.max(cell*.6, fy - cell*(1.1 + (1-a)*.6));
-      ctx.lineWidth = 6; ctx.strokeStyle = "#141414"; ctx.strokeText(toast.t, tx, ty); ctx.fillStyle = toast.bad ? "#ff6b6b" : "#e4f21c"; ctx.fillText(toast.t, tx, ty); ctx.globalAlpha = 1; }
+      ctx.lineWidth = 6; ctx.strokeStyle = TK("--ink"); ctx.strokeText(toast.t, tx, ty); ctx.fillStyle = toast.bad ? TK("--error-text") : TK("--lime"); ctx.fillText(toast.t, tx, ty); ctx.globalAlpha = 1; }
   }
   function frame(now){ if(!document.body.contains(cv)) return stop(); draw(now); requestAnimationFrame(frame); }
   function turn(d){ const m = D[d]; if(!m || over) return; fr.next = m; if(!fr.dir[0] && !fr.dir[1] && !wall(fr.x+m[0], fr.y+m[1])) fr.dir = m;

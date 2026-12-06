@@ -1,0 +1,40 @@
+/* =====================================================================
+   FRESCA · tokens visuales (fuente única)
+   ---------------------------------------------------------------------
+   Este archivo centraliza TODOS los valores visuales de la web.
+   Los valores actuales son los que había antes de la auditoría (dic 2026)
+   y están marcados como PROVISIONALES hasta que la dirección artística
+   los confirme en FRESCA_STYLE_GUIDE.md. No añadir colores, sombras ni
+   efectos nuevos aquí sin que estén en el manual.
+   ===================================================================== */
+:root{
+  /* --- Marca: paleta base (pendiente de confirmar en el manual) --- */
+  --lime:#e4f21c; --pink:#ff2fa0; --cyan:#33d4f2; --purple:#9b3cf0;
+  --red:#ff5236; --orange:#ff9a1f; --green:#22c56b;
+  --ink:#141414; --paper:#fbfbe9; --card:#ffffff; --soft:#4a4a4a; --white:#fff; --black:#000;
+  /* alias heredados (no usar en código nuevo) */
+  --blue:var(--cyan); --teal:var(--cyan); --terra:var(--red); --yellow:var(--lime);
+
+  /* --- Tipografía --- */
+  --font-display:'Luckiest Guy', sans-serif;   /* títulos, rotulación de pegatina */
+  --font-body:'Nunito', system-ui, sans-serif;  /* texto y botones */
+
+  /* --- Contorno, sombra y forma (estilo pegatina) --- */
+  --bd:4px solid var(--ink); --sh:5px 5px 0 var(--ink); --radius:22px;
+
+  /* --- Neutros de interfaz (provisionales) --- */
+  --grey-050:#eee; --grey-075:#e9e9e9; --grey-100:#ddd; --grey-200:#bbb; --grey-300:#999; --grey-400:#666;
+
+  /* --- Estados (provisionales) --- */
+  --error:#ff4d4d; --error-bg:#ffd6d6; --error-text:#ff6b6b;
+
+  /* --- Arcade (PROVISIONAL: paleta oscura improvisada, pendiente de dirección artística) --- */
+  --arc-bg:#120a2e; --arc-bg-2:#2a1766; --arc-board:#1b1140; --arc-board-2:#21164d; --arc-hole:#0b0620;
+  --arc-muted:#cfc8ff; --arc-slot:#5a4c99; --arc-pellet:#ffe81c;
+  --arc-snake-skin:#fff3d6; --arc-tongue:#e53935;
+
+  /* --- Recompensas (PROVISIONAL: medallas dibujadas con CSS, pendientes de diseño) --- */
+  --gold-1:#fff6b0; --gold-2:#ffd23a; --gold-3:#e0a100; --gold-4:#b37a00; --gold-ring:#ffe680;
+  --legend-1:#ffe9a8; --legend-glow:#fff3c4;
+  --pro-1:#ff2fa0; --pro-2:#ffd23f; --pro-3:#39ff88; --pro-4:#2fd0ff; --pro-5:#9b5cff;
+}
