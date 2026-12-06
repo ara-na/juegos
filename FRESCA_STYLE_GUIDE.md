@@ -77,7 +77,7 @@ Pendientes de diseño, hoy son provisionales:
 - ✅ Álbum: «pegatinas normales» de la dirección artística, 67 en 10 secciones (`img/fresca/album/`). Una cada 10 ⭐. Orden y secciones en `engine/assets.js`.
 - ✅ 13 medallas de logros (`img/fresca/logros/`), compartidas por grupos y Studion.
 - ✅ Medalla dorada de tema: imagen única con cinta vacía; el nombre del tema se escribe encima (tipografía de rótulos, blanco con contorno tinta).
-- Legendarias (hoy tarjeta del personaje con marco CSS).
+- ✅ Legendarias: marco dorado de la dirección artística con el personaje en la ventana y su nombre en la cartela.
 - ✅ Insignia PRO.
 - ✅ 6 doradas legendarias: Récord superado (Arcade ×5), Fiel a Fresca (15 días), 500 estrellas, Sección completa (3), Colección completa, Álbum completo.
 

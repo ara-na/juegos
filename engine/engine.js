@@ -170,6 +170,9 @@ const DOR = [
 DOR.forEach(a=>{ a.ico = (FA.doradas||{})[a.k] || "🏅"; });
 function checkAch(){ const fresh=[]; ACH.concat(DOR).forEach(a=>{ if(!state.ach[a.id] && a.ok()){ state.ach[a.id]=new Date().toISOString().slice(0,10); fresh.push(a); } }); if(fresh.length) save(); return fresh; }
 /* medalla dorada de tema (dirección artística): nombre del tema escrito en la cinta */
+/* tarjeta legendaria: marco de la dirección artística + personaje + nombre en la cartela */
+function legendCardHTML(src, name, on, label){ const lf = (window.FRESCA_ASSETS||{}).legendFrame, base = ((window.GROUP&&GROUP.base)||"../")+"img/", pos = r => `left:${r.left}%;top:${r.top}%;right:${r.right}%;bottom:${r.bottom}%`;
+  return `<div class="legcard ${on?"on":""}"><div class="legframe"><img class="lf" src="${base+lf.src}" alt=""><span class="lw" style="${pos(lf.win)}"><img src="${src}" alt=""></span><b class="lp" style="${pos(lf.plate)}">${on?name:"???"}</b></div><span class="ll">${label}</span></div>`; }
 function goldMedalHTML(name, on, z){ const gm = (window.FRESCA_ASSETS||{}).goldMedal; const n = String(name||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const fs = Math.max(9, Math.min(z*.11, z*.72/(Math.max(4, n.length)*.55)));
   return `<span class="goldmed ${on?"on":""}" style="width:${z}px" title="${n}"><img src="${(window.GROUP&&GROUP.base)||"../"}img/${gm.src}" alt=""><b style="top:${gm.band.top}%;height:${gm.band.height}%;left:${gm.band.left}%;right:${gm.band.right}%;font-size:${fs.toFixed(1)}px">${n}</b></span>`; }
@@ -198,7 +201,7 @@ function album(){ document.body.classList.remove("arc");
   <div class="panel"><p class="label">${S.rare}</p><div class="rares">${RARES.map(a=>`<div class="rarest ${state.ach[a.id]?"on":""}"><img src="${IMG}${a.rare}.webp" alt=""><span>${state.ach[a.id]?"":art(a.ico)+" "+a.n[L]}</span></div>`).join("")}</div></div>
   <div class="panel"><p class="label">${S.gold}</p><p class="note" style="margin-top:0">${S.goldHow}</p><div class="golds">${us.map(id=>`<div class="goldcell">${goldBadge(UNITS[id], state.gold[id], true)}</div>`).join("")}</div></div>
   <div class="panel"><p class="label">${S.legend}</p><div class="legends">${Object.entries(LEGEND).map(([aid,pj])=>{const a=ACH.find(x=>x.id===aid), on=!!state.ach[aid];
-     return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${pj}_card.webp" alt="${PJ[pj]}"><b>${on?PJ[pj]:"???"}</b><span>${art(a.ico)} ${a.n[L]}</span></div>`;}).join("")}</div>
+     return FA.legendFrame ? legendCardHTML(`${IMG}pj/${pj}.webp`, PJ[pj], on, `${art(a.ico)} ${a.n[L]}`) : `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${pj}_card.webp" alt="${PJ[pj]}"><b>${on?PJ[pj]:"???"}</b><span>${art(a.ico)} ${a.n[L]}</span></div>`;}).join("")}</div>
     <p class="shelfg" style="margin-top:16px">${L==="sv"?"Gyllene":"Golden"} <span>${DOR.filter(a=>state.ach[a.id]).length}/${DOR.length}</span></p>
     <div class="legends">${DOR.map(a=>{ const on=!!state.ach[a.id]; return `<div class="legst dor ${on?"on":""}">${art(a.ico,"dorimg")}<b>${a.n[L]}</b><span>${a.d[L]}</span></div>`; }).join("")}</div></div>
   <div class="panel"><p class="label">${S.common} <span class="sub">${S.toNext(ALB.toNext())}</span></p>

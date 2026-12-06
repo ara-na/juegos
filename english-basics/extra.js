@@ -24,6 +24,9 @@ function titleInfo(){ let t=TITLES[0], nx=null; TITLES.forEach((x,i)=>{ if(state
 function checkAch(){ const fresh=[]; ACH.concat(typeof DOR!=="undefined"?DOR:[]).forEach(a=>{ if(!state.ach[a.id] && a.ok()){ state.ach[a.id]=new Date().toISOString().slice(0,10); fresh.push(a); } }); if(fresh.length) save(); return fresh; }
 const topicIcon = k => TOPICS[k].name.split(" ")[0];
 /* medalla dorada de tema (dirección artística): nombre del tema escrito en la cinta */
+/* tarjeta legendaria: marco de la dirección artística + personaje + nombre en la cartela */
+function legendCardHTML(src, name, on, label){ const lf = (window.FRESCA_ASSETS||{}).legendFrame, base = ((window.GROUP&&GROUP.base)||"../")+"img/", pos = r => `left:${r.left}%;top:${r.top}%;right:${r.right}%;bottom:${r.bottom}%`;
+  return `<div class="legcard ${on?"on":""}"><div class="legframe"><img class="lf" src="${base+lf.src}" alt=""><span class="lw" style="${pos(lf.win)}"><img src="${src}" alt=""></span><b class="lp" style="${pos(lf.plate)}">${on?name:"???"}</b></div><span class="ll">${label}</span></div>`; }
 function goldMedalHTML(name, on, z){ const gm = (window.FRESCA_ASSETS||{}).goldMedal; const n = String(name||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const fs = Math.max(9, Math.min(z*.11, z*.72/(Math.max(4, n.length)*.55)));
   return `<span class="goldmed ${on?"on":""}" style="width:${z}px" title="${n}"><img src="${(window.GROUP&&GROUP.base)||"../"}img/${gm.src}" alt=""><b style="top:${gm.band.top}%;height:${gm.band.height}%;left:${gm.band.left}%;right:${gm.band.right}%;font-size:${fs.toFixed(1)}px">${n}</b></span>`; }
@@ -84,7 +87,7 @@ function album(){
   <div class="panel"><p class="label">🥇 Gold stickers <span class="sv">Guldklistermärken</span></p><p class="note" style="margin-top:0">Play a perfect game (no mistakes) in a topic. · Spela en perfekt omgång (inga fel) i ett tema.</p>
     <div class="golds">${Object.keys(TOPICS).map(k=>`<div class="goldcell">${goldBadge(k,state.gold[k])}</div>`).join("")}</div></div>
   <div class="panel"><p class="label">👑 Legendary <span class="sv">Legendariska</span></p><div class="legends">${ACH.map(a=>{const on=!!state.ach[a.id];
-    return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${a.pj}_card.webp" alt=""><b>${on?PJN[a.pj]:"???"}</b><span>${art(a.ico)} ${a.n}</span></div>`;}).join("")}</div>
+    return (window.FRESCA_ASSETS||{}).legendFrame ? legendCardHTML(`${IMG}pj/${a.pj}.webp`, PJN[a.pj], on, `${art(a.ico)} ${a.n}`) : `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${a.pj}_card.webp" alt=""><b>${on?PJN[a.pj]:"???"}</b><span>${art(a.ico)} ${a.n}</span></div>`;}).join("")}</div>
     <p class="shelfg" style="margin-top:16px">Golden / Gyllene <span>${DOR.filter(a=>state.ach[a.id]).length}/${DOR.length}</span></p>
     <div class="legends">${DOR.map(a=>{ const on=!!state.ach[a.id]; return `<div class="legst dor ${on?"on":""}">${art(a.ico).replace('class="art"','class="dorimg"')}<b>${a.n}</b><span>${a.d}<br>${a.dsv}</span></div>`; }).join("")}</div></div>
   ${collectionsHTML()}

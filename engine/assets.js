@@ -14,6 +14,8 @@ window.FRESCA_ASSETS = {
   /* Doradas legendarias (celebración) */
   doradas: { record:"fresca/recompensas/dorada_trofeo.webp", fiel:"fresca/recompensas/dorada_fresca.webp", estrellas:"fresca/recompensas/dorada_estrella.webp", seccion:"fresca/recompensas/dorada_medalla.webp", coleccion:"fresca/recompensas/dorada_podio.webp", album:"fresca/recompensas/dorada_corona.webp" },
   pro: "fresca/recompensas/insignia_pro.webp",
+  /* marco de las tarjetas legendarias: ventana del personaje y cartela del nombre (en % de la imagen) */
+  legendFrame: { src:"fresca/recompensas/marco_legendaria.webp", win:{left:15.7, top:16.7, right:17.3, bottom:24.8}, plate:{left:18.3, top:79.3, right:19.6, bottom:10.7} },
   /* medalla dorada de tema: la web escribe el nombre en la cinta (zona en % de la imagen) */
   goldMedal: { src:"fresca/recompensas/medalla_oro.webp", band:{top:73.5, height:16, left:14, right:14} },
   fish: "fresca/arcade/pez.webp",

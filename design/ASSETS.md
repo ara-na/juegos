@@ -5,7 +5,6 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## A. Recursos que FALTAN
 | Id | Qué | Hoy |
 |---|---|---|
-| `marco_legendaria` | Marco o fondo de las tarjetas legendarias de personajes | ⚠️ CSS |
 | `fresca_cabeza` | Cabeza de Fresca sola, sonriente (se pidió como icono 8; llegó una nube) | ❌ |
 | `favicon` | Icono de la pestaña (puede salir de `fresca_cabeza`) | ❌ |
 | `tema_*` | Iconos de los temas | ⚠️ emojis (decidido: se mantienen por ahora) |
@@ -18,7 +17,7 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## B. Recursos DEFINITIVOS ya integrados ✅
 | Carpeta | Contenido |
 |---|---|
-| `img/fresca/recompensas/` | Medalla dorada de tema (`medalla_oro`, la web escribe el nombre en la cinta), 6 doradas legendarias, insignia PRO |
+| `img/fresca/recompensas/` | Marco de las tarjetas legendarias (personaje en la ventana, nombre en la cartela); medalla dorada de tema (`medalla_oro`, la web escribe el nombre en la cinta), 6 doradas legendarias, insignia PRO |
 | `img/fresca/arcade/` | Pez sorpresa, topo (asoma / sorpresa / golpe), serpiente (cabeza / cuerpo / cola), gota y nube de la lluvia |
 | `img/fresca/ui/` | Estrella, corazón, corazón vacío, trofeo, sonido (megáfono), candado, álbum |
 | `img/fresca/logros/` | **Medallas de logros** (6/12/2026): 13 medallas (primera, perfecto, cien, deletreo, detective, poliglota, racha, llave, oro, explorador, coleccionista, sinrendirse, music). Compartidas por los grupos y Studion. |
