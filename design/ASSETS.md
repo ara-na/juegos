@@ -5,7 +5,7 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## A. Recursos que FALTAN
 | Id | Qué | Hoy |
 |---|---|---|
-| `tema_*` | Iconos de los temas | ⚠️ emojis (decidido: se mantienen por ahora) |
+| `tema_*` | Iconos de los temas | Propuesta: no se dibujan; código de libro (K1, U2, P1) en tipografía de rótulos |
 | Dibujos del vocabulario | 238 emojis | ⚠️ decidido: se mantienen; encargo único más adelante |
 
 ## B2. Recibidos, pendientes de integrar
@@ -14,6 +14,12 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## B. Recursos DEFINITIVOS ya integrados ✅
 | Carpeta | Contenido |
 |---|---|
+| `img/fresca/marca/` | Logotipo «¡A jugar!» (6/12/2026) |
+| `img/fresca/personajes/` | Fresca saluda / piensa / celebra |
+| `img/fresca/secciones/` | Arcade, Mira y piensa, Escape, Álbum, Reto |
+| `img/fresca/juegos/` | Tipos de juego: emparejar, elegir, escuchar, deletrear, memoria, frase, hueco |
+| `img/fresca/escape/` | Salas #01–#06 (la #06 con candado = sala secreta) |
+| `img/fresca/ui/` (ampliado) | Volver, menú, pista, idioma, cerrar, reloj, siguiente |
 | `img/fresca/recompensas/` | Marco de las tarjetas legendarias (personaje en la ventana, nombre en la cartela); medalla dorada de tema (`medalla_oro`, la web escribe el nombre en la cinta), 6 doradas legendarias, insignia PRO |
 | `img/fresca/arcade/` | Piezas de Bloques (barra = bloque que cae, cuadrado = caja de cada artículo; L y T sin uso), pez sorpresa, topo (asoma / sorpresa / golpe), serpiente (cabeza / cuerpo / cola), gota y nube de la lluvia |
 | `img/fresca/ui/` | Cabeza de Fresca (icono de pestaña en las páginas generales e icono de pantalla de inicio en todas: `icono_32/180/512.png`, `/favicon.ico`); estrella, corazón, corazón vacío, trofeo, sonido (megáfono), candado, álbum |

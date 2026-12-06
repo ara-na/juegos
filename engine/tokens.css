@@ -37,4 +37,19 @@
   --gold-1:#fff6b0; --gold-2:#ffd23a; --gold-3:#e0a100; --gold-4:#b37a00; --gold-ring:#ffe680;
   --legend-1:#ffe9a8; --legend-glow:#fff3c4;
   --pro-1:#ff2fa0; --pro-2:#ffd23f; --pro-3:#39ff88; --pro-4:#2fd0ff; --pro-5:#9b5cff;
+
+  /* --- FASE 2 · sistema (aprobado 6/12/2026) --- */
+  --font-mono:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* escala tipográfica (escritorio; móvil en base.css) */
+  --fs-rotulo:48px; --fs-h2:22px; --fs-text:17px; --fs-small:14px; --fs-es:1.2em; --fs-tr:.85em;
+  /* espaciado */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
+  /* contorno y sombra por tamaño */
+  --bd-s:3px solid var(--ink); --sh-s:3px 3px 0 var(--ink);
+  --r-panel:22px; --r-card:16px; --r-pill:999px;
+  /* foco y anchura de contenido */
+  --focus:0 0 0 4px var(--cyan); --w-content:1000px; --tap:44px;
+  /* Noche neón */
+  --neon-frame:0 0 0 3px var(--pink),6px 6px 0 3px var(--ink),0 0 12px rgba(255,47,160,.22);
+  --pro-green:#39ff88;
 }
