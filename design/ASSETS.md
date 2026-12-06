@@ -7,7 +7,7 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ### Prioridad 1: recompensas (las ven todos los alumnos cada pocos minutos)
 | Id | Qué | Cantidad | Hoy | Dónde se integra |
 |---|---|---|---|---|
-| `medalla_oro` | Medalla de oro por tema (¿una común o una por tema?) | 1 o 12 | ⚠️ círculo CSS + emoji | álbum |
+| `medalla_oro` | Medalla dorada por tema: UNA común con cartela vacía; la web escribe el nombre del tema | 1 | ⚠️ círculo CSS + emoji | álbum (grupos y Studion) |
 | `marco_legendaria` | Marco o fondo de las tarjetas legendarias | 1 | ⚠️ CSS | álbum |
 | `insignia_pro` | Insignia PRO | 1 | ⚠️ círculo arcoíris CSS | álbum y Misión PRO |
 
@@ -34,6 +34,9 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ### Pendiente de decisión (sin pedir todavía)
 - Dibujos del vocabulario (238 emojis en 12 temas): ¿se mantienen?
 - Categorías de «Mira y piensa» (6 emojis).
+
+## B2. Recibidos, pendientes de integrar
+| `img/fresca/recompensas/dorada_*.webp` | 6 pegatinas doradas de celebración (Fresca con laurel, trofeo, corona, estrella, medalla, Fresca en el podio). Irán con las legendarias: falta decidir cómo se desbloquean. |
 
 ## B. Recursos DEFINITIVOS ya integrados ✅
 | Carpeta | Contenido |
