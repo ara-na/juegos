@@ -2,45 +2,25 @@
 
 Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo) · ❌ falta
 
-## A. Recursos que FALTAN (por prioridad)
-
-### Prioridad 1: recompensas (las ven todos los alumnos cada pocos minutos)
-| Id | Qué | Cantidad | Hoy | Dónde se integra |
-|---|---|---|---|---|
-| `medalla_oro` | Medalla dorada por tema: UNA común con cartela vacía; la web escribe el nombre del tema | 1 | ⚠️ círculo CSS + emoji | álbum (grupos y Studion) |
-| `marco_legendaria` | Marco o fondo de las tarjetas legendarias | 1 | ⚠️ CSS | álbum |
-| `insignia_pro` | Insignia PRO | 1 | ⚠️ círculo arcoíris CSS | álbum y Misión PRO |
-
-### Prioridad 2: juegos arcade
+## A. Recursos que FALTAN
 | Id | Qué | Hoy |
 |---|---|---|
-| `topo_*` | Topo del caza topos: escondido / asomado / golpeado (el del logo serviría de referencia) | ⚠️ SVG dibujado en código |
-| `serpiente_*` | Cabeza y cuerpo de la serpiente (referencia: pegatina de Ben) | ⚠️ dibujo en código |
-| `gota`, `nube` | Gota y nube de la lluvia de palabras | ⚠️ tarjetas CSS |
-| `bloque_*` | Piezas de Bloques (próximo juego) | ❌ |
-| `pez` | Pez sorpresa (hoy 🐟; al atraparlo sale la pegatina de Ben) | ⚠️ emoji |
-| `tablero_arcade` | Especificación del fondo y los tableros arcade (o imagen de fondo) | ⚠️ improvisado |
-
-### Prioridad 3: interfaz
-| Id | Qué | Hoy |
-|---|---|---|
-| `ui_estrella` | Estrella del contador | ⚠️ ⭐ |
-| `ui_vida` / `ui_vida_vacia` | Vidas | ⚠️ ❤️ 🖤 (la hoja arcade tiene un corazón ✅) |
-| `ui_record` | Récord | ⚠️ 🏆 |
-| `ui_sonido`, `ui_candado`, `ui_album` | Iconos de interfaz | ⚠️ 🔊 🔒 📒 |
-| `tema_*` | Iconos de los 12 temas | ⚠️ emojis |
-| `favicon` | Icono de la pestaña | ❌ |
-
-### Pendiente de decisión (sin pedir todavía)
-- Dibujos del vocabulario (238 emojis en 12 temas): ¿se mantienen?
-- Categorías de «Mira y piensa» (6 emojis).
+| `marco_legendaria` | Marco o fondo de las tarjetas legendarias de personajes | ⚠️ CSS |
+| `fresca_cabeza` | Cabeza de Fresca sola, sonriente (se pidió como icono 8; llegó una nube) | ❌ |
+| `favicon` | Icono de la pestaña (puede salir de `fresca_cabeza`) | ❌ |
+| `tema_*` | Iconos de los temas | ⚠️ emojis (decidido: se mantienen por ahora) |
+| Dibujos del vocabulario | 238 emojis | ⚠️ decidido: se mantienen; encargo único más adelante |
 
 ## B2. Recibidos, pendientes de integrar
-| `img/fresca/recompensas/dorada_*.webp` | 6 pegatinas doradas de celebración (Fresca con laurel, trofeo, corona, estrella, medalla, Fresca en el podio). Irán con las legendarias: falta decidir cómo se desbloquean. |
+| `img/fresca/arcade/bloques/` | Piezas de Bloques (cuadrado, L, T, barra), versión sin destellos. Para el juego Bloques (pendiente). |
+| `img/fresca/ui/nube.webp` | Nube sonriente (llegó en lugar de la cabeza de Fresca). Sin uso por ahora. |
 
 ## B. Recursos DEFINITIVOS ya integrados ✅
 | Carpeta | Contenido |
 |---|---|
+| `img/fresca/recompensas/` | Medalla dorada de tema (`medalla_oro`, la web escribe el nombre en la cinta), 6 doradas legendarias, insignia PRO |
+| `img/fresca/arcade/` | Pez sorpresa, topo (asoma / sorpresa / golpe), serpiente (cabeza / cuerpo / cola), gota y nube de la lluvia |
+| `img/fresca/ui/` | Estrella, corazón, corazón vacío, trofeo, sonido (megáfono), candado, álbum |
 | `img/fresca/logros/` | **Medallas de logros** (6/12/2026): 13 medallas (primera, perfecto, cien, deletreo, detective, poliglota, racha, llave, oro, explorador, coleccionista, sinrendirse, music). Compartidas por los grupos y Studion. |
 | `img/fresca/album/` | **Pegatinas normales del álbum**: 67 en 10 secciones (7·6·6·6·7·8·6·7·6·8). Base: segunda hoja de Ara; de la primera hoja: Durián, emoji de dormir, matasuegras, regalo, sandía, dónut, bola de discoteca, gafas de natación, caca y gato. Sin repetidas. Se usan en los grupos y en Studion. |
 | `img/fresca.webp`, `img/pj/` | Fresca + Arándano, Banana, Coco, Durián, Manzana, Pera, Piña (imagen, tarjeta, icono) |

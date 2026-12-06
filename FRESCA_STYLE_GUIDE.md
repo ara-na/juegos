@@ -76,14 +76,19 @@ Para cada personaje: ficha, proporciones, colores, expresiones permitidas y pose
 Pendientes de diseño, hoy son provisionales:
 - ✅ Álbum: «pegatinas normales» de la dirección artística, 67 en 10 secciones (`img/fresca/album/`). Una cada 10 ⭐. Orden y secciones en `engine/assets.js`.
 - ✅ 13 medallas de logros (`img/fresca/logros/`), compartidas por grupos y Studion.
-- Medalla de oro por tema (hoy círculo dorado CSS con emoji).
+- ✅ Medalla dorada de tema: imagen única con cinta vacía; el nombre del tema se escribe encima (tipografía de rótulos, blanco con contorno tinta).
 - Legendarias (hoy tarjeta del personaje con marco CSS).
-- Insignia PRO (hoy círculo arcoíris CSS).
+- ✅ Insignia PRO.
+- ✅ 6 doradas legendarias: Récord superado (Arcade ×5), Fiel a Fresca (15 días), 500 estrellas, Sección completa (3), Colección completa, Álbum completo.
+
+## 7b. Reparto de pegatinas (dic 2026)
+- Una pegatina cada **15 ⭐** (`engine/album.js`). Con un 20 % de probabilidad es de una colección especial; si no, del álbum. Siempre una que el alumno no tenga, al azar.
+- Migración: se conservaron hasta 30 pegatinas del álbum anterior y las de colección ya conseguidas.
 
 ## 8. Interfaz ⏳
 - Botones (primario, secundario, de nivel), tarjetas, paneles, barra de progreso, contador de estrellas, vidas, récords.
 - ✅ Arcade (decidido 6/12/2026): mantiene estética propia **oscura con brillos neón**. Los tokens `--arc-*` y los brillos del arcade quedan aprobados.
-- Iconografía de interfaz (🔊, 🔒, ⭐, ❤️…): ¿iconos propios o se mantienen emojis?
+- ✅ Iconos de interfaz propios: estrella, vidas, trofeo, sonido, candado, álbum (`img/fresca/ui/`).
 - ✅ Dibujos del vocabulario (decidido 6/12/2026): **se mantienen los emojis** por ahora. Si se ilustran más adelante: primero se cierra la lista completa de necesidades y luego se encarga todo de una vez siguiendo este manual.
 
 ## 9. Especificaciones de entrega

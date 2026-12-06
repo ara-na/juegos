@@ -21,60 +21,76 @@ ACH.forEach(a=>{ const k = ACH_ART[a.id], fa = window.FRESCA_ASSETS && FRESCA_AS
 const RARES = ACH.filter(a=>a.rare);
 const TITLES = [[0,"Beginner","Nybörjare"],[50,"Explorer","Upptäckare"],[150,"Expert","Expert"],[300,"English Master","Engelskamästare"]];
 function titleInfo(){ let t=TITLES[0], nx=null; TITLES.forEach((x,i)=>{ if(state.stars>=x[0]){ t=x; nx=TITLES[i+1]||null; } }); return {t: state.ach.gold?["👑 Legend","Legend"]:[t[1],t[2]], next:nx}; }
-function checkAch(){ const fresh=[]; ACH.forEach(a=>{ if(!state.ach[a.id] && a.ok()){ state.ach[a.id]=new Date().toISOString().slice(0,10); fresh.push(a); } }); if(fresh.length) save(); return fresh; }
+function checkAch(){ const fresh=[]; ACH.concat(typeof DOR!=="undefined"?DOR:[]).forEach(a=>{ if(!state.ach[a.id] && a.ok()){ state.ach[a.id]=new Date().toISOString().slice(0,10); fresh.push(a); } }); if(fresh.length) save(); return fresh; }
 const topicIcon = k => TOPICS[k].name.split(" ")[0];
-function goldBadge(k, on){ return `<span class="goldst ${on?"on":""}" style="width:72px;height:72px;font-size:34px">${on?topicIcon(k):"?"}</span>`; }
+/* medalla dorada de tema (dirección artística): nombre del tema escrito en la cinta */
+function goldMedalHTML(name, on, z){ const gm = (window.FRESCA_ASSETS||{}).goldMedal; const n = String(name||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const fs = Math.max(9, Math.min(z*.11, z*.72/(Math.max(4, n.length)*.55)));
+  return `<span class="goldmed ${on?"on":""}" style="width:${z}px" title="${n}"><img src="${(window.GROUP&&GROUP.base)||"../"}img/${gm.src}" alt=""><b style="top:${gm.band.top}%;height:${gm.band.height}%;left:${gm.band.left}%;right:${gm.band.right}%;font-size:${fs.toFixed(1)}px">${n}</b></span>`; }
+function goldBadge(k, on){ if(window.FRESCA_ASSETS && FRESCA_ASSETS.goldMedal) return goldMedalHTML(TOPICS[k].name.replace(/^\S+\s/,""), on, 120); return `<span class="goldst ${on?"on":""}" style="width:72px;height:72px;font-size:34px">${on?topicIcon(k):"?"}</span>`; }
 
 /* called by finish(): bookkeeping + banners */
 /* colecciones (engine/colecciones.js), igual que en los grupos: cuentan las estrellas desde que el alumno ve la colección */
 const hoyEN = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const COLS = () => (window.COLECCIONES||[]).filter(c=>c.desde<=hoyEN());
-if(!state.col) state.col = {};
-COLS().forEach(c=>{ if(state.col[c.id]===undefined){ state.col[c.id]=state.stars; save(); } });
-const colN = c => Math.max(0, Math.min(c.items.length, Math.floor((state.stars - (state.col[c.id]??state.stars))/STARS_PER_STICKER)));
 const colImg = (c,i) => `${IMG}pegatinas/${c.carpeta}/${c.items[i][0]}.webp`;
 const escC = x => String(x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-let colFresh = [];
+/* reparto de pegatinas compartido con los grupos: engine/album.js */
+const ALB = window.FrescaAlbum({state, save, album:STICKERS, cols:COLS});
 const _addStarEN = addStar;
-addStar = function(...a){ const before = COLS().map(colN); const r = _addStarEN(...a); COLS().forEach((c,i)=>{ const n = colN(c); for(let k=before[i]; k<n; k++) colFresh.push([c,k]); }); return r; };
-function collectionsHTML(){ return COLS().map(c=>{ const n=colN(c); return `<div class="panel"><p class="label">${c.ico} ${escC(c.nombre.es)} <span class="sv">${n}/${c.items.length} · 10 ⭐ = 1</span></p>
-    <div class="colgrid">${c.items.map((it,i)=>i<n?`<div class="colst on"><img src="${colImg(c,i)}" alt="${escC(it[3])}" loading="lazy"><b>${escC(it[3])}</b><span>${escC(it[2])}</span></div>`:`<div class="colst"><img src="${colImg(c,i)}" alt="" loading="lazy"><b>?</b></div>`).join("")}</div></div>`; }).join(""); }
+addStar = function(...a){ _addStarEN(...a); return ALB.afterStars(); };
+/* doradas legendarias (las mismas que en los grupos, sin la del Arcade) */
+const FAD = (window.FRESCA_ASSETS||{}).doradas || {};
+const DOR = [
+  {id:"d_fiel", k:"fiel", n:"Loyal to Fresca", sv:"Trogen Fresca", d:"Play on 15 different days", dsv:"Spela 15 olika dagar", ok:()=>state.days.length>=15},
+  {id:"d_500", k:"estrellas", n:"500 stars", sv:"500 stjärnor", d:"Collect 500 stars", dsv:"Samla 500 stjärnor", ok:()=>state.stars>=500},
+  {id:"d_seccion", k:"seccion", n:"Section complete", sv:"Hel sektion", d:"Complete 3 sections of the album", dsv:"Fyll 3 sektioner i albumet", ok:()=>ALB.sectionsComplete((window.FRESCA_ASSETS||{}).albumGroups)>=3},
+  {id:"d_coleccion", k:"coleccion", n:"Full collection", sv:"Hel samling", d:"Complete a whole special collection", dsv:"Fyll en hel specialsamling", ok:()=>ALB.colComplete()},
+  {id:"d_album", k:"album", n:"Album complete", sv:"Fullt album", d:"Collect every sticker in the album", dsv:"Samla alla klistermärken i albumet", ok:()=>ALB.albumCount()>=STICKERS.length}
+];
+DOR.forEach(a=>{ a.ico = FAD[a.k] || "🏅"; });
+function collectionsHTML(){ return COLS().map(c=>{ const n=ALB.colCount(c); return `<div class="panel"><p class="label">${c.ico} ${escC(c.nombre.es)} <span class="sv">${n}/${c.items.length} · ✨ special / speciella</span></p>
+    <div class="colgrid">${c.items.map((it,i)=>ALB.ownCol(c,i)?`<div class="colst on"><img src="${colImg(c,i)}" alt="${escC(it[3])}" loading="lazy"><b>${escC(it[3])}</b><span>${escC(it[2])}</span></div>`:`<div class="colst"><img src="${colImg(c,i)}" alt="" loading="lazy"><b>?</b></div>`).join("")}</div></div>`; }).join(""); }
 function recordFinish(earned, total){
   const k = state.topic, perfect = total && earned>=total, newGold = perfect && !state.gold[k];
   if(perfect) state.gold[k]=true;
   state.games++; state.played[k]=true;
   const today=new Date().toISOString().slice(0,10); if(!state.days.includes(today)) state.days.push(today);
   save(); const fresh=checkAch();
-  const cf = colFresh.map(([c,i])=>`<div class="newsticker">${c.ico} New sticker! / Nytt klistermärke!<span><img src="${colImg(c,i)}" alt="" style="width:120px;vertical-align:middle"> <b>${escC(c.items[i][3])}</b></span></div>`).join(""); colFresh = [];
+  const drops = ALB.takeFresh();
+  const cf = drops.map(d=> d.type==="album" ? `<div class="newsticker">New sticker! / Nytt klistermärke!<span>${art(STICKERS[d.i])}</span></div>`
+    : `<div class="newsticker colsticker">✨ ${d.c.ico} New sticker! / Nytt klistermärke!<span><img src="${colImg(d.c,d.i)}" alt="" style="width:120px;vertical-align:middle"> <b>${escC(d.c.items[d.i][3])}</b></span></div>`).join("");
   return cf + `${newGold?`<div class="newsticker gold">New gold sticker! / Nytt guldklistermärke!<span>${goldBadge(k,true)}</span></div>`:""}
     ${fresh.map(achBanner).join("")}`;
 }
-const achBanner = a => `<div class="newsticker">New achievement! / Ny prestation! ${art(a.ico)} <b>${a.n}</b><span>${a.rare?`<img src="${IMG}${a.rare}.webp" alt="" style="width:140px">`:""}<img src="${IMG}pj/${a.pj}_card.webp" alt="" style="width:110px;margin-left:8px"></span></div>`;
+const achBanner = a => `<div class="newsticker">New achievement! / Ny prestation! ${art(a.ico)} <b>${a.n}</b><span>${a.rare?`<img src="${IMG}${a.rare}.webp" alt="" style="width:140px">`:""}${a.pj?`<img src="${IMG}pj/${a.pj}_card.webp" alt="" style="width:110px;margin-left:8px">`:""}</span></div>`;
 
 function albumSummaryEN(){
-  const ti=titleInfo(), unlocked=Math.min(STICKERS.length, Math.floor(state.stars/STARS_PER_STICKER)), tk=Object.keys(TOPICS);
+  const ti=titleInfo(), unlocked=ALB.albumCount(), tk=Object.keys(TOPICS);
   return `<div class="panel albumsum"><div><p class="label">📒 My album <span class="sv">Mitt album</span></p><div class="ttl">${ti.t[0]}</div>
     <div class="counts"><span>⭐ ${unlocked}/${STICKERS.length}</span><span>✨ ${RARES.filter(a=>state.ach[a.id]).length}/${RARES.length}</span><span>🥇 ${tk.filter(k=>state.gold[k]).length}/${tk.length}</span><span>👑 ${ACH.filter(a=>state.ach[a.id]).length}/8</span></div></div>
     <button class="next" id="toAlbum">Open my album 📒</button></div>`;
 }
 function album(){
   checkAch();
-  const ti=titleInfo(), unlocked=Math.min(STICKERS.length, Math.floor(state.stars/STARS_PER_STICKER));
+  const ti=titleInfo(), unlocked=ALB.albumCount();
   app.innerHTML = `
-  <div class="topbar"><button class="back" id="back">← Menu</button><div style="flex:1"></div><div class="stars">⭐ <span id="starCount">${state.stars}</span></div></div>
+  <div class="topbar"><button class="back" id="back">← Menu</button><div style="flex:1"></div><div class="stars"><img class="ui" src="../img/fresca/ui/estrella.webp" alt="⭐"> <span id="starCount">${state.stars}</span></div></div>
   <header><h1 class="outline"><span class="w3">My album</span><span class="sv">Mitt album</span></h1></header>
   <div class="panel titlebox"><img class="fresca" src="${IMG}pj/pera.webp" alt=""><div><span class="sv">Your title · Din titel</span><div class="ttl">${ti.t[0]}</div>
     <span class="sv">${ti.next?`Next title at ${ti.next[0]} ⭐ → ${ti.next[1]}`:"Top title! · Högsta titeln!"}</span></div></div>
   <div class="panel"><p class="label">🏅 Achievements <span class="sv">Prestationer</span></p><div class="achs">${ACH.map(a=>`<div class="achv ${state.ach[a.id]?"on":""}"><span class="ai">${art(a.ico)}</span><b>${a.n}</b><span>${a.d}<br>${a.dsv}</span>${a.rare?"<i>✨</i>":""}</div>`).join("")}</div></div>
   <div class="panel"><p class="label">✨ Rare stickers <span class="sv">Sällsynta klistermärken</span></p><div class="rares">${RARES.map(a=>`<div class="rarest ${state.ach[a.id]?"on":""}"><img src="${IMG}${a.rare}.webp" alt=""><span>${state.ach[a.id]?"":art(a.ico)+" "+a.n}</span></div>`).join("")}</div></div>
   <div class="panel"><p class="label">🥇 Gold stickers <span class="sv">Guldklistermärken</span></p><p class="note" style="margin-top:0">Play a perfect game (no mistakes) in a topic. · Spela en perfekt omgång (inga fel) i ett tema.</p>
-    <div class="golds">${Object.keys(TOPICS).map(k=>`<div class="goldcell">${goldBadge(k,state.gold[k])}<span>${TOPICS[k].name.replace(/^\S+\s/,"")}</span></div>`).join("")}</div></div>
+    <div class="golds">${Object.keys(TOPICS).map(k=>`<div class="goldcell">${goldBadge(k,state.gold[k])}</div>`).join("")}</div></div>
   <div class="panel"><p class="label">👑 Legendary <span class="sv">Legendariska</span></p><div class="legends">${ACH.map(a=>{const on=!!state.ach[a.id];
-    return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${a.pj}_card.webp" alt=""><b>${on?PJN[a.pj]:"???"}</b><span>${art(a.ico)} ${a.n}</span></div>`;}).join("")}</div></div>
+    return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${a.pj}_card.webp" alt=""><b>${on?PJN[a.pj]:"???"}</b><span>${art(a.ico)} ${a.n}</span></div>`;}).join("")}</div>
+    <p class="shelfg" style="margin-top:16px">Golden / Gyllene <span>${DOR.filter(a=>state.ach[a.id]).length}/${DOR.length}</span></p>
+    <div class="legends">${DOR.map(a=>{ const on=!!state.ach[a.id]; return `<div class="legst dor ${on?"on":""}">${art(a.ico).replace('class="art"','class="dorimg"')}<b>${a.n}</b><span>${a.d}<br>${a.dsv}</span></div>`; }).join("")}</div></div>
   ${collectionsHTML()}
-  <div class="panel"><p class="label">⭐ Stickers <span class="sv">${STARS_PER_STICKER - state.stars % STARS_PER_STICKER} ⭐ to the next one / till nästa</span></p>
-    <div class="shelfgrid">${(((window.FRESCA_ASSETS&&FRESCA_ASSETS.albumGroups))||[["",STICKERS.length]]).reduce((acc,[g,len])=>{ const start = acc.n, part = STICKERS.slice(start, start+len), got = part.filter((_,k)=>start+k<unlocked).length; acc.n += len;
-      acc.html += `<div class="shelfsec ${got===part.length?"full":""}">${g?`<p class="shelfg">${g} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${start+k<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; return acc; }, {n:0, html:""}).html}</div></div>
+  <div class="panel"><p class="label">⭐ Stickers <span class="sv">${ALB.toNext()} ⭐ to the next one / till nästa</span></p>
+    <div class="shelfgrid">${(((window.FRESCA_ASSETS&&FRESCA_ASSETS.albumGroups))||[["",STICKERS.length]]).reduce((acc,[g,len])=>{ const start = acc.n, part = STICKERS.slice(start, start+len), got = part.filter((_,k)=>ALB.hasAlbum(start+k)).length; acc.n += len;
+      acc.html += `<div class="shelfsec ${got===part.length?"full":""}">${g?`<p class="shelfg">${g} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${ALB.hasAlbum(start+k)?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; return acc; }, {n:0, html:""}).html}</div></div>
   <footer>Complete your album and show it to your teacher 😉 · Fyll albumet och visa det för din lärare</footer>`;
   document.getElementById("back").onclick = menu; window.scrollTo(0,0);
 }
@@ -330,7 +346,7 @@ function myDay(){
   const d=day(); if(!d) return checkin();
   const earned = state.stars-(d.stars0||0);
   app.innerHTML = `
-  <div class="topbar"><button class="back" id="back">← Menu</button><div style="flex:1"></div><div class="stars">⭐ <span id="starCount">${state.stars}</span></div></div>
+  <div class="topbar"><button class="back" id="back">← Menu</button><div style="flex:1"></div><div class="stars"><img class="ui" src="../img/fresca/ui/estrella.webp" alt="⭐"> <span id="starCount">${state.stars}</span></div></div>
   <header><h1 class="outline"><span class="w3">My day</span> <span class="w1">${new Date().toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long"})}</span><span class="sv">Min dag – skriv det i din loggbok!</span></h1></header>
   <div class="panel myday">
     <div class="row2"><b>This morning I felt</b><span>${feel(d.feel).e} ${feel(d.feel).en} <span class="sv">(${feel(d.feel).sv})</span></span></div>

@@ -29,6 +29,8 @@
   .msg{min-height:1.4em;margin-top:8px;font-weight:700}
   .bad{color:#ff6b9a}.good{color:#39ff88}
   .found{display:inline-block;background:#203a2a;border-radius:8px;padding:2px 10px;margin:2px;color:#39ff88}
+  .proimg{display:block;width:200px;margin:12px auto}
+  .dip .proimg{width:60mm}
   .pro{width:180px;height:180px;margin:12px auto;border-radius:50%;border:5px solid #141414;background:conic-gradient(#ff2fa0,#ffd23f,#39ff88,#2fd0ff,#9b5cff,#ff2fa0);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 0 0 5px #fff,0 0 30px #fff8;animation:spin 6s linear infinite}
   .pro img{width:86px;filter:drop-shadow(2px 2px 0 #141414);animation:spin 6s linear infinite reverse}
   .pro b{font-family:'Luckiest Guy',sans-serif;font-size:34px;color:#fff;text-shadow:2px 2px 0 #141414;margin-top:-6px;animation:spin 6s linear infinite reverse}
@@ -79,7 +81,7 @@ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("aJugar:"+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,24);}
 const app=document.getElementById("app");
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const badge=()=>`<div class="pro"><img src="../img/pj/fresca_icon.webp" alt=""><b>PRO</b></div>`;
+const badge=()=>`<img class="proimg" src="../img/fresca/recompensas/insignia_pro.webp" alt="PRO">`;
 function bar(){return `<div class="bar">${STEPS.map((_,i)=>`<span class="${i<S.step||S.done?"on":""}"></span>`).join("")}</div>`;}
 function render(){
   if(S.done) return win();

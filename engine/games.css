@@ -348,3 +348,38 @@ img.art{width:1.15em;height:1.15em;object-fit:contain;vertical-align:-.15em}
 /* medallas de logros (imágenes de la dirección artística) */
 .achv .ai img.art{width:72px;height:72px}
 .newsticker > img.art{display:block;margin:8px auto;width:130px;height:130px}
+/* doradas legendarias */
+.legst.dor img.dorimg{width:110px;height:110px;filter:grayscale(1) opacity(.3)}
+.legst.dor.on img.dorimg{filter:none}
+.newsticker.colsticker{background:var(--pink);color:var(--white)}
+/* topos, pez e insignia PRO de la dirección artística */
+.tphole .mole{width:68%;height:auto;display:block}
+.tphole .m-s,.tphole .m-g{display:none}
+.tphole.hit .m-a,.tphole.bad .m-a{display:none}
+.tphole.hit .m-g{display:block}
+.tphole.bad .m-s{display:block}
+img.fishimg{width:clamp(44px,10vw,70px);height:auto;display:block}
+img.proimg{display:block;width:180px;margin:6px auto}
+/* medalla dorada de tema */
+.goldmed{position:relative;display:inline-block;line-height:0}
+.goldmed img{width:100%;height:auto;filter:grayscale(1) opacity(.35)}
+.goldmed.on img{filter:none}
+.goldmed b{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-display);font-weight:400;color:var(--white);line-height:1;letter-spacing:.3px;white-space:nowrap;overflow:hidden;-webkit-text-stroke:.6px var(--ink);paint-order:stroke fill}
+.goldmed:not(.on) b{color:var(--grey-300);-webkit-text-stroke:0}
+.goldcell{width:auto}
+/* lluvia: gota y nube de la dirección artística */
+.rndrop{background:url(../img/fresca/arcade/gota.webp) center/contain no-repeat;border:0;box-shadow:none;border-radius:0;padding:0;width:clamp(96px,22vw,128px);aspect-ratio:258/300;min-width:0;max-width:none;justify-content:flex-start;gap:0}
+.rndrop > :first-child{position:absolute;left:56%;top:60%;transform:translate(-50%,-50%);max-width:50%;display:flex;justify-content:center}
+.rndrop .tpemo{font-size:clamp(28px,6vw,40px)}
+.rndrop .tptxt{font-size:clamp(11px,2.4vw,14px)}
+.rndrop .tpcol{width:clamp(26px,6vw,36px);height:clamp(26px,6vw,36px)}
+.rndrop img.fishimg{width:100%}
+.rndrop .rnhint{position:absolute;top:100%;left:56%;transform:translateX(-50%);background:var(--ink);color:var(--lime);border-radius:8px;padding:1px 6px}
+.rndrop.fishy{border:0;box-shadow:none;filter:drop-shadow(0 0 10px var(--lime))}
+.rnclouds{position:absolute;left:0;right:0;top:-4%;z-index:2;pointer-events:none}
+.rncloud{position:absolute;width:24%;max-width:150px}
+.rncloud.c0{left:2%;top:0}.rncloud.c1{left:38%;top:-6px}.rncloud.c2{left:68%;top:4px}
+/* iconos de interfaz (dirección artística) */
+img.ui{width:1.25em;height:1.25em;object-fit:contain;vertical-align:-.28em}
+.snkst img.ui{width:26px;height:26px}
+.snksay img.ui{width:30px;height:30px;vertical-align:middle}

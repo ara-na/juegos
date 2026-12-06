@@ -189,13 +189,13 @@ const ACTS = [
 ];
 
 function menu(){
-  const unlocked = Math.min(STICKERS.length, Math.floor(state.stars/STARS_PER_STICKER));
-  const toNext = STARS_PER_STICKER - (state.stars % STARS_PER_STICKER);
+  const unlocked = ALB.albumCount();
+  const toNext = ALB.toNext();
   app.innerHTML = `
   <a class="home" href="../index.html">🏠 ¡A jugar!</a>
   <header>
     <h1 class="outline"><span class="w3">English</span> <span class="w1">Fun!</span></h1>
-    <div class="stars">⭐ <span id="starCount">${state.stars}</span></div>
+    <div class="stars"><img class="ui" src="../img/fresca/ui/estrella.webp" alt="⭐"> <span id="starCount">${state.stars}</span></div>
   </header>
   <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">Hi! I'm Pera. Let's play!<span class="sv">Hej! Jag heter Pera. Nu spelar vi!</span></div></div>
   ${missionPanel()}
@@ -232,7 +232,7 @@ function shell(title, sv, done, total){
   <div class="topbar">
     <button class="back" id="back">← Menu</button>
     <div class="bar"><i style="width:${total?Math.round(done/total*100):0}%"></i></div>
-    <div class="stars">⭐ <span id="starCount">${state.stars}</span></div>
+    <div class="stars"><img class="ui" src="../img/fresca/ui/estrella.webp" alt="⭐"> <span id="starCount">${state.stars}</span></div>
   </div>
   <div class="task outline">${title}<span class="sv">${sv}</span></div>
   <div class="stage" id="stage"></div>`;
@@ -245,9 +245,9 @@ function finish(gameFn, earned, newSticker, total){
   confetti();
   const gid = Object.keys(GAMES).find(k=>GAMES[k]===gameFn);
   const extra = tickMission(gid) + recordFinish(earned, total);
-  const st = newSticker ? STICKERS[Math.min(STICKERS.length,Math.floor(state.stars/STARS_PER_STICKER))-1] : null;
+  const st = null; /* las pegatinas nuevas las muestra recordFinish() (extra.js) */
   app.innerHTML = `
-  <div class="topbar"><button class="back" id="back">← Menu</button><div style="flex:1"></div><div class="stars">⭐ <span id="starCount">${state.stars}</span></div></div>
+  <div class="topbar"><button class="back" id="back">← Menu</button><div style="flex:1"></div><div class="stars"><img class="ui" src="../img/fresca/ui/estrella.webp" alt="⭐"> <span id="starCount">${state.stars}</span></div></div>
   <div class="stage end">
     <img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="big">🏆</div>
     <h2 class="outline">${rnd(PRAISE)}</h2>
@@ -449,6 +449,7 @@ GAMES.gap = function(){
 <script src="reading.js"></script>
 <script src="../watch/videos.js"></script>
 <script src="../engine/colecciones.js"></script>
+<script src="../engine/album.js"></script>
 <script src="extra.js"></script>
 </body>
 </html>

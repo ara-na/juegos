@@ -25,7 +25,7 @@ const S = {
        youGot:n=>`You got ${n} ⭐`, newSticker:"¡Nueva pegatina! New sticker!", again:"🔁 Otra vez", menu:"🏠 Menu",
        album:"📒 My album", seeAlbum:"Open my album 📒", title:"Your title", ach:"🏅 Achievements", rare:"✨ Rare stickers", gold:"🥇 Gold stickers", legend:"👑 Legendary", common:"⭐ Common stickers",
        goldHow:"Play a perfect game (no mistakes) in a unit to get its gold sticker.", soon:"Coming soon", newAch:"New achievement!", newGold:"New gold sticker!",
-       showTeacher:"Complete the album and show it to your teacher 😉", colNew:"New stickers", colFrom:"from", colHow:"a new one every 10 ⭐", colNum:"stickers", next:"next title at", maxTitle:"Top title!",
+       showTeacher:"Complete the album and show it to your teacher 😉", colNew:"New stickers", colFrom:"from", colHow:"special: they can turn up instead of a normal sticker", colNum:"stickers", next:"next title at", maxTitle:"Top title!",
        escape:"Escape room: present, ser/estar/tener/ir, future, perfect, gerund", hello:"¡Hola! I'm %N, Fresca's friend. Choose a unit!", pick:"¡Vamos! Pick a topic and a game.",
        footer:"No accounts, no personal data. Your stars are saved only on this computer.",
        g:{ match:["Match it","Pair the Spanish word with its meaning","Click a meaning, then the Spanish word"],
@@ -45,7 +45,7 @@ const S = {
        youGot:n=>`Du fick ${n} ⭐`, newSticker:"¡Nueva pegatina! Nytt klistermärke!", again:"🔁 Otra vez", menu:"🏠 Meny",
        album:"📒 Mitt album", seeAlbum:"Öppna mitt album 📒", title:"Din titel", ach:"🏅 Prestationer", rare:"✨ Sällsynta klistermärken", gold:"🥇 Guldklistermärken", legend:"👑 Legendariska", common:"⭐ Vanliga klistermärken",
        goldHow:"Spela en perfekt omgång (inga fel) i ett tema för att få dess guldklistermärke.", soon:"Kommer snart", newAch:"Ny prestation!", newGold:"Nytt guldklistermärke!",
-       showTeacher:"Fyll albumet och visa det för din lärare 😉", colNew:"Nya klistermärken", colFrom:"från", colHow:"ett nytt var 10:e ⭐", colNum:"klistermärken", next:"nästa titel vid", maxTitle:"Högsta titeln!",
+       showTeacher:"Fyll albumet och visa det för din lärare 😉", colNew:"Nya klistermärken", colFrom:"från", colHow:"special: de kan dyka upp istället för ett vanligt klistermärke", colNum:"klistermärken", next:"nästa titel vid", maxTitle:"Högsta titeln!",
        escape:"Escape room: presens, ser/estar/tener/ir, futurum, perfekt, gerundium", hello:"¡Hola! Jag heter %N och är Frescas kompis. Välj ett tema!", pick:"¡Vamos! Välj ett område och ett spel.",
        footer:"Inga konton, inga personuppgifter. Dina stjärnor sparas bara på den här datorn.",
        g:{ match:["Para ihop","Para ihop det spanska ordet med betydelsen","Klicka på en betydelse och sedan på det spanska ordet"],
@@ -66,6 +66,12 @@ const STICKERS = FA.album || ["🌮","🪅","🦜","🌵","🎸","💃","⚽","�
 const art = (v, cls="art") => /\.(webp|png|svg|jpg)$/i.test(v||"") ? `<img class="${cls}" src="${(G.base || "../") + "img/" + v}" alt="">` : (v||"");
 const PER = 10;
 const IMG = (G.base || "../") + "img/";
+/* iconos de interfaz: FA.ui (si falta uno, se usa el emoji) */
+const UI = (k, emo, cls="ui") => (FA.ui && FA.ui[k]) ? `<img class="${cls}" src="${IMG + FA.ui[k]}" alt="${emo}">` : emo;
+/* pez sorpresa (dirección artística) para canvas y DOM */
+const FISH_IMG = new Image(); FISH_IMG.src = IMG + (FA.fish || "");
+const fishHTML = () => FA.fish ? `<img class="fishimg" src="${IMG + FA.fish}" alt="🐟">` : fishHTML();
+const drawFish = (ctx, x, y, s) => { if(FISH_IMG.complete && FISH_IMG.naturalWidth){ const w = s*1.25, h = w*FISH_IMG.naturalHeight/FISH_IMG.naturalWidth; ctx.drawImage(FISH_IMG, x-w/2, y-h/2, w, h); } else { ctx.font = `${Math.round(s*.85)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🐟", x, y); } };
 /* visual tokens live in engine/tokens.css; canvas code reads them here */
 const TKC = {}, TK = n => TKC[n] || (TKC[n] = getComputedStyle(document.documentElement).getPropertyValue(n).trim());
 const PJ = {fresca:"Fresca",arandano:"Arándano",banana:"Banana",coco:"Coco",durian:"Durián",manzana:"Manzana",pera:"Pera",pina:"Piña"};
@@ -118,8 +124,10 @@ const colImg = (c,i) => `${IMG}pegatinas/${c.carpeta}/${c.items[i][0]}.webp`;
 const colGloss = it => L==="sv"?it[2]:it[3];
 let colFresh = [];
 const _addStar = addStar;
-addStar = function(){ const before = COLS().map(colN); const r=_addStar(); COLS().forEach((c,i)=>{ const n=colN(c); if(n>before[i]) colFresh.push([c,n-1]); }); return r; };
-const starsHTML = () => `<div class="stars">⭐ <span id="starCount">${state.stars}</span></div>`;
+/* reparto de pegatinas: engine/album.js (una cada ALB.PER estrellas; a veces de colección) */
+const ALB = window.FrescaAlbum({state, save, album:STICKERS, cols:COLS});
+addStar = function(){ _addStar(); return ALB.afterStars(); };
+const starsHTML = () => `<div class="stars">${UI("star","⭐")} <span id="starCount">${state.stars}</span></div>`;
 
 /* ---------- album: achievements, rare, gold, legendary ---------- */
 const escapeSave = () => { try{ return JSON.parse(localStorage.getItem("aJugar-verbos")||"{}"); }catch(e){ return {}; } };
@@ -135,7 +143,7 @@ const ACH = [
   {id:"llave",   ico:"🗝️", n:{en:"Master key",sv:"Huvudnyckel"},                               d:{en:"Escape from the secret room",sv:"Rym från det hemliga rummet"}, ok:()=>!!escapeSave().secreto},
   {id:"oro",     ico:"🥇", n:{en:"Golden album",sv:"Guldalbum"},                               d:{en:"Get every gold sticker",sv:"Få alla guldklistermärken"}, ok:()=>groupUnits().every(u=>state.gold[u])},
   {id:"explorador",ico:"🧭", n:{en:"Explorer",sv:"Upptäckare"},                       d:{en:"Try 6 different kinds of games",sv:"Testa 6 olika sorters spel"}, ok:()=>(state.modes||[]).length>=6},
-  {id:"coleccionista",ico:"📒", n:{en:"Collector",sv:"Samlare"},                       d:{en:"Collect 30 stickers for your album",sv:"Samla 30 klistermärken till albumet"}, ok:()=>Math.floor(state.stars/PER)>=30},
+  {id:"coleccionista",ico:"📒", n:{en:"Collector",sv:"Samlare"},                       d:{en:"Collect 30 stickers for your album",sv:"Samla 30 klistermärken till albumet"}, ok:()=>ALB.albumCount()>=30},
   {id:"music",   ico:"🎧", n:{en:"Music star",sv:"Musikstjärna"},                      d:{en:"Watch and think about a song in «Mira y piensa»",sv:"Titta och tänk på en låt i «Mira y piensa»"}, ok:()=>{ try{ return Object.keys((JSON.parse(localStorage.getItem("aJugar-watch-es")||"{}").log)||{}).length>0; }catch(e){ return false; } }},
   {id:"sinrendirse",ico:"💪", n:{en:"Never give up",sv:"Ge aldrig upp"},                d:{en:"Try again and get a perfect game after a mistake",sv:"Försök igen och gör ett perfekt spel efter ett misstag"}, ok:()=>!!state.comeback},
 ];
@@ -150,10 +158,24 @@ function proDoor(){ const f=app.querySelector(".fresca-row .fresca"); if(!f) ret
   f.onclick=()=>{ proClicks++; f.animate([{transform:"rotate(0)"},{transform:"rotate(-12deg)"},{transform:"rotate(0)"}],{duration:250}); clearTimeout(proTimer); proTimer=setTimeout(()=>proClicks=0,2500); if(proClicks>=5) location.href="../pro/"; }; }
 try{ console.log("%c¿Hacker? 🕵️","font:bold 20px monospace;color:#39ff88;background:#141414;padding:4px 8px","\nHay una puerta secreta en esta página. Busca a la mascota y haz clic cinco veces.\n(Det finns en hemlig dörr. Klicka fem gånger på maskoten.)"); }catch(e){}
 function titleInfo(){ let t=TITLES[0], nx=null; TITLES.forEach((x,i)=>{ if(state.stars>=x[0]){ t=x; nx=TITLES[i+1]||null; } }); return {name: state.ach.oro ? "👑 Leyenda" : (isPro()? "🕶️ PRO · "+t[1] : t[1]), next: nx}; }
-function checkAch(){ const fresh=[]; ACH.forEach(a=>{ if(!state.ach[a.id] && a.ok()){ state.ach[a.id]=new Date().toISOString().slice(0,10); fresh.push(a); } }); if(fresh.length) save(); return fresh; }
-function goldBadge(u, on, big){ const z = big?78:58; return `<span class="goldst ${on?"on":""}" style="width:${z}px;height:${z}px;font-size:${Math.round(z*.5)}px" title="${esc(u.title)}">${on?u.icon:"?"}</span>`; }
+/* doradas legendarias: premian constancia, superación y coleccionar (no tiempo ni suerte) */
+const DOR = [
+  {id:"d_record",   k:"record",    n:{en:"Record breaker",sv:"Rekordslagare"}, d:{en:"Beat your own Arcade record 5 times",sv:"Slå ditt eget Arcade-rekord 5 gånger"}, ok:()=>((state.arc||{}).beats||0)>=5},
+  {id:"d_fiel",     k:"fiel",      n:{en:"Loyal to Fresca",sv:"Trogen Fresca"}, d:{en:"Play on 15 different days",sv:"Spela 15 olika dagar"}, ok:()=>state.days.length>=15},
+  {id:"d_500",      k:"estrellas", n:{en:"500 stars",sv:"500 stjärnor"}, d:{en:"Collect 500 stars",sv:"Samla 500 stjärnor"}, ok:()=>state.stars>=500},
+  {id:"d_seccion",  k:"seccion",   n:{en:"Section complete",sv:"Hel sektion"}, d:{en:"Complete 3 sections of the album",sv:"Fyll 3 sektioner i albumet"}, ok:()=>ALB.sectionsComplete(FA.albumGroups)>=3},
+  {id:"d_coleccion",k:"coleccion", n:{en:"Full collection",sv:"Hel samling"}, d:{en:"Complete a whole special collection",sv:"Fyll en hel specialsamling"}, ok:()=>ALB.colComplete()},
+  {id:"d_album",    k:"album",     n:{en:"Album complete",sv:"Fullt album"}, d:{en:"Collect every sticker in the album",sv:"Samla alla klistermärken i albumet"}, ok:()=>ALB.albumCount()>=STICKERS.length}
+];
+DOR.forEach(a=>{ a.ico = (FA.doradas||{})[a.k] || "🏅"; });
+function checkAch(){ const fresh=[]; ACH.concat(DOR).forEach(a=>{ if(!state.ach[a.id] && a.ok()){ state.ach[a.id]=new Date().toISOString().slice(0,10); fresh.push(a); } }); if(fresh.length) save(); return fresh; }
+/* medalla dorada de tema (dirección artística): nombre del tema escrito en la cinta */
+function goldMedalHTML(name, on, z){ const gm = (window.FRESCA_ASSETS||{}).goldMedal; const n = String(name||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const fs = Math.max(9, Math.min(z*.11, z*.72/(Math.max(4, n.length)*.55)));
+  return `<span class="goldmed ${on?"on":""}" style="width:${z}px" title="${n}"><img src="${(window.GROUP&&GROUP.base)||"../"}img/${gm.src}" alt=""><b style="top:${gm.band.top}%;height:${gm.band.height}%;left:${gm.band.left}%;right:${gm.band.right}%;font-size:${fs.toFixed(1)}px">${n}</b></span>`; }
+function goldBadge(u, on, big){ if(FA.goldMedal) return goldMedalHTML(u.title, on, big?130:100); const z = big?78:58; return `<span class="goldst ${on?"on":""}" style="width:${z}px;height:${z}px;font-size:${Math.round(z*.5)}px" title="${esc(u.title)}">${on?u.icon:"?"}</span>`; }
 function albumSummary(){
-  const ti=titleInfo(), unlocked=Math.min(STICKERS.length, Math.floor(state.stars/PER)), us=groupUnits();
+  const ti=titleInfo(), unlocked=ALB.albumCount(), us=groupUnits();
   const nRare=RARES.filter(a=>state.ach[a.id]).length, nGold=us.filter(u=>state.gold[u]).length;
   return `<div class="panel albumsum"><div><p class="label">${S.album}</p><div class="ttl">${ti.name}</div>
      <div class="counts"><span>⭐ ${unlocked}/${STICKERS.length}</span><span>✨ ${nRare}/${RARES.length}</span><span>🥇 ${nGold}/${us.length}</span><span>👑 ${Object.keys(LEGEND).filter(k=>state.ach[k]).length}/8</span>${COLS().map(c=>`<span>${c.ico} ${colN(c)}/${c.items.length}</span>`).join("")}</div>
@@ -162,24 +184,26 @@ function albumSummary(){
 }
 function album(){ document.body.classList.remove("arc");
   checkAch();
-  const ti=titleInfo(), unlocked=Math.min(STICKERS.length, Math.floor(state.stars/PER)), us=groupUnits();
+  const ti=titleInfo(), unlocked=ALB.albumCount(), us=groupUnits();
   app.innerHTML = `
   <div class="topbar"><button class="back" id="toUnits">${S.units}</button><div style="flex:1"></div>${starsHTML()}</div>
   <header><h1 class="outline"><span class="w2">${S.album.replace("📒 ","")}</span><span class="sub">📒 ${esc(G.name)}</span></h1></header>
   <div class="panel titlebox">${guide()}<div><span class="sub">${S.title}</span><div class="ttl">${ti.name}</div>
     <span class="sub">${ti.next?`${S.next} ${ti.next[0]} ⭐ → ${ti.next[1]}`:S.maxTitle}</span></div></div>
-  ${isPro()?`<div class="panel" style="background:#141414;color:#39ff88;text-align:center"><p class="label" style="color:#39ff88">🕶️ ${L==="sv"?"Hemligt klistermärke":"Secret sticker"}</p><div class="probadge"><img src="${IMG}pj/fresca_icon.webp" alt=""><b>PRO</b></div><p style="font-weight:800">${L==="sv"?"Du hittade den hemliga dörren!":"You found the secret door!"}</p></div>`:""}
-  ${COLS().map(c=>{ const n=colN(c); return `<div class="panel"><p class="label">${c.ico} ${esc(c.nombre.es)}${isNewCol(c)?' <span class="newtag">NEW</span>':''} <span class="sub">${n}/${c.items.length} · ${S.colHow}</span></p>
-    <div class="colgrid">${c.items.map((it,i)=>i<n?`<button class="colst on" data-say="${esc(it[1])}"><img src="${colImg(c,i)}" alt="${esc(it[1])}" loading="lazy"><b>${esc(it[1])}</b><span>${esc(colGloss(it))}</span></button>`:`<div class="colst"><img src="${colImg(c,i)}" alt="" loading="lazy"><b>?</b></div>`).join("")}</div></div>`; }).join("")}
-  ${SOON().map(c=>`<div class="panel" style="text-align:center"><p class="label">${c.ico} ${esc(c.nombre.es)}</p><p style="font-weight:900;font-size:20px">🔒 ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)} · ${c.items.length} ${S.colNum}</p></div>`).join("")}
+  ${isPro()?`<div class="panel" style="background:#141414;color:#39ff88;text-align:center"><p class="label" style="color:#39ff88">🕶️ ${L==="sv"?"Hemligt klistermärke":"Secret sticker"}</p>${FA.pro ? `<img class="proimg" src="${IMG + FA.pro}" alt="PRO">` : `<div class="probadge"><img src="${IMG}pj/fresca_icon.webp" alt=""><b>PRO</b></div>`}<p style="font-weight:800">${L==="sv"?"Du hittade den hemliga dörren!":"You found the secret door!"}</p></div>`:""}
+  ${COLS().map(c=>{ const n=ALB.colCount(c); return `<div class="panel"><p class="label">${c.ico} ${esc(c.nombre.es)}${isNewCol(c)?' <span class="newtag">NEW</span>':''} <span class="sub">${n}/${c.items.length} · ${S.colHow}</span></p>
+    <div class="colgrid">${c.items.map((it,i)=>ALB.ownCol(c,i)?`<button class="colst on" data-say="${esc(it[1])}"><img src="${colImg(c,i)}" alt="${esc(it[1])}" loading="lazy"><b>${esc(it[1])}</b><span>${esc(colGloss(it))}</span></button>`:`<div class="colst"><img src="${colImg(c,i)}" alt="" loading="lazy"><b>?</b></div>`).join("")}</div></div>`; }).join("")}
+  ${SOON().map(c=>`<div class="panel" style="text-align:center"><p class="label">${c.ico} ${esc(c.nombre.es)}</p><p style="font-weight:900;font-size:20px">${UI("lock","🔒")} ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)} · ${c.items.length} ${S.colNum}</p></div>`).join("")}
   <div class="panel"><p class="label">${S.ach}</p><div class="achs">${ACH.map(a=>`<div class="achv ${state.ach[a.id]?"on":""}"><span class="ai">${art(a.ico)}</span><b>${a.n[L]}</b><span>${a.d[L]}</span>${a.rare?`<i>✨</i>`:""}</div>`).join("")}</div></div>
   <div class="panel"><p class="label">${S.rare}</p><div class="rares">${RARES.map(a=>`<div class="rarest ${state.ach[a.id]?"on":""}"><img src="${IMG}${a.rare}.webp" alt=""><span>${state.ach[a.id]?"":art(a.ico)+" "+a.n[L]}</span></div>`).join("")}</div></div>
-  <div class="panel"><p class="label">${S.gold}</p><p class="note" style="margin-top:0">${S.goldHow}</p><div class="golds">${us.map(id=>`<div class="goldcell">${goldBadge(UNITS[id], state.gold[id], true)}<span>${esc(UNITS[id].title)}</span></div>`).join("")}</div></div>
+  <div class="panel"><p class="label">${S.gold}</p><p class="note" style="margin-top:0">${S.goldHow}</p><div class="golds">${us.map(id=>`<div class="goldcell">${goldBadge(UNITS[id], state.gold[id], true)}</div>`).join("")}</div></div>
   <div class="panel"><p class="label">${S.legend}</p><div class="legends">${Object.entries(LEGEND).map(([aid,pj])=>{const a=ACH.find(x=>x.id===aid), on=!!state.ach[aid];
-     return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${pj}_card.webp" alt="${PJ[pj]}"><b>${on?PJ[pj]:"???"}</b><span>${art(a.ico)} ${a.n[L]}</span></div>`;}).join("")}</div></div>
-  <div class="panel"><p class="label">${S.common} <span class="sub">${S.toNext(PER - state.stars % PER)}</span></p>
-    <div class="shelfgrid">${((FA.albumGroups)||[["",STICKERS.length]]).reduce((acc,[g,len])=>{ const start = acc.n, part = STICKERS.slice(start, start+len), got = part.filter((_,k)=>start+k<unlocked).length; acc.n += len;
-      acc.html += `<div class="shelfsec ${got===part.length?"full":""}">${g?`<p class="shelfg">${esc(g)} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${start+k<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; return acc; }, {n:0, html:""}).html}</div></div>
+     return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${pj}_card.webp" alt="${PJ[pj]}"><b>${on?PJ[pj]:"???"}</b><span>${art(a.ico)} ${a.n[L]}</span></div>`;}).join("")}</div>
+    <p class="shelfg" style="margin-top:16px">${L==="sv"?"Gyllene":"Golden"} <span>${DOR.filter(a=>state.ach[a.id]).length}/${DOR.length}</span></p>
+    <div class="legends">${DOR.map(a=>{ const on=!!state.ach[a.id]; return `<div class="legst dor ${on?"on":""}">${art(a.ico,"dorimg")}<b>${a.n[L]}</b><span>${a.d[L]}</span></div>`; }).join("")}</div></div>
+  <div class="panel"><p class="label">${S.common} <span class="sub">${S.toNext(ALB.toNext())}</span></p>
+    <div class="shelfgrid">${((FA.albumGroups)||[["",STICKERS.length]]).reduce((acc,[g,len])=>{ const start = acc.n, part = STICKERS.slice(start, start+len), got = part.filter((_,k)=>ALB.hasAlbum(start+k)).length; acc.n += len;
+      acc.html += `<div class="shelfsec ${got===part.length?"full":""}">${g?`<p class="shelfg">${esc(g)} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${ALB.hasAlbum(start+k)?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; return acc; }, {n:0, html:""}).html}</div></div>
   <footer>${S.showTeacher}</footer>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
   app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
@@ -188,7 +212,7 @@ function album(){ document.body.classList.remove("arc");
 /* ---------- group home: list of units ---------- */
 function home(){ document.body.classList.remove("arc");
   U = null; if(location.hash) history.replaceState(null,"",location.pathname);
-  const unlocked = Math.min(STICKERS.length, Math.floor(state.stars/PER));
+  const unlocked = ALB.albumCount();
   const units = G.units.filter(id=>window.UNITS[id]);
   app.innerHTML = `
   <a class="home" href="../index.html">🏠 ¡A jugar!</a>
@@ -251,23 +275,23 @@ function finish(again, earned, newSticker, total, menu, extra){
   state.games++; if(U) state.played[U.id]=true;
   const today=new Date().toISOString().slice(0,10); if(!state.days.includes(today)) state.days.push(today);
   save(); const fresh = checkAch();
-  const st = newSticker ? STICKERS[Math.min(STICKERS.length, Math.floor(state.stars/PER))-1] : null;
+  const drops = ALB.takeFresh(), st = drops.filter(d=>d.type==="album").map(d=>STICKERS[d.i]), colD = drops.filter(d=>d.type==="col");
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">${S.back}</button><div style="flex:1"></div>${starsHTML()}</div>
   <div class="stage end"><img src="${IMG}chao.webp" style="width:min(320px,75%);transform:rotate(-3deg)" alt="¡Chao pescao!"><br>${guide()}<h2 class="outline">${rnd(PRAISE)}</h2>
     <div style="font-size:24px;font-weight:800">${S.youGot(earned)}</div>${extra?`<div style="font-size:22px;font-weight:900;margin-top:6px">${extra}</div>`:""}
-    ${st?`<div class="newsticker">${S.newSticker}<span>${art(st)}</span></div>`:""}
-    ${colFresh.map(([c,i])=>`<div class="newsticker">${c.ico} ${S.newSticker}<span><img src="${colImg(c,i)}" alt="" style="width:120px;vertical-align:middle"> <b>${esc(c.items[i][1])}</b></span></div>`).join("")}
+    ${st.map(x=>`<div class="newsticker">${S.newSticker}<span>${art(x)}</span></div>`).join("")}
+    ${colD.map(({c,i})=>`<div class="newsticker colsticker">✨ ${c.ico} ${S.newSticker}<span><img src="${colImg(c,i)}" alt="" style="width:120px;vertical-align:middle"> <b>${esc(c.items[i][1])}</b></span></div>`).join("")}
     ${newGold?`<div class="newsticker gold">${S.newGold}<span>${goldBadge(U,true,true)}</span></div>`:""}
     ${fresh.map(a=>`<div class="newsticker">${S.newAch} ${art(a.ico)} <b>${a.n[L]}</b><span>${a.rare?`<img src="${IMG}${a.rare}.webp" alt="" style="width:150px">`:""}${LEGEND[a.id]?`<img src="${IMG}pj/${LEGEND[a.id]}_card.webp" alt="" style="width:120px;margin-left:8px">`:""}</span></div>`).join("")}
     <div class="opts" style="margin-top:22px"><button class="next" id="again">${S.again}</button>
-    <button class="next" id="tomenu" style="background:var(--green)">${S.menu}</button>${(fresh.length||newGold||colFresh.length)?`<button class="next" id="toAlb" style="background:var(--lime)">${S.album}</button>`:""}</div></div>`;
+    <button class="next" id="tomenu" style="background:var(--green)">${S.menu}</button>${(fresh.length||newGold||drops.length)?`<button class="next" id="toAlb" style="background:var(--lime)">${S.album}</button>`:""}</div></div>`;
   const ta=document.getElementById("toAlb"); if(ta) ta.onclick=()=>{ location.hash="album"; };
   document.getElementById("back").onclick = menu;
   document.getElementById("tomenu").onclick = menu;
   document.getElementById("again").onclick = again;
-  const hadCol=colFresh.length; colFresh=[];
-  say(fresh.length||newGold||hadCol ? "¡Qué fuerte! ¡Nueva pegatina!" : st ? "¡Nueva pegatina! ¡Chao pescao!" : "¡Muy bien! ¡Chao pescao!");
+  const hadCol=colD.length;
+  say(fresh.length||newGold||hadCol ? "¡Qué fuerte! ¡Nueva pegatina!" : st.length ? "¡Nueva pegatina! ¡Chao pescao!" : "¡Muy bien! ¡Chao pescao!");
 }
 function confetti(){ const e=["⭐","🎉","✨","🌟","🎊"]; for(let i=0;i<26;i++){ const s=document.createElement("div"); s.className="confetti"; s.textContent=rnd(e); s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(1.6+Math.random()*1.8)+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),3600); } }
 function run(id, again, qs, renderQ){
@@ -316,7 +340,7 @@ GAMES.choose = function(){
 GAMES.listen = function(){
   run("listen", GAMES.listen, shuffle(items()).slice(0,8), (stage,[w,p],done)=>{
     const opts = shuffle([[w,p], ...shuffle(items().filter(x=>x[0]!==w)).slice(0,3)]);
-    stage.innerHTML = `${canSpeak?`<button class="speak" id="play" style="font-size:32px;padding:12px 28px">🔊 Escucha</button>`:""}
+    stage.innerHTML = `${canSpeak?`<button class="speak" id="play" style="font-size:32px;padding:12px 28px">${UI("sound","🔊")} Escucha</button>`:""}
       <div id="showw" style="font-size:40px;font-weight:900;margin-top:8px;${canSpeak?'visibility:hidden':''}">${w}</div>
       ${canSpeak?`<button class="hint" id="showbtn">${S.showWord}</button>`:""}
       <div class="pics">${opts.map(([ow,op])=>`<button class="picbtn" data-o="${esc(ow)}">${picHTML(op,80)}</button>`).join("")}</div><div class="feedback" id="fb"></div>`;
@@ -388,7 +412,7 @@ GAMES.read = function(){
   const qs=[]; shuffle(U.readings).slice(0,2).forEach(r=>shuffle(r.qs).slice(0,2).forEach(q=>qs.push({r,q})));
   run("read", GAMES.read, qs, (stage,{r,q},done)=>{
     const [question, opts, ans, si] = q; const order = shuffle(opts.map((o,i)=>({o,i})));
-    stage.innerHTML = `<div class="readbox"><div class="rtitle"><span class="rpic">${r.pic}</span><b>${esc(r.t)}</b>${canSpeak?`<button class="hint" id="rsay" style="margin-left:auto">🔊</button>`:""}</div>
+    stage.innerHTML = `<div class="readbox"><div class="rtitle"><span class="rpic">${r.pic}</span><b>${esc(r.t)}</b>${canSpeak?`<button class="hint" id="rsay" style="margin-left:auto">${UI("sound","🔊")}</button>`:""}</div>
       <p class="rtext">${r.text.map((x,k)=>`<span class="rs" data-s="${k}">${esc(x)}</span>`).join(" ")}</p>
       ${r.tr?`<button class="hint" id="rtr" style="font-size:14px">${S.trBtn}</button><div class="gloss" id="rtrt" style="display:none">${esc(tr(r.tr.t))}</div>`:""}</div>
       <div class="gapline" style="margin-top:10px">${esc(question)}</div>
@@ -433,10 +457,10 @@ function arcade(){ document.body.classList.add("arc");
     <div class="topics" style="margin-top:12px">${[["*",AR.all]].concat(Object.entries(u.topics).map(([k,v])=>[k,v.icon+" "+tr(v.name)])).map(([k,n])=>`<button class="topic ${k===t?'on':''}" data-at="${k}" style="font-size:15px;padding:6px 13px">${esc(n)}</button>`).join("")}</div>
     <p class="note">${AR.learnFirst}</p></div>
   <div class="arcgrid">
-    <button class="arcard" id="goSnake"><img class="arlogo" src="${IMG}arcade/snake.webp" alt="${AR.snake}"><span>${AR.snakeSub}</span><i>🏆 ${AR.best}: ${best}</i></button>
-    <button class="arcard" id="goTopos"><img class="arlogo" src="${IMG}arcade/topos.webp" alt="${AR.topos}"><span>${AR.toposSub}</span><i>🏆 ${AR.best}: ${state.arc.best.topos||0}</i></button>
-    <button class="arcard" id="goRain"><img class="arlogo" src="${IMG}arcade/rain.webp" alt="${AR.rain}"><span>${AR.rainSub}</span><i>🏆 ${AR.best}: ${state.arc.best.rain||0}</i></button>
-    <button class="arcard" id="goPac"><img class="arlogo" src="${IMG}arcade/pac.webp" alt="${AR.pac}"><span>${AR.pacSub}</span><i>🏆 ${AR.best}: ${state.arc.best.pac||0}</i></button>
+    <button class="arcard" id="goSnake"><img class="arlogo" src="${IMG}arcade/snake.webp" alt="${AR.snake}"><span>${AR.snakeSub}</span><i>${UI("trophy","🏆")} ${AR.best}: ${best}</i></button>
+    <button class="arcard" id="goTopos"><img class="arlogo" src="${IMG}arcade/topos.webp" alt="${AR.topos}"><span>${AR.toposSub}</span><i>${UI("trophy","🏆")} ${AR.best}: ${state.arc.best.topos||0}</i></button>
+    <button class="arcard" id="goRain"><img class="arlogo" src="${IMG}arcade/rain.webp" alt="${AR.rain}"><span>${AR.rainSub}</span><i>${UI("trophy","🏆")} ${AR.best}: ${state.arc.best.rain||0}</i></button>
+    <button class="arcard" id="goPac"><img class="arlogo" src="${IMG}arcade/pac.webp" alt="${AR.pac}"><span>${AR.pacSub}</span><i>${UI("trophy","🏆")} ${AR.best}: ${state.arc.best.pac||0}</i></button>
     <button class="arcard" id="goLad"><img class="arlogo" src="${IMG}arcade/lad.webp" alt="${AR.lad}"><span>${AR.ladSub}</span><i>🕶️ PRO: ${(state.arc.pro||[]).length}</i></button>
     <div class="arcard soon"><b>🔜</b><span>${AR.soon}</span></div>
   </div>`;
@@ -451,13 +475,13 @@ function arcade(){ document.body.classList.add("arc");
 }
 
 /* 🐍 La serpiente: a Spanish word appears, the snake eats the right picture. */
-function snake(){ markMode("arc-snake"); curGame = null; document.body.classList.add("arc");
+function snake(){ const SSPR = ["cabeza","cuerpo","cola"].map(n=>{ const im = new Image(); im.src = `${IMG}fresca/arcade/serpiente_${n}.webp`; return im; }); markMode("arc-snake"); curGame = null; document.body.classList.add("arc");
   const pool = arcPool(); if(pool.length < 3) return;
   const ROUND = 15, narrow = innerWidth < 560, COLS_ = narrow ? 12 : 18, ROWS_ = narrow ? 14 : 12;
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
-  <div class="snkhud"><div class="snkq"><small>${AR.eat}</small><b id="sq"></b>${canSpeak?`<button class="snksay" id="ssay" aria-label="🔊">🔊</button>`:""}</div>
-    <div class="snkst"><span id="slives"></span><span>🏆 <b id="spts">0</b></span></div></div>
+  <div class="snkhud"><div class="snkq"><small>${AR.eat}</small><b id="sq"></b>${canSpeak?`<button class="snksay" id="ssay" aria-label="🔊">${UI("sound","🔊")}</button>`:""}</div>
+    <div class="snkst"><span id="slives"></span><span>${UI("trophy","🏆")} <b id="spts">0</b></span></div></div>
   <div class="snkwrap"><canvas id="cv"></canvas><div class="snkmsg" id="smsg">${AR.start}</div></div>
   <div class="snkpad"><button data-d="u">▲</button><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div>
   <p class="note" style="text-align:center">${AR.howTo} · 🐍 ${AR.by}</p>`;
@@ -489,7 +513,7 @@ function snake(){ markMode("arc-snake"); curGame = null; document.body.classList
     if(done >= 3 && !fish && Math.random() < .3){ const p = place(1); if(p) fish = {x:p[0], y:p[1], ttl:45}; }
   }
   const smallPic = p => typeof p==="string" ? `<span style="font-size:52px;line-height:1">${p}</span>` : picHTML(p, 52);
-  function hud(){ document.getElementById("slives").innerHTML = "❤️".repeat(lives) + "🖤".repeat(3-lives); document.getElementById("spts").textContent = pts;
+  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(3-lives); document.getElementById("spts").textContent = pts;
     const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
   function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
   function hold(ms, then){ running = false; setTimeout(()=>{ if(over) return; running = true; lastStep = performance.now(); then && then(); }, ms); }
@@ -552,9 +576,19 @@ function snake(){ markMode("arc-snake"); curGame = null; document.body.classList
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     tokens.forEach(drawTok);
     if(fish){ ctx.beginPath(); ctx.arc(fish.x*cell+cell/2, fish.y*cell+cell/2, cell*.48, 0, 7); ctx.fillStyle = `rgba(228,242,28,${.25+.15*Math.sin(now/150)})`; ctx.fill(); ctx.font = `${Math.round(cell*.85)}px system-ui`; ctx.globalAlpha = fish.ttl < 10 && Math.floor(now/200)%2 ? .35 : 1;
-      ctx.fillText("🐟", fish.x*cell+cell/2, fish.y*cell+cell/2 + Math.sin(now/180)*cell*.06); ctx.globalAlpha = 1; }
+      drawFish(ctx, fish.x*cell+cell/2, fish.y*cell+cell/2 + Math.sin(now/180)*cell*.06, cell); ctx.globalAlpha = 1; }
     const f = running && !paused ? Math.min(1, (now - lastStep)/speed()) : 1;
     const {pts:P, runs} = bodyRuns(f);
+    if(SSPR.every(im=>im.complete && im.naturalWidth)){ /* serpiente de la dirección artística: cabeza, cuerpo y cola */
+      const [CAB, CUE, COL] = SSPR, n = P.length;
+      const toward = k => { let ddx = P[k-1][0]-P[k][0], ddy = P[k-1][1]-P[k][1]; if(Math.hypot(ddx,ddy) > cell*1.5){ ddx = -Math.sign(ddx); ddy = -Math.sign(ddy); } return Math.atan2(ddy, ddx); };
+      const put = (im, x, y, ang, h) => { const w = h*im.naturalWidth/im.naturalHeight; ctx.save(); ctx.translate(x, y);
+        if(Math.abs(Math.abs(ang) - Math.PI) < .3) ctx.scale(-1, 1); else ctx.rotate(ang); ctx.drawImage(im, -w/2, -h/2, w, h); ctx.restore(); };
+      ctx.shadowColor = DOT; ctx.shadowBlur = 12;
+      for(let k=n-1; k>=1; k--){ const ang = toward(k); if(k === n-1) put(COL, P[k][0], P[k][1], ang + Math.PI, cell*.85); else put(CUE, P[k][0], P[k][1], ang, cell*.85); }
+      put(CAB, P[0][0], P[0][1], Math.atan2(dir[1], dir[0]), cell*1.05);
+      ctx.shadowBlur = 0;
+      return; }
     let total = 0; runs.forEach(r=>{ for(let i=0;i<r.length-1;i++) total += Math.hypot(r[i+1][0]-r[i][0], r[i+1][1]-r[i][1]); }); total = Math.max(total, 1);
     ctx.shadowColor = DOT; ctx.shadowBlur = 14; stamp(runs, total, 2.5, INK); ctx.shadowBlur = 0; stamp(runs, total, 0, SKIN);
     for(let i=1;i<P.length-1;i++){ const nx = P[i-1][1]-P[i+1][1], ny = P[i+1][0]-P[i-1][0], nl = Math.hypot(nx,ny) || 1, s = (i%2 ? 1 : -1)*cell*.08, r = cell*(.17 - .08*i/P.length);
@@ -587,7 +621,7 @@ function snake(){ markMode("arc-snake"); curGame = null; document.body.classList
   document.addEventListener("visibilitychange", onVis);
   function stop(){ over = true; clearTimeout(timer); document.removeEventListener("keydown", onKey); document.removeEventListener("visibilitychange", onVis); }
   function end(){
-    stop(); const rec = pts > (state.arc.best.snake || 0); if(rec){ state.arc.best.snake = pts; save(); }
+    stop(); const rec = pts > (state.arc.best.snake || 0); if(rec && state.arc.best.snake) state.arc.beats = (state.arc.beats||0) + 1; if(rec){ state.arc.best.snake = pts; save(); }
     setTimeout(()=>finish(snake, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.snake}`), 1200);
   }
   document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
@@ -597,7 +631,7 @@ function snake(){ markMode("arc-snake"); curGame = null; document.body.classList
 
 
 /* 🔨 Caza topos: a Spanish word is heard/shown, moles pop up holding pictures, bonk the right one. */
-const MOLE = `<svg viewBox="0 0 100 90" class="mole" aria-hidden="true"><path d="M12 90 C10 40 28 8 50 8 C72 8 90 40 88 90Z" fill="#9a6440" stroke=TK("--ink") stroke-width="4"/><path d="M30 90 C30 62 38 46 50 46 C62 46 70 62 70 90Z" fill="#e8b98c"/><g class="eyes"><circle cx="38" cy="34" r="6" fill=TK("--ink")/><circle cx="62" cy="34" r="6" fill=TK("--ink")/><circle cx="40" cy="32" r="2" fill=TK("--white")/><circle cx="64" cy="32" r="2" fill=TK("--white")/></g><g class="ko" style="display:none" stroke=TK("--ink") stroke-width="4" stroke-linecap="round"><path d="M33 29l10 10M43 29l-10 10M57 29l10 10M67 29l-10 10"/></g><ellipse cx="50" cy="46" rx="9" ry="6.5" fill=TK("--pink") stroke=TK("--ink") stroke-width="3"/><rect x="45" y="53" width="10" height="8" rx="2" fill=TK("--white") stroke=TK("--ink") stroke-width="2.5"/><line x1="50" y1="53" x2="50" y2="61" stroke=TK("--ink") stroke-width="2"/></svg>`;
+const MOLE = `<img class="mole m-a" src="${IMG}fresca/arcade/topo_asoma.webp" alt=""><img class="mole m-s" src="${IMG}fresca/arcade/topo_sorpresa.webp" alt=""><img class="mole m-g" src="${IMG}fresca/arcade/topo_golpe.webp" alt="">`;
 function signHTML(p){
   if(typeof p === "string") return `<span class="tpemo">${p}</span>`;
   if(p.c) return `<span class="tpcol" style="background:${p.c}"></span>`;
@@ -609,8 +643,8 @@ function topos(){ markMode("arc-topos"); curGame = null; document.body.classList
   const ROUND = 15, key = p => JSON.stringify(p), kind = p => typeof p==="string" ? "e" : Object.keys(p||{})[0];
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
-  <div class="snkhud"><div class="snkq"><small>🔨</small><b id="sq"></b>${canSpeak?`<button class="snksay" id="ssay" aria-label="🔊">🔊</button>`:""}</div>
-    <div class="snkst"><span id="slives"></span><span>🏆 <b id="spts">0</b></span></div></div>
+  <div class="snkhud"><div class="snkq"><small>🔨</small><b id="sq"></b>${canSpeak?`<button class="snksay" id="ssay" aria-label="🔊">${UI("sound","🔊")}</button>`:""}</div>
+    <div class="snkst"><span id="slives"></span><span>${UI("trophy","🏆")} <b id="spts">0</b></span></div></div>
   <div class="tpboard"><div class="tpgrid">${[...Array(9)].map((_,i)=>`<button class="tphole" data-h="${i}" aria-label="${i+1}"><span class="tpclip"><span class="tpm"><span class="tpsign"></span>${MOLE}</span></span><span class="tprim"></span><span class="tpk">${[7,8,9,4,5,6,1,2,3][i]}</span></button>`).join("")}</div>
     <div class="snkmsg" id="smsg" style="pointer-events:auto;cursor:pointer">▶ ${AR.tapStart}</div></div>
   <p class="note" style="text-align:center">${AR.keysTp}</p>`;
@@ -619,7 +653,7 @@ function topos(){ markMode("arc-topos"); curGame = null; document.body.classList
   let up = {}, timers = [], missQ = [], deck = shuffle(pool);
   const later = (fn, ms) => { const t = setTimeout(()=>{ if(!over && document.body.contains(holes[0])) fn(); else stop(); }, ms); timers.push(t); };
   const clearT = () => { timers.forEach(clearTimeout); timers = []; };
-  function hud(){ document.getElementById("slives").innerHTML = "❤️".repeat(lives) + "🖤".repeat(3-lives); document.getElementById("spts").textContent = pts;
+  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(3-lives); document.getElementById("spts").textContent = pts;
     const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
   function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.pointerEvents = "none"; m.style.display = "flex"; if(ms) later(()=>{ m.style.display = "none"; }, ms); }
   const smallPic = p => typeof p==="string" ? `<span style="font-size:52px;line-height:1">${p}</span>` : picHTML(p, 52);
@@ -643,7 +677,7 @@ function topos(){ markMode("arc-topos"); curGame = null; document.body.classList
     if(done >= 3 && Math.random() < .2) items.push({fish:true});
     const spots = shuffle([...Array(9).keys()]).slice(0, items.length);
     items.forEach((m,i)=>{ const h = holes[spots[i]];
-      h.querySelector(".tpsign").innerHTML = m.fish ? `<span class="tpemo">🐟</span>` : signHTML(m.it[1]);
+      h.querySelector(".tpsign").innerHTML = m.fish ? fishHTML() : signHTML(m.it[1]);
       h.classList.toggle("fishy", !!m.fish);
       later(()=>{ up[spots[i]] = m; h.classList.add("up"); }, Math.random()*350); });
     later(()=>{ hideAll(); later(popWave, 380); }, upMs() + 350);
@@ -670,7 +704,7 @@ function topos(){ markMode("arc-topos"); curGame = null; document.body.classList
   document.addEventListener("keydown", onKey);
   function stop(){ over = true; clearT(); document.removeEventListener("keydown", onKey); }
   function end(){
-    stop(); const rec = pts > (state.arc.best.topos || 0); if(rec){ state.arc.best.topos = pts; save(); }
+    stop(); const rec = pts > (state.arc.best.topos || 0); if(rec && state.arc.best.topos) state.arc.beats = (state.arc.beats||0) + 1; if(rec){ state.arc.best.topos = pts; save(); }
     setTimeout(()=>finish(topos, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.topos}`), 1300);
   }
   const startBtn = document.getElementById("smsg");
@@ -691,15 +725,15 @@ function rain(){ markMode("arc-rain"); curGame = null; document.body.classList.a
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
   <div class="snkhud"><div class="snkq rnq"><small>✏️</small><span id="rnlast">${AR.rainHint}</span></div>
-    <div class="snkst"><span id="slives"></span><span>🏆 <b id="spts">0</b></span></div></div>
-  <div class="rnboard" id="rnb"><div class="rnground"></div><div class="snkmsg" id="smsg" style="pointer-events:auto;cursor:pointer">▶ ${AR.tapStart}</div></div>
+    <div class="snkst"><span id="slives"></span><span>${UI("trophy","🏆")} <b id="spts">0</b></span></div></div>
+  <div class="rnboard" id="rnb"><div class="rnclouds">${[0,1,2].map(i=>`<img src="${IMG}fresca/arcade/nube.webp" alt="" class="rncloud c${i}">`).join("")}</div><div class="rnground"></div><div class="snkmsg" id="smsg" style="pointer-events:auto;cursor:pointer">▶ ${AR.tapStart}</div></div>
   <form class="rnform" id="rnf" autocomplete="off"><input id="rni" lang="es" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${AR.rainPh}" aria-label="${AR.rainPh}">
     <div class="rnacc">${["á","é","í","ó","ú","ñ","ü"].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join("")}</div></form>
   <p class="note" style="text-align:center">${AR.fishTip}</p>`;
   const board = document.getElementById("rnb"), inp = document.getElementById("rni");
   let drops = [], lives = 3, pts = 0, done = 0, launched = 0, earned = 0, sticker = false, over = false, started = false, last = 0, nextAt = 0, missQ = [], deck = shuffle(pool), raf = 0, holdUntil = 0;
   const H = () => board.clientHeight;
-  function hud(){ document.getElementById("slives").innerHTML = "❤️".repeat(lives) + "🖤".repeat(3-lives); document.getElementById("spts").textContent = pts;
+  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(3-lives); document.getElementById("spts").textContent = pts;
     const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
   function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.pointerEvents = "none"; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
   const fallMs = () => Math.max(7500, 12000 - done*300);
@@ -712,7 +746,7 @@ function rain(){ markMode("arc-rain"); curGame = null; document.body.classList.a
     if(!fish){ it = missQ.length && missQ[0].due <= launched ? missQ.shift().it : (deck.length ? deck.pop() : (deck = shuffle(pool)).pop());
       if(drops.some(d=>d.it && d.it[0]===it[0])) return; launched++; }
     const el = document.createElement("div"); el.className = "rndrop" + (fish ? " fishy" : "");
-    el.innerHTML = fish ? `<span class="tpemo">🐟</span>` : signHTML(it[1]) + `<small class="rnhint"></small>`;
+    el.innerHTML = fish ? fishHTML() : signHTML(it[1]) + `<small class="rnhint"></small>`;
     board.appendChild(el);
     const x = 8 + Math.random()*68;
     el.style.left = x + "%";
@@ -735,7 +769,7 @@ function rain(){ markMode("arc-rain"); curGame = null; document.body.classList.a
     if(over || !document.body.contains(board)) return stop();
     const dt = last ? Math.min(60, now - last) : 0; last = now;
     if(started && now >= holdUntil){
-      drops.forEach(d=>{ d.t += dt; const f = d.t / d.dur; d.el.style.transform = `translateY(${f*(H()-64)}px)`;
+      drops.forEach(d=>{ d.t += dt; const f = d.t / d.dur; d.el.style.transform = `translateY(${f*(H()-d.el.offsetHeight-6)}px)`;
         if(!d.fish && f > .3){ const L = d.it[0].replace(/\s/g,"").length, n = 1 + Math.floor((f - .3) / .6 * (L - 1));
           if(n !== d.shown){ d.shown = n; d.hinted = true; d.el.querySelector(".rnhint").textContent = hintOf(d.it[0], n); } }
         if(f >= 1) lose(d); });
@@ -765,7 +799,7 @@ function rain(){ markMode("arc-rain"); curGame = null; document.body.classList.a
   function stop(){ over = true; cancelAnimationFrame(raf); }
   function end(){
     if(over) return; stop(); drops.forEach(d=>d.el.remove()); drops = []; inp.disabled = true;
-    const rec = pts > (state.arc.best.rain || 0); if(rec){ state.arc.best.rain = pts; save(); }
+    const rec = pts > (state.arc.best.rain || 0); if(rec && state.arc.best.rain) state.arc.beats = (state.arc.beats||0) + 1; if(rec){ state.arc.best.rain = pts; save(); }
     setTimeout(()=>finish(rain, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.rain}`), 1400);
   }
   const startBtn = document.getElementById("smsg");
@@ -874,7 +908,7 @@ function comecocos(){ markMode("arc-pac"); curGame = null; document.body.classLi
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
   <div class="snkhud"><div class="snkq pacq"><small>${AR.pacOrder}</small><span id="pemo" class="pacemo"></span><span id="pslots" class="pacslots"></span></div>
-    <div class="snkst"><span id="slives"></span><span>🏆 <b id="spts">0</b></span></div></div>
+    <div class="snkst"><span id="slives"></span><span>${UI("trophy","🏆")} <b id="spts">0</b></span></div></div>
   <div class="snkwrap"><canvas id="cv"></canvas><div class="snkmsg" id="smsg">${AR.start}</div></div>
   <div class="snkpad"><button data-d="u">▲</button><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div>
   <p class="note" style="text-align:center">${AR.pacHow}</p>`;
@@ -911,7 +945,7 @@ function comecocos(){ markMode("arc-pac"); curGame = null; document.body.classLi
     toks.forEach(t=>pellets.delete(key(t.x,t.y)));
   }
   function slots(bad){ document.getElementById("pslots").innerHTML = want.map((w,i)=>`<i class="${i<idx?"ok":""}${i===idx&&bad?" bad":""}">${i<idx ? esc(w) : "&nbsp;"}</i>`).join(""); }
-  function hud(){ document.getElementById("slives").innerHTML = "❤️".repeat(lives) + "🖤".repeat(3-lives); document.getElementById("spts").textContent = pts;
+  function hud(){ document.getElementById("slives").innerHTML = UI("heart","❤️").repeat(lives) + UI("heartEmpty","🖤").repeat(3-lives); document.getElementById("spts").textContent = pts;
     const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
   function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
   function hold(ms){ running = false; setTimeout(()=>{ if(!over){ running = true; last = performance.now(); } }, ms); }
@@ -988,7 +1022,7 @@ function comecocos(){ markMode("arc-pac"); curGame = null; document.body.classLi
     for(let y=0;y<R;y++) for(let x=0;x<C;x++) if(M[y][x]==="#"){ rr(x*cell+3, y*cell+3, cell-6, cell-6, cell*.25); ctx.stroke(); }
     ctx.shadowBlur = 0;
     ctx.fillStyle = TK("--arc-pellet"); ctx.strokeStyle = TK("--ink"); ctx.lineWidth = 1.5; pellets.forEach(k=>{ const [x,y] = k.split(",").map(Number); ctx.beginPath(); ctx.arc(x*cell+cell/2, y*cell+cell/2, Math.max(2.5, cell*.1), 0, 7); ctx.fill(); ctx.stroke(); });
-    if(fish){ ctx.font = `${Math.round(cell*.8)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🐟", fish.x*cell+cell/2, fish.y*cell+cell/2 + Math.sin(now/180)*2); }
+    if(fish) drawFish(ctx, fish.x*cell+cell/2, fish.y*cell+cell/2 + Math.sin(now/180)*2, cell);
     if(bonus && !(bonus.ttl < 2500 && Math.floor(now/180)%2)){ const s = cell*(1 + Math.sin(now/200)*.08), img = BON[bonus.type];
       if(ok(img)) ctx.drawImage(img, bonus.x*cell+cell/2-s/2, bonus.y*cell+cell/2-s/2, s, s); }
     const fs = TFS;
@@ -1028,7 +1062,7 @@ function comecocos(){ markMode("arc-pac"); curGame = null; document.body.classLi
   document.addEventListener("visibilitychange", onVis);
   function stop(){ over = true; clearTimeout(timer); document.removeEventListener("keydown", onKey); document.removeEventListener("visibilitychange", onVis); }
   function end(){
-    stop(); const rec = pts > (state.arc.best.pac || 0); if(rec){ state.arc.best.pac = pts; save(); }
+    stop(); const rec = pts > (state.arc.best.pac || 0); if(rec && state.arc.best.pac) state.arc.beats = (state.arc.beats||0) + 1; if(rec){ state.arc.best.pac = pts; save(); }
     setTimeout(()=>finish(comecocos, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.pac}`), 1500);
   }
   document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
