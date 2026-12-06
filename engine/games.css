@@ -338,6 +338,10 @@ img.art{width:1.15em;height:1.15em;object-fit:contain;vertical-align:-.15em}
 .shelfg{margin:12px 0 4px;font-weight:900;font-size:15px;color:var(--soft)}
 .newsticker img.art{width:140px;height:140px}
 .shelfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));column-gap:28px}
-.shelfsec .shelf{flex-wrap:nowrap}
+.shelfsec .shelf{flex-wrap:wrap}
 .shelfg span{font-weight:800;margin-left:4px}
 @media (max-width:520px){.shelfgrid{grid-template-columns:1fr}.shelfsec .shelf{flex-wrap:wrap}.shelf img.art{width:48px;height:48px}}
+/* secciones del álbum de hasta 8 pegatinas: rejilla de 8 huecos del mismo tamaño */
+.shelfsec .shelf{display:grid;grid-template-columns:repeat(8,minmax(0,64px));gap:4px}
+.shelfsec .shelf img.art{width:100%;height:auto;aspect-ratio:1}
+@media (max-width:520px){.shelfsec .shelf{grid-template-columns:repeat(6,1fr)}}

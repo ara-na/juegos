@@ -55,8 +55,8 @@ function album(){
   <div class="panel"><p class="label">👑 Legendary <span class="sv">Legendariska</span></p><div class="legends">${ACH.map(a=>{const on=!!state.ach[a.id];
     return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${a.pj}_card.webp" alt=""><b>${on?PJN[a.pj]:"???"}</b><span>${a.ico} ${a.n}</span></div>`;}).join("")}</div></div>
   <div class="panel"><p class="label">⭐ Stickers <span class="sv">${STARS_PER_STICKER - state.stars % STARS_PER_STICKER} ⭐ to the next one / till nästa</span></p>
-    <div class="shelfgrid">${((window.FRESCA_ASSETS&&FRESCA_ASSETS.albumGroups)||[""]).map((g,gi,all)=>{ const per = Math.ceil(STICKERS.length/all.length); const part = STICKERS.slice(gi*per, gi*per+per), got = part.filter((_,k)=>gi*per+k<unlocked).length;
-      return `<div class="shelfsec">${g?`<p class="shelfg">${g} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${gi*per+k<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; }).join("")}</div></div>
+    <div class="shelfgrid">${(((window.FRESCA_ASSETS&&FRESCA_ASSETS.albumGroups))||[["",STICKERS.length]]).reduce((acc,[g,len])=>{ const start = acc.n, part = STICKERS.slice(start, start+len), got = part.filter((_,k)=>start+k<unlocked).length; acc.n += len;
+      acc.html += `<div class="shelfsec ${got===part.length?"full":""}">${g?`<p class="shelfg">${g} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${start+k<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; return acc; }, {n:0, html:""}).html}</div></div>
   <footer>Complete your album and show it to your teacher 😉 · Fyll albumet och visa det för din lärare</footer>`;
   document.getElementById("back").onclick = menu; window.scrollTo(0,0);
 }

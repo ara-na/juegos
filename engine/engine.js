@@ -171,8 +171,8 @@ function album(){ document.body.classList.remove("arc");
   <div class="panel"><p class="label">${S.legend}</p><div class="legends">${Object.entries(LEGEND).map(([aid,pj])=>{const a=ACH.find(x=>x.id===aid), on=!!state.ach[aid];
      return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${pj}_card.webp" alt="${PJ[pj]}"><b>${on?PJ[pj]:"???"}</b><span>${art(a.ico)} ${a.n[L]}</span></div>`;}).join("")}</div></div>
   <div class="panel"><p class="label">${S.common} <span class="sub">${S.toNext(PER - state.stars % PER)}</span></p>
-    <div class="shelfgrid">${(FA.albumGroups||[""]).map((g,gi,all)=>{ const per = Math.ceil(STICKERS.length/all.length); const part = STICKERS.slice(gi*per, gi*per+per), got = part.filter((_,k)=>gi*per+k<unlocked).length;
-      return `<div class="shelfsec ${got===part.length?"full":""}">${g?`<p class="shelfg">${esc(g)} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${gi*per+k<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; }).join("")}</div></div>
+    <div class="shelfgrid">${((FA.albumGroups)||[["",STICKERS.length]]).reduce((acc,[g,len])=>{ const start = acc.n, part = STICKERS.slice(start, start+len), got = part.filter((_,k)=>start+k<unlocked).length; acc.n += len;
+      acc.html += `<div class="shelfsec ${got===part.length?"full":""}">${g?`<p class="shelfg">${esc(g)} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${start+k<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; return acc; }, {n:0, html:""}).html}</div></div>
   <footer>${S.showTeacher}</footer>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
   app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));

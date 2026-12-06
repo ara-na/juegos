@@ -74,7 +74,7 @@ Para cada personaje: ficha, proporciones, colores, expresiones permitidas y pose
 
 ## 7. Recompensas y medallas ⏳
 Pendientes de diseño, hoy son provisionales:
-- ✅ Álbum: «pegatinas normales» de la dirección artística, 60 en 10 grupos (`img/fresca/album/`). Una cada 10 ⭐.
+- ✅ Álbum: «pegatinas normales» de la dirección artística, 67 en 10 secciones (`img/fresca/album/`). Una cada 10 ⭐. Orden y secciones en `engine/assets.js`.
 - 9 logros (hoy emojis).
 - Medalla de oro por tema (hoy círculo dorado CSS con emoji).
 - Legendarias (hoy tarjeta del personaje con marco CSS).
@@ -87,6 +87,7 @@ Pendientes de diseño, hoy son provisionales:
 - Dibujos del vocabulario: ¿se mantienen los emojis como apoyo didáctico o se ilustran?
 
 ## 9. Especificaciones de entrega
+- **Coherencia de las hojas:** cada hoja nueva debe respetar la lista cerrada de elementos que se pidió (mismos elementos, mismo orden, sin repetidos entre secciones). Si una regeneración cambia elementos o el trazo, hay que revisarla antes de integrarla.
 - **Formato:** PNG con fondo transparente (preferido) o hoja de sprites con fondo transparente.
 - **Tamaño:** mínimo 512 px en el lado mayor para personajes y pegatinas, y 1024 px para logos y fondos.
 - **Un archivo por recurso**, o una hoja con cuadrícula regular si son muchos.

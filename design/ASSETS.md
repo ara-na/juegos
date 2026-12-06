@@ -39,7 +39,7 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## B. Recursos DEFINITIVOS ya integrados ✅
 | Carpeta | Contenido |
 |---|---|
-| `img/fresca/album/` | **Pegatinas normales del álbum** (6/12/2026): 60 pegatinas en 10 grupos (La pandilla Fresca, ¡Qué cara!, ¡Con las manos!, Cosas bonitas, ¡Lo has conseguido!, ¡A comer!, ¡De aventura!, Música y ritmo, Deportes, ¡Qué locura!). Se usan en los grupos y en Studion (English basics). Versión definitiva: segunda hoja de Ara (mejor definida); sus dos repetidas se sustituyeron por el regalo (n.º 29) y las gafas de natación (n.º 54) de la primera hoja. |
+| `img/fresca/album/` | **Pegatinas normales del álbum**: 67 en 10 secciones (7·6·6·6·7·8·6·7·6·8). Base: segunda hoja de Ara; de la primera hoja: Durián, emoji de dormir, matasuegras, regalo, sandía, dónut, bola de discoteca, gafas de natación, caca y gato. Sin repetidas. Se usan en los grupos y en Studion. |
 | `img/fresca.webp`, `img/pj/` | Fresca + Arándano, Banana, Coco, Durián, Manzana, Pera, Piña (imagen, tarjeta, icono) |
 | `img/*.webp` | ¡Vamos!, Planazo, ¡Qué fuerte!, Todo bien, ¡Hola!, ¡Chao pescao! |
 | `img/pegatinas/latina` · `navidad` · `frases` | Colecciones (28 · 15 · 23) |
