@@ -182,7 +182,7 @@ function home(){ document.body.classList.remove("arc");
   <div class="panel"><p class="label">${S.chooseUnit}</p>
     <div class="units">${units.map(id=>{const u=window.UNITS[id]; return `<button class="unitcard ${id===G.current?'now':''}" data-u="${id}">${id===G.current?`<i class="badge">${S.now}</i>`:""}<span class="ico">${u.icon}${state.gold[id]?` <i class="goldmini">🥇</i>`:""}</span>${G.labels&&G.labels[id]?`<i class="kap">${esc(G.labels[id])}</i>`:""}<b>${esc(u.title)}</b><span>${esc(tr(u.sub))}</span></button>`;}).join("")}</div>
   </div>
-  <a class="unitcard arcadecard" href="#arcade"><span class="ico">🕹️</span><b>Arcade</b><span>${L==="sv"?"Snabba spel med ordförrådet · 🐍 Ormen · 🔨 Mullvadsjakten · 🌧️ Ordregnet":"Fast games with the vocabulary · 🐍 The snake · 🔨 Whack-a-mole · 🌧️ Word rain"}</span><i class="badge">NEW</i></a>
+  <a class="unitcard arcadecard" href="#arcade"><span class="ico">🕹️</span><b>Arcade</b><span>${L==="sv"?"Snabba spel med ordförrådet · 🐍 Ormen · 🔨 Mullvadsjakten · 🌧️ Ordregnet · 🪜 Ordstegen":"Fast games with the vocabulary · 🐍 The snake · 🔨 Whack-a-mole · 🌧️ Word rain · 🪜 Word ladder"}</span><i class="badge">NEW</i></a>
   <a class="unitcard" href="../verbos/?lang=${L}" style="background:var(--purple);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🔐</span><b>¡Escapa de los verbos!</b><span style="color:#fff">${S.escape}</span></a>
   <a class="unitcard" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}" style="background:var(--pink);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🎬</span><b>Mira y piensa</b><span style="color:#fff">${L==="sv"?"Korta videor på spanska med frågor":"Short videos in Spanish with questions"}</span></a>
   ${albumSummary()}
@@ -389,12 +389,12 @@ GAMES.read = function(){
 /* ---------- 🕹️ ARCADE: games for using vocabulary with rhythm ---------- */
 const AR = {
   en:{ title:"Arcade", sub:"Play fast with the words you know", unit:"Vocabulary", all:"🎲 Everything", best:"Record",
-       snake:"The snake", rain:"Word rain", rainSub:"Write the word before it lands!", rainPh:"Write in Spanish…", rainHint:"Accents are a bonus: without them it still counts", rainAcc:"Watch the accent:", fishTip:"Type «pez» to catch the fish 🐟", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
+       snake:"The snake", lad:"Word ladder", ladSub:"Change one letter at a time!", lv3:"3 letters", lv4:"4 letters", lvPro:"🕶️ PRO · 5 letters", ladGo:"Change ONE letter. New word:", ladOne:"Change only one letter!", ladLen:n=>`It needs ${n} letters`, ladNo:"Not that one: look at the clue", ladHint:"💡 Which letter?", ladDone:"Ladder complete!", ladNext:"Next ladder →", proGo:"Reach the last word changing one letter each step. Any real Spanish word counts.", proUnk:"I don't know that word", proPar:"Best known route", proSteps:"Your steps", proUndo:"↩︎ Undo", proShow:"👀 Show a route", proNew:"🔀 Another one", proWin:n=>`Done in ${n} steps!`, proPerfect:"Perfect: the shortest route!", check:"Check", rain:"Word rain", rainSub:"Write the word before it lands!", rainPh:"Write in Spanish…", rainHint:"Accents are a bonus: without them it still counts", rainAcc:"Watch the accent:", fishTip:"Type «pez» to catch the fish 🐟", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
        start:"Press an arrow key (or swipe) to start", lives:"Lives", eat:"Find and eat:",
        wrongW:"Oops! The right one:", howTo:"Arrow keys / WASD · swipe on a phone", fish:"A fish! Eat it for bonus points",
        newBest:"New record!", by:"Snake inspired by Ben's sticker", learnFirst:"Tip: learn the words in the units first, then play here." },
   sv:{ title:"Arcade", sub:"Spela snabbt med orden du kan", unit:"Ordförråd", all:"🎲 Allt", best:"Rekord",
-       snake:"Ormen", rain:"Ordregnet", rainSub:"Skriv ordet innan det landar!", rainPh:"Skriv på spanska…", rainHint:"Accenter är bonus: utan dem räknas det ändå", rainAcc:"Tänk på accenten:", fishTip:"Skriv «pez» för att fånga fisken 🐟", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
+       snake:"Ormen", lad:"Ordstegen", ladSub:"Byt en bokstav i taget!", lv3:"3 bokstäver", lv4:"4 bokstäver", lvPro:"🕶️ PRO · 5 bokstäver", ladGo:"Byt EN bokstav. Nytt ord:", ladOne:"Byt bara en bokstav!", ladLen:n=>`Det behövs ${n} bokstäver`, ladNo:"Inte det: titta på ledtråden", ladHint:"💡 Vilken bokstav?", ladDone:"Stegen klar!", ladNext:"Nästa stege →", proGo:"Ta dig till sista ordet genom att byta en bokstav i varje steg. Alla riktiga spanska ord räknas.", proUnk:"Det ordet känner jag inte till", proPar:"Kortaste kända väg", proSteps:"Dina steg", proUndo:"↩︎ Ångra", proShow:"👀 Visa en väg", proNew:"🔀 En till", proWin:n=>`Klart på ${n} steg!`, proPerfect:"Perfekt: kortaste vägen!", check:"Kolla", rain:"Ordregnet", rainSub:"Skriv ordet innan det landar!", rainPh:"Skriv på spanska…", rainHint:"Accenter är bonus: utan dem räknas det ändå", rainAcc:"Tänk på accenten:", fishTip:"Skriv «pez» för att fånga fisken 🐟", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
        start:"Tryck på en piltangent (eller svep) för att börja", lives:"Liv", eat:"Hitta och ät:",
        wrongW:"Hoppsan! Rätt svar:", howTo:"Piltangenter / WASD · svep på mobilen", fish:"En fisk! Ät den för bonuspoäng",
        newBest:"Nytt rekord!", by:"Ormen är inspirerad av Bens klistermärke", learnFirst:"Tips: lär dig orden i temana först, spela sedan här." }
@@ -420,6 +420,7 @@ function arcade(){ document.body.classList.add("arc");
     <button class="arcard" id="goSnake"><img class="arlogo" src="${IMG}arcade/snake.webp" alt="${AR.snake}"><span>${AR.snakeSub}</span><i>🏆 ${AR.best}: ${best}</i></button>
     <button class="arcard" id="goTopos"><img class="arlogo" src="${IMG}arcade/topos.webp" alt="${AR.topos}"><span>${AR.toposSub}</span><i>🏆 ${AR.best}: ${state.arc.best.topos||0}</i></button>
     <button class="arcard" id="goRain"><img class="arlogo" src="${IMG}arcade/rain.webp" alt="${AR.rain}"><span>${AR.rainSub}</span><i>🏆 ${AR.best}: ${state.arc.best.rain||0}</i></button>
+    <button class="arcard" id="goLad"><span class="ladico">🪜</span><b>${AR.lad}</b><span>${AR.ladSub}</span><i>🕶️ PRO: ${(state.arc.pro||[]).length}</i></button>
     <div class="arcard soon"><b>🔜</b><span>${AR.soon}</span></div>
   </div>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
@@ -428,6 +429,7 @@ function arcade(){ document.body.classList.add("arc");
   document.getElementById("goSnake").onclick = snake;
   document.getElementById("goTopos").onclick = topos;
   document.getElementById("goRain").onclick = rain;
+  document.getElementById("goLad").onclick = ()=>escalera();
 }
 
 /* 🐍 La serpiente: a Spanish word appears, the snake eats the right picture. */
@@ -753,6 +755,86 @@ function rain(){ document.body.classList.add("arc");
   document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
   if(location.search.includes("aj-test")) window.__rn = ()=>({drops:drops.map(d=>d.fish ? "pez" : d.it[0]), over, done});
   hud(); raf = requestAnimationFrame(frame);
+}
+
+
+/* 🪜 Escalera de palabras: change one letter per step. 3/4 letters with picture clues, PRO = free 5-letter ladder. */
+function loadJS(src){ return new Promise((ok, ko)=>{ if(document.querySelector(`script[src="${src}"]`)) return ok(); const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = ko; document.head.appendChild(t); }); }
+const ladNorm = t => t.toLowerCase().trim().replace(/ñ/g,"\u0001").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\u0001/g,"ñ");
+const ladDiff = (a,b) => a.length!==b.length ? 99 : [...a].filter((c,i)=>c!==b[i]).length;
+const ladTiles = (w, prev, cls="") => `<span class="ltiles ${cls}">${[...w].map((c,i)=>`<i class="${prev && prev[i]!==c ? "ch" : ""}">${c==="?"?"":esc(c.toUpperCase())}</i>`).join("")}</span>`;
+async function escalera(level){ document.body.classList.add("arc");
+  try{ await Promise.all([loadJS("../engine/escaleras.js"), loadJS("../engine/dic5.js")]); }catch(e){ return; }
+  if(!level) level = state.arcLv || (/Åk ?[67]\b|MYP ?1/.test(G.name) ? "3" : "4");
+  state.arcLv = level; save();
+  if(!state.arc.pro) state.arc.pro = [];
+  const head = `<div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
+    <header><h1 class="outline"><span class="w2">🪜 ${AR.lad}</span></h1></header>
+    <div class="topics ladlv">${[["3",AR.lv3],["4",AR.lv4],["pro",AR.lvPro]].map(([k,n])=>`<button class="topic ${k===level?'on':''}" data-lv="${k}">${n}</button>`).join("")}</div>`;
+  const wire = () => { document.getElementById("back").onclick = arcade; app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>escalera(b.dataset.lv)); };
+  level === "pro" ? ladPro(head, wire) : ladClues(level, head, wire);
+}
+function ladClues(level, head, wire){
+  const N = 4, ladders = shuffle(window.ESCALERAS[level].slice()).slice(0, N), clue = r => `<span class="lclue"><span class="lemo">${r[1]}</span><small>${esc(L==="sv" ? r[3] : r[2])}</small></span>`;
+  let li = 0, step = 1, tries = 0, hint = false, earned = 0, sticker = false;
+  function render(){
+    const lad = ladders[li];
+    app.innerHTML = head + `
+    <div class="ladboard">${lad.map((r,i)=> i < step ? `<div class="lrow done">${clue(r)}${ladTiles(r[0], i ? lad[i-1][0] : null)}</div>`
+        : i === step ? `<div class="lrow now">${clue(r)}${ladTiles([...lad[i-1][0]].map((c,k)=> hint && c!==r[0][k] ? "?" : c).join(""), null, "ghost")}</div>`
+        : `<div class="lrow todo">${clue(r)}${ladTiles("?".repeat(r[0].length), null, "empty")}</div>`).join("")}</div>
+    ${step < lad.length ? `<form class="rnform" id="lf" autocomplete="off"><p class="label" style="color:#fff">${AR.ladGo}</p>
+      <div style="display:flex;gap:8px"><input id="li" lang="es" maxlength="${lad[0][0].length}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:6px"><button class="next" style="margin:0">${AR.check}</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span id="lmsg" class="lmsg"></span><button type="button" class="topic" id="lh">${AR.ladHint}</button></div></form>`
+      : `<div class="ladwin"><b>🎉 ${AR.ladDone}</b><button class="next" id="lnext">${li+1 < N ? AR.ladNext : "🏁"}</button></div>`}`;
+    wire(); if(location.search.includes("aj-test")) window.__ladWant = lad[step] ? lad[step][0] : null; const bar = app.querySelector(".bar i"); if(bar) bar.style.width = Math.round((li + (step-1)/(lad.length-1))/N*100)+"%";
+    const f = document.getElementById("lf");
+    if(f){ const inp = document.getElementById("li"); inp.focus();
+      document.getElementById("lh").onclick = ()=>{ hint = true; render(); };
+      f.onsubmit = e=>{ e.preventDefault(); const v = ladNorm(inp.value), prev = lad[step-1][0], want = lad[step][0], m = document.getElementById("lmsg");
+        if(v.length !== want.length) return m.textContent = AR.ladLen(want.length);
+        if(ladDiff(v, prev) !== 1) return (m.textContent = AR.ladOne, inp.select());
+        if(v !== want){ tries++; m.textContent = AR.ladNo; inp.select(); if(tries >= 2 && !hint){ hint = true; setTimeout(render, 900); } return; }
+        if(addStar()) sticker = true; earned++; say(want); step++; tries = 0; hint = false; render(); }; }
+    const nx = document.getElementById("lnext");
+    if(nx) nx.onclick = ()=>{ li++; step = 1; if(li >= N) return finish(()=>escalera(level), earned, sticker, 0, arcade); render(); };
+  }
+  render();
+}
+function ladPro(head, wire){
+  const P = window.ESCALERAS.pro, todo = P.map((_,i)=>i).filter(i=>!state.arc.pro.includes(i));
+  const pi = (todo.length ? todo : P.map((_,i)=>i))[Math.floor(Math.random() * (todo.length || P.length))], pz = P[pi], start = pz[0], goal = pz[pz.length-1], par = pz.length-1;
+  let path = [start], shown = false, done = false;
+  function render(msg){
+    const last = path[path.length-1];
+    app.innerHTML = head + `
+    <p class="note" style="text-align:center">${AR.proGo}</p>
+    <div class="ladboard pro">
+      ${path.map((w,i)=>`<div class="lrow done">${ladTiles(w, i ? path[i-1] : null)}</div>`).join("")}
+      ${done ? "" : `<div class="lrow now">${ladTiles("?????", null, "empty")}</div><div class="ldots">⋮</div><div class="lrow goal">${ladTiles(goal, null, "goalt")}</div>`}
+    </div>
+    <p class="lmeta">${AR.proSteps}: <b>${path.length-1}</b> · ${AR.proPar}: <b>${par}</b></p>
+    ${done ? `<div class="ladwin"><b>🎉 ${AR.proWin(path.length-1)}</b>${path.length-1 <= par ? `<span>⭐ ${AR.proPerfect}</span>` : ""}<button class="next" id="pnew">${AR.proNew}</button></div>`
+    : `<form class="rnform" id="lf" autocomplete="off"><div style="display:flex;gap:8px"><input id="li" lang="es" maxlength="5" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:6px"><button class="next" style="margin:0">${AR.check}</button></div>
+      <span id="lmsg" class="lmsg">${msg||""}</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="topic" id="pundo">${AR.proUndo}</button><button type="button" class="topic" id="pshow">${AR.proShow}</button><button type="button" class="topic" id="pnew">${AR.proNew}</button></div>
+      ${shown ? `<p class="lmeta">${pz.map(w=>w.toUpperCase()).join(" → ")}</p>` : ""}</form>`}`;
+    wire(); if(location.search.includes("aj-test")) window.__pro = pz;
+    document.getElementById("pnew").onclick = ()=>escalera("pro");
+    const f = document.getElementById("lf"); if(!f) return;
+    const inp = document.getElementById("li"); inp.focus();
+    document.getElementById("pundo").onclick = ()=>{ if(path.length > 1) path.pop(); render(); };
+    document.getElementById("pshow").onclick = ()=>{ shown = true; render(); };
+    f.onsubmit = e=>{ e.preventDefault(); const v = ladNorm(inp.value), m = document.getElementById("lmsg");
+      if(v.length !== 5) return m.textContent = AR.ladLen(5);
+      if(ladDiff(v, last) !== 1) return (m.textContent = AR.ladOne, inp.select());
+      if(!window.DIC5.has(v)) return (m.textContent = `${v.toUpperCase()}? ${AR.proUnk}`, inp.select());
+      path.push(v);
+      if(v === goal){ done = true;
+        if(!shown){ if(!state.arc.pro.includes(pi)) state.arc.pro.push(pi); addStar(); if(path.length-1 <= par) addStar(); save(); } }
+      render(); };
+  }
+  render();
 }
 
 /* ---------- routing: #unit-id opens a unit directly (good for QR codes) ---------- */
