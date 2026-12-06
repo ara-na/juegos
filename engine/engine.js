@@ -181,7 +181,7 @@ function albumSummary(){
   const ti=titleInfo(), unlocked=ALB.albumCount(), us=groupUnits();
   const nRare=RARES.filter(a=>state.ach[a.id]).length, nGold=us.filter(u=>state.gold[u]).length;
   return `<div class="panel albumsum"><div><p class="label">${S.album}</p><div class="ttl">${ti.name}</div>
-     <div class="counts"><span>⭐ ${unlocked}/${STICKERS.length}</span><span>✨ ${nRare}/${RARES.length}</span><span>🥇 ${nGold}/${us.length}</span><span>👑 ${Object.keys(LEGEND).filter(k=>state.ach[k]).length}/8</span>${COLS().map(c=>`<span>${c.ico} ${colN(c)}/${c.items.length}</span>`).join("")}</div>
+     <div class="counts"><span>⭐ ${unlocked}/${STICKERS.length}</span><span>✨ ${nRare}/${RARES.length}</span><span>🥇 ${nGold}/${us.length}</span><span>👑 ${Object.keys(LEGEND).filter(k=>state.ach[k]).length}/8</span>${COLS().map(c=>`<span>${c.ico} ${ALB.colCount(c)}/${c.items.length}</span>`).join("")}</div>
      ${COLS().some(isNewCol)||SOON().length?`<div class="colnews">✨ ${S.colNew}: ${COLS().filter(isNewCol).map(c=>`<b>${c.ico} ${esc(tr(c.nombre)||c.nombre.es)}</b>`).join(" · ")}${SOON().map(c=>` · ${c.ico} ${esc(tr(c.nombre)||c.nombre.es)} ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)}`).join("")}</div>`:""}</div>
      <button class="next" id="toAlbum">${S.seeAlbum}</button></div>`;
 }
@@ -213,7 +213,7 @@ function album(){ document.body.classList.remove("arc");
 }
 
 /* ---------- group home: list of units ---------- */
-function home(){ document.body.classList.remove("arc");
+function home(){ document.body.classList.remove("arc"); if(G.fase2) return homeFr();
   U = null; if(location.hash) history.replaceState(null,"",location.pathname);
   const unlocked = ALB.albumCount();
   const units = G.units.filter(id=>window.UNITS[id]);
@@ -231,6 +231,53 @@ function home(){ document.body.classList.remove("arc");
   <footer>✏️ Fresca: diseño original de Elliot · ${S.footer}</footer>`;
   app.querySelectorAll(".unitcard[data-u]").forEach(b=>b.onclick=()=>{ location.hash = b.dataset.u; });
   document.getElementById("toAlbum").onclick = ()=>{ location.hash = "album"; };
+  proDoor();
+}
+
+/* ---------- FASE 2: portada de grupo con el sistema Fresca (components.css). Activa con GROUP.fase2 ---------- */
+/* código de tema a partir de la etiqueta del grupo: KAP 2B → K2b · UNIT 1 → U1 · proyectos → P */
+function themeCode(label){ const l = String(label||"").toUpperCase();
+  if(/EXTRA/.test(l)) return "P";
+  const m = l.match(/^(KAP|UNIT)\s*(\d)\s*([A-C])?(?:\s*[–-]\s*\d?([A-C]))?/);
+  if(m) return (m[1]==="KAP"?"K":"U") + m[2] + (m[3]||"").toLowerCase() + (m[4]?"–"+m[4].toLowerCase():"");
+  return "P"; }
+function homeFr(){
+  document.body.classList.add("fr");
+  U = null; if(location.hash) history.replaceState(null,"",location.pathname);
+  const units = G.units.filter(id=>window.UNITS[id]), ti = titleInfo(), sec = FA.sections || {}, up = (FA.ui||{});
+  const lab = id => G.labels && G.labels[id] ? G.labels[id] : "";
+  const ico = (k, emo) => sec[k] ? `<img src="${IMG+sec[k]}" alt="">` : emo;
+  const nCol = COLS().reduce((a,c)=>a+ALB.colCount(c),0), tCol = COLS().reduce((a,c)=>a+c.items.length,0);
+  app.innerHTML = `
+  <div class="fr-top">
+    <a class="fr-btn fr-btn--back" href="../index.html">${up.back?`<img class="ui" src="${IMG+up.back}" alt="">`:"←"} ¡A jugar!</a>
+    <span class="fr-stars">${UI("star","⭐")}<span id="starCount">${state.stars}</span></span>
+  </div>
+  <div class="fr-header fresca-row">
+    <img class="fr-header__guide fresca" src="${IMG}pj/${MASC}.webp" alt="${PJ[MASC]}">
+    <div>
+      <h1 class="fr-rotulo">¡Juega en español!</h1>
+      <p class="fr-header__sub">${esc(G.name)} · ${S.practice}</p>
+      <div class="fr-bubble" style="margin-top:12px">${S.hello.replace("%N",PJ[MASC])}</div>
+    </div>
+  </div>
+  <div class="fr-panel">
+    <h2 class="fr-h2">${S.chooseUnit}</h2>
+    <div class="fr-grid">${units.map(id=>{ const u = window.UNITS[id], now = id===G.current;
+      return `<button class="fr-card ${now?"fr-card--now":""}" data-u="${id}">${now?`<span class="fr-tag">${S.now}</span>`:""}<span class="fr-code">${themeCode(lab(id))}</span>${lab(id)?`<span class="fr-card__kicker">${esc(lab(id))}</span>`:""}<span class="fr-card__title">${esc(u.title)}${state.gold[id]?` <img class="ui" src="${IMG}fresca/recompensas/medalla_oro.webp" alt="🥇">`:""}</span><span class="fr-card__sub">${esc(tr(u.sub))}</span></button>`; }).join("")}</div>
+  </div>
+  <div class="fr-grid" style="grid-template-columns:1fr;margin-top:var(--sp-4)">
+    <a class="fr-card fr-card--wide fr-card--arcade" href="#arcade">
+      <span class="fr-arcstrip">${["snake","topos","rain","lad","pac","bloques"].map(g=>`<img src="${IMG}arcade/${g}.webp" alt="">`).join("")}</span>
+      <span><span class="fr-card__title">Arcade</span><br><span class="fr-card__sub">${L==="sv"?"Snabba spel med ordförrådet · 6 spel":"Fast games with the vocabulary · 6 games"}</span></span>
+    </a>
+    <a class="fr-card fr-card--wide" href="../verbos/?lang=${L}"><span class="fr-card__ico">${ico("escape","🔐")}</span><span><span class="fr-card__title">¡Escapa de los verbos!</span><br><span class="fr-card__sub">${S.escape}</span></span></a>
+    <a class="fr-card fr-card--wide" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}"><span class="fr-card__ico">${ico("mira","🎬")}</span><span><span class="fr-card__title">Mira y piensa</span><br><span class="fr-card__sub">${L==="sv"?"Korta videor på spanska med frågor":"Short videos in Spanish with questions"}</span></span></a>
+    <div class="fr-card fr-card--wide" id="toAlbum" role="button" tabindex="0"><span class="fr-card__ico">${ico("album","📒")}</span><span><span class="fr-card__title">${S.album.replace(/^\S+\s/,"")}</span><br><span class="fr-card__sub">${esc(ti.name)} · ${ALB.albumCount()}/${STICKERS.length} · ${COLS().length?`${L==="sv"?"samlingar":"collections"} ${nCol}/${tCol}`:""}</span>${COLS().some(isNewCol)?`<br><span class="fr-card__kicker">✨ ${S.colNew}: ${COLS().filter(isNewCol).map(c=>esc(tr(c.nombre)||c.nombre.es)).join(" · ")}</span>`:""}</span><span class="fr-btn fr-btn--main fr-card__cta">${S.seeAlbum.replace(/\s*\S*$/u, m=>/[a-zåäö]/i.test(m)?m:"")}</span></div>
+  </div>
+  <p class="fr-muted" style="margin-top:var(--sp-6);text-align:center">✏️ Fresca: diseño original de Elliot · ${S.footer}</p>`;
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{ location.hash = b.dataset.u; });
+  const ta = document.getElementById("toAlbum"); ta.onclick = ()=>{ location.hash = "album"; }; ta.onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); ta.onclick(); } };
   proDoor();
 }
 
@@ -1152,6 +1199,7 @@ function bloques(){ document.body.classList.add("arc"); markMode("arc-blq"); cur
 
 /* ---------- routing: #unit-id opens a unit directly (good for QR codes) ---------- */
 function route(){
+  document.body.classList.remove("fr");
   const id = location.hash.slice(1);
   if(id==="album"){ U=null; album(); window.scrollTo(0,0); return; }
   if(id==="arcade"){ arcade(); window.scrollTo(0,0); return; }
