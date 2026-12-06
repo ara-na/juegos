@@ -217,7 +217,7 @@ const store = () => { try{ localStorage.setItem("aJugar-verbos", JSON.stringify(
 const fmt = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 let lastPop=0;
 function pop(){ if(Date.now()-lastPop<900) return; lastPop=Date.now(); const im=document.createElement("img"); im.className="pop"; im.src=IMG+rnd(["vamos","planazo","quefuerte","todobien"])+".webp"; im.alt=""; document.body.appendChild(im); setTimeout(()=>im.remove(),1200); }
-function oops(fb,msg){ fb.innerHTML=`<img src="${IMG}fresca.webp" alt=""> ${msg||T.tryAgain}`; }
+function oops(fb,msg){ fb.innerHTML=`<img src="${IMG}fresca/personajes/fresca_piensa.webp" alt=""> ${msg||T.tryAgain}`; }
 function bad(el){ el.classList.add("bad"); setTimeout(()=>el.classList.remove("bad"),400); }
 function confetti(){ const e=["⭐","🎉","✨","🔓","🎊"]; for(let i=0;i<30;i++){ const s=document.createElement("div"); s.className="confetti"; s.textContent=rnd(e); s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(1.6+Math.random()*1.8)+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),3600); } }
 const langLinks = () => `<div class="langs fr-langs"><a href="?lang=sv" class="${L==="sv"?"on":""}">SV</a><a href="?lang=en" class="${L==="en"?"on":""}">EN</a></div>`;
@@ -231,7 +231,7 @@ function home(){
   <div class="fr-top"><a class="fr-btn fr-btn--back" href="../index.html">${BACKICO} ¡A jugar!</a>${langLinks()}</div>
   <div class="fr-header"><img class="fr-header__guide" src="${IMG}fresca/secciones/escape.webp" alt=""><div>
     <h1 class="fr-rotulo">¡Escapa de los verbos!</h1><p class="fr-header__sub">${T.sub}</p></div></div>
-  <div class="fresca-row fr-story"><img class="fresca" src="${IMG}fresca.webp" alt="Fresca"><div class="fr-bubble bubble story">${T.story}</div></div>
+  <div class="fresca-row fr-story"><img class="fresca" src="${IMG}fresca/personajes/fresca_saluda.webp" alt="Fresca"><div class="fr-bubble bubble story">${T.story}</div></div>
   <div class="fr-panel"><h2 class="fr-h2">${T.choose}</h2>
    <div class="fr-grid rooms">${ROOMS.map((r,i)=>{ const lock = r.secret && !secretOpen();
      return `<button class="fr-card room ${lock?"is-locked":""}" data-r="${i}">
@@ -259,7 +259,7 @@ function roomView(){
   <div class="fr-top">${backBtn("toRooms", T.rooms)}${timerHTML()}</div>
   <div class="fr-header"><img class="fr-header__guide" src="${SALA(S.i)}" alt=""><div>
     <h1 class="fr-rotulo fr-rotulo--unit">${R.title}</h1><p class="fr-header__sub">${R.lvl} · ${R.sub[L]}</p></div></div>
-  <div class="fresca-row fr-story"><img class="fresca" src="${IMG}fresca.webp" alt="Fresca"><div class="fr-bubble bubble">${R.secret?T.secretStory+"<br>":""}${T.roomIntro}</div></div>
+  <div class="fresca-row fr-story"><img class="fresca" src="${IMG}fresca/personajes/fresca_piensa.webp" alt="Fresca"><div class="fr-bubble bubble">${R.secret?T.secretStory+"<br>":""}${T.roomIntro}</div></div>
   <div class="chests">${R.puzzles.map((p,k)=>`<button class="chest ${S.solved[k]?"solved":""}" data-k="${k}">
      ${S.solved[k]?`<span class="digit">${S.digits[k]}</span>`:`<span class="big">🧰</span>`}<b>${k+1}. ${T.names[p]}</b></button>`).join("")}</div>
   <div class="fr-panel" style="margin-top:var(--sp-5)"><h2 class="fr-h2">${T.lock.replace(/^\S+\s/,"")}</h2>
@@ -285,7 +285,7 @@ function win(){
   app.innerHTML = `<div class="stage end fr-panel">
     <img class="door" src="${SALA(S.i)}" alt="" style="width:130px">
     <img src="${IMG}chao.webp" style="width:min(320px,75%);transform:rotate(-3deg)" alt="¡Chao pescao!"><br>
-    <img class="fresca" src="${IMG}fresca.webp" alt="Fresca">
+    <img class="fresca" src="${IMG}fresca/personajes/fresca_celebra.webp" alt="Fresca">
     <h2 class="fr-end__msg">${T.win} ${fmt(secs)}!</h2>
     <div class="fr-actions">${nxt?`<button class="fr-btn fr-btn--main" id="nx">${T.next}</button>`:""}<button class="fr-btn ${nxt?"":"fr-btn--main"}" id="ag">${T.again.replace(/^\S+\s/,"")}</button><button class="fr-btn" id="hm">${T.rooms.replace(/^[←\s]+/,"")}</button></div></div>`;
   if(nxt) document.getElementById("nx").onclick=()=>startRoom(S.i+1);
@@ -379,7 +379,7 @@ function typed(stage, headHTML, ans, next){
     const v = norm(ti.value), a = norm(ans);
     if(v===a){ ti.disabled=true; ti.style.background="var(--lime)"; fb.textContent="¡Muy bien! "+ans; say(ans); next(); }
     else if(noAcc(v)===noAcc(a)){ ti.disabled=true; ti.style.background="var(--lime)"; fb.textContent=`${T.almost} ${ans}`; say(ans); next(); }
-    else { fails++; bad(ti); if(fails>=2){ fb.innerHTML=`<img src="${IMG}fresca.webp" alt=""> ${T.answerIs} <b style="color:var(--pink)">${esc(ans)}</b>. ${T.typeIt}`; } else oops(fb); ti.select(); }
+    else { fails++; bad(ti); if(fails>=2){ fb.innerHTML=`<img src="${IMG}fresca/personajes/fresca_piensa.webp" alt=""> ${T.answerIs} <b style="color:var(--pink)">${esc(ans)}</b>. ${T.typeIt}`; } else oops(fb); ti.select(); }
   };
   stage.querySelector("#ck").onclick = check;
   ti.onkeydown = e => { if(e.key==="Enter") check(); };
