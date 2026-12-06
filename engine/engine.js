@@ -186,6 +186,7 @@ function albumSummary(){
      <button class="next" id="toAlbum">${S.seeAlbum}</button></div>`;
 }
 function album(){ document.body.classList.remove("arc");
+  if(G.fase2) return albumFr();
   checkAch();
   const ti=titleInfo(), unlocked=ALB.albumCount(), us=groupUnits();
   app.innerHTML = `
@@ -208,6 +209,46 @@ function album(){ document.body.classList.remove("arc");
     <div class="shelfgrid">${((FA.albumGroups)||[["",STICKERS.length]]).reduce((acc,[g,len])=>{ const start = acc.n, part = STICKERS.slice(start, start+len), got = part.filter((_,k)=>ALB.hasAlbum(start+k)).length; acc.n += len;
       acc.html += `<div class="shelfsec ${got===part.length?"full":""}">${g?`<p class="shelfg">${esc(g)} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${ALB.hasAlbum(start+k)?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; return acc; }, {n:0, html:""}).html}</div></div>
   <footer>${S.showTeacher}</footer>`;
+  document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
+  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
+}
+
+function albumFr(){ document.body.classList.add("fr");
+  checkAch();
+  const ti=titleInfo(), us=groupUnits(), up=FA.ui||{};
+  const plainT = t => String(t).replace(/^[^\p{L}¡¿]+\s*/u,"");
+  const block = (title, have, tot, body, extra="") => `<section class="fr-block"><div class="fr-block__head"><h3 class="fr-block__title">${title}</h3>${tot!=null?`<span class="fr-block__count">${have}/${tot}</span>`:""}</div>${extra}${body}</section>`;
+  const cell = (img, on, name, desc, cls="") => `<div class="fr-achv ${cls} ${on?"":"is-locked"}">${img}<b>${name}</b>${desc?`<small>${desc}</small>`:""}</div>`;
+  const nAlb = ALB.albumCount(), nCol = COLS().reduce((a,c)=>a+ALB.colCount(c),0), tCol = COLS().reduce((a,c)=>a+c.items.length,0);
+  const nGold = us.filter(u=>state.gold[u]).length, nAch = ACH.filter(a=>state.ach[a.id]).length, nRare = RARES.filter(a=>state.ach[a.id]).length;
+  const nDor = DOR.filter(a=>state.ach[a.id]).length, nLeg = Object.keys(LEGEND).filter(k=>state.ach[k]).length;
+  const T = L==="sv" ? {alb:"Album", col:"Samlingar", med:"Guldmedaljer", ach:"Prestationer", rare:"Sällsynta", dor:"Gyllene", leg:"Legendariska"} : {alb:"Album", col:"Collections", med:"Gold medals", ach:"Achievements", rare:"Rare", dor:"Golden", leg:"Legendary"};
+  let k = 0;
+  app.innerHTML = `
+  <div class="fr-top">${backBtn("toUnits", S.units)}${frStars()}</div>
+  <h1 class="fr-rotulo" style="margin-bottom:var(--sp-4)">${esc(plainT(S.album))}</h1>
+  <div class="fr-panel">
+    <div class="fr-albumhead">
+      <img src="${IMG}pj/${MASC}.webp" alt="${PJ[MASC]}">
+      <div><span class="fr-muted">${S.title}</span><h2 class="fr-rotulo" style="font-size:36px">${esc(ti.name)}</h2>
+        <span class="fr-muted">${ti.next?`${S.next} ${ti.next[0]} ${UI("star","⭐")} → ${esc(ti.next[1])}`:S.maxTitle}</span>
+        <div class="fr-counters">${[[T.alb,nAlb,STICKERS.length],[T.col,nCol,tCol],[T.med,nGold,us.length],[T.ach,nAch,ACH.length],[T.rare,nRare,RARES.length],[T.dor,nDor,DOR.length],[T.leg,nLeg,Object.keys(LEGEND).length]].map(([t,h,a])=>`<span class="fr-counter">${t} ${h}/${a}</span>`).join("")}</div></div>
+    </div>
+    ${isPro()?`<section class="fr-block"><div class="fr-term fr-term--album"><div class="fr-term__head"><div><h2>&gt; ${L==="sv"?"HEMLIGT KLISTERMÄRKE":"SECRET STICKER"}_</h2><p class="dim">// ${L==="sv"?"Du hittade den hemliga dörren!":"You found the secret door!"}</p></div>${FA.pro?`<img class="fr-term__badge" src="${IMG+FA.pro}" alt="PRO">`:""}</div></div></section>`:""}
+    ${COLS().map(c=>{ const n=ALB.colCount(c); return block(`${c.ico} ${esc(c.nombre.es)}${isNewCol(c)?` <span class="fr-tag fr-tag--inline">${S.now==="NU"?"NY":"NEW"}</span>`:""}`, n, c.items.length,
+      `<div class="fr-shelf fr-shelf--col">${c.items.map((it,i)=>ALB.ownCol(c,i)?`<button class="fr-colst" data-say="${esc(it[1])}"><img src="${colImg(c,i)}" alt="${esc(it[1])}" loading="lazy"><b>${esc(it[1])}</b><small>${esc(colGloss(it))}</small></button>`:`<span class="fr-colst is-locked"><img src="${colImg(c,i)}" alt="" loading="lazy"></span>`).join("")}</div>`,
+      `<p class="fr-muted fr-block__note">${S.colHow}</p>`); }).join("")}
+    ${SOON().map(c=>block(`${c.ico} ${esc(c.nombre.es)}`, null, null, `<p class="fr-soon">${UI("lock","🔒")} ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)} · ${c.items.length} ${S.colNum}</p>`)).join("")}
+    ${block(T.ach, nAch, ACH.length, `<div class="fr-shelf fr-shelf--medals">${ACH.map(a=>cell(art(a.ico), state.ach[a.id], a.n[L], a.d[L])).join("")}</div>`)}
+    ${block(T.rare, nRare, RARES.length, `<div class="fr-shelf fr-shelf--medals">${RARES.map(a=>cell(`<img src="${IMG}${a.rare}.webp" alt="">`, state.ach[a.id], state.ach[a.id]?"":a.n[L], "")).join("")}</div>`)}
+    ${block(T.med, nGold, us.length, `<div class="fr-shelf fr-shelf--medals fr-shelf--golds">${us.map(id=>`<div class="fr-goldcell">${goldBadge(UNITS[id], state.gold[id], true)}</div>`).join("")}</div>`, `<p class="fr-muted fr-block__note">${S.goldHow}</p>`)}
+    ${block(T.leg, nLeg, Object.keys(LEGEND).length, `<div class="legends fr-legends">${Object.entries(LEGEND).map(([aid,pj])=>{ const a=ACH.find(x=>x.id===aid), on=!!state.ach[aid];
+       return FA.legendFrame ? legendCardHTML(`${IMG}pj/${pj}.webp`, PJ[pj], on, a.n[L]) : `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${pj}_card.webp" alt="${PJ[pj]}"><b>${on?PJ[pj]:"???"}</b><span>${a.n[L]}</span></div>`; }).join("")}</div>`)}
+    ${block(T.dor, nDor, DOR.length, `<div class="fr-shelf fr-shelf--medals">${DOR.map(a=>cell(art(a.ico), state.ach[a.id], a.n[L], a.d[L], "fr-achv--dor")).join("")}</div>`)}
+    ${block(T.alb, nAlb, STICKERS.length, ((FA.albumGroups)||[["",STICKERS.length]]).map(([g,len])=>{ const start=k, part=STICKERS.slice(start,start+len), got=part.filter((_,j)=>ALB.hasAlbum(start+j)).length; k+=len;
+       return `${g?`<p class="fr-sectitle">${esc(g)} · ${got}/${part.length}</p>`:""}<div class="fr-shelf">${part.map((st,j)=>`<span class="${ALB.hasAlbum(start+j)?"":"is-locked"}">${art(st)}</span>`).join("")}</div>`; }).join(""), `<p class="fr-muted fr-block__note">${S.toNext(ALB.toNext()).replace("⭐", UI("star","⭐"))}</p>`)}
+  </div>
+  <p class="fr-muted" style="margin-top:var(--sp-5);text-align:center">${S.showTeacher}</p>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
   app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
 }

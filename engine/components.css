@@ -203,3 +203,31 @@ button.fr-card{text-align:left;align-items:flex-start;font:inherit;width:100%}
 .fr-reward.gold > :not(.fr-reward__kicker){max-width:100%;transform-origin:top center}
 @media (max-width:559px){ .fr .fr-end .fr-rewards{flex-wrap:wrap} .fr .fr-end .fr-reward{flex:1 1 40%} .fr-reward.gold > :not(.fr-reward__kicker){transform:scale(.8)} }
 @media (max-width:559px){ .fr .fr-end .fr-reward img{max-width:110px} .fr .fr-end .fr-reward__kicker{font-size:11px;overflow-wrap:normal;hyphens:auto} }
+/* Fase 2 · álbum */
+.fr-tag--inline{position:static;display:inline-block;vertical-align:middle;margin-left:6px}
+.fr-block__note{margin:-4px 0 var(--sp-3);font-size:var(--fs-small)}
+.fr-soon{font-weight:900;font-size:var(--fs-text);margin:0}
+.fr-soon img.ui{width:22px;height:22px;vertical-align:-4px}
+.fr-shelf .art{width:100%;height:auto;aspect-ratio:1;font-size:44px;display:flex;align-items:center;justify-content:center}
+.fr-shelf .is-locked .art{filter:brightness(0) opacity(.12)}
+.fr-shelf--col{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.fr-colst{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:center}
+.fr-colst b{font:900 var(--fs-small)/1.1 var(--font-body)}
+.fr-colst small{font-size:12px;color:var(--soft);font-weight:700}
+.fr-colst.is-locked{cursor:default}
+.fr-colst.is-locked img{filter:brightness(0) opacity(.12)}
+.fr-achv{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.fr-achv img,.fr-achv .art{width:100%;max-width:120px;height:auto;aspect-ratio:1;object-fit:contain}
+.fr-achv b{font:900 var(--fs-small)/1.15 var(--font-body)}
+.fr-achv small{font-size:12px;line-height:1.25;color:var(--soft);font-weight:700}
+.fr-achv.is-locked img,.fr-achv.is-locked .art{filter:grayscale(1) opacity(.35)}
+.fr-achv.is-locked b{color:var(--soft)}
+.fr-goldcell{display:flex;justify-content:center}
+.fr-goldcell .goldmed{width:100%!important;max-width:150px}
+.fr .fr-legends{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:var(--sp-4)}
+.fr .fr-legends .legcard{width:auto}
+.fr-term--album{margin:0}
+.fr-term--album h2{font-size:20px}
+@media (max-width:559px){ .fr .fr-legends{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr-shelf--col{grid-template-columns:repeat(3,1fr)} .fr-term--album .fr-term__badge{width:72px} }
+.fr-albumhead img.ui{width:20px;height:20px;vertical-align:-4px}
+@media (max-width:559px){ .fr-shelf--col{grid-template-columns:repeat(4,1fr);gap:var(--sp-2)} .fr-colst b{font-size:12px} .fr-colst small{font-size:11px} }
