@@ -849,8 +849,10 @@ function comecocos(){ document.body.classList.add("arc");
   const u = window.UNITS[arcUnit()], sents = shuffle((u.sentences||[]).slice()); if(sents.length < 2) return;
   const ROUND = Math.min(5, sents.length), narrow = innerWidth < 560, M = MAZES[narrow ? "narrow" : "wide"], R = M.length, C = M[0].length;
   const FR = ["arandano","banana","coco","durian","manzana","pera","pina"];
-  const ghostImgs = shuffle(FR.slice()).slice(0, 3).map(n=>{ const i = new Image(); i.src = `${IMG}pj/${n}_icon.webp`; return i; });
-  const fimg = new Image(); fimg.src = `${IMG}pj/fresca_icon.webp`;
+  const spr = n => { const i = new Image(); i.src = `${IMG}arcade/pac/${n}.webp`; return i; };
+  const ghostImgs = shuffle(FR.slice()).slice(0, 3).map(n=>[spr(n+"_a"), spr(n+"_b")]);
+  const FS = {a:spr("fresca_a"), o:spr("fresca_o"), hit:spr("hit"), power:spr("power")}, SCARED = spr("scared");
+  const ok = i => i.complete && i.naturalWidth; let hitUntil = 0;
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
   <div class="snkhud"><div class="snkq pacq"><small>${AR.pacOrder}</small><span id="pemo" class="pacemo"></span><span id="pslots" class="pacslots"></span></div>
@@ -924,8 +926,9 @@ function comecocos(){ document.body.classList.add("arc");
       if(!hit) continue;
       if(scared > 0){ pts += 20; hud(); const h = HOUSE[1] || HOUSE[0]; g.x = g.px = h[0]; g.y = g.py = h[1]; g.wait = 10; continue; }
       lives--; hud(); cv.classList.add("shake"); setTimeout(()=>cv.classList.remove("shake"), 400);
-      if(lives <= 0){ msg("💥", 0); return end(); }
-      resetPos(); msg("💥", 1200); hold(1200); return;
+      if(lives <= 0){ hitUntil = performance.now() + 5000; return end(); }
+      hitUntil = performance.now() + 1100; running = false;
+      setTimeout(()=>{ if(over) return; resetPos(); hold(700); }, 1100); return;
     }
   }
   function tick(){
@@ -947,25 +950,26 @@ function comecocos(){ document.body.classList.add("arc");
     ctx.strokeStyle = "#33d4f2"; ctx.lineWidth = 2.5; ctx.shadowColor = "#33d4f2"; ctx.shadowBlur = 8;
     for(let y=0;y<R;y++) for(let x=0;x<C;x++) if(M[y][x]==="#"){ rr(x*cell+3, y*cell+3, cell-6, cell-6, cell*.25); ctx.stroke(); }
     ctx.shadowBlur = 0;
-    ctx.fillStyle = "#ffd6ea"; pellets.forEach(k=>{ const [x,y] = k.split(",").map(Number); ctx.beginPath(); ctx.arc(x*cell+cell/2, y*cell+cell/2, Math.max(2, cell*.08), 0, 7); ctx.fill(); });
+    ctx.fillStyle = "#ffe81c"; ctx.strokeStyle = "#141414"; ctx.lineWidth = 1.5; pellets.forEach(k=>{ const [x,y] = k.split(",").map(Number); ctx.beginPath(); ctx.arc(x*cell+cell/2, y*cell+cell/2, Math.max(2.5, cell*.1), 0, 7); ctx.fill(); ctx.stroke(); });
     if(fish){ ctx.font = `${Math.round(cell*.8)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🐟", fish.x*cell+cell/2, fish.y*cell+cell/2 + Math.sin(now/180)*2); }
     const fs = Math.max(11, Math.round(cell*.5));
     ctx.font = `900 ${fs}px Nunito, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     toks.forEach(t=>{ const w = ctx.measureText(t.w).width + 12, cx = t.x*cell+cell/2, cy = t.y*cell+cell/2;
       rr(cx-w/2, cy-fs*.8, w, fs*1.6, fs*.6); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = "#e4f21c"; ctx.shadowColor = "#e4f21c"; ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0;
       ctx.fillStyle = "#141414"; ctx.fillText(t.w, cx, cy+1); });
-    ghosts.forEach(g=>{ const [x,y] = lerp(g, gStep(), now), s = cell*1.05;
-      ctx.globalAlpha = scared > 0 ? (scared < 1500 && Math.floor(now/150)%2 ? .9 : .45) : 1;
-      if(g.img.complete && g.img.naturalWidth) ctx.drawImage(g.img, x-s/2, y-s/2, s, s); else { ctx.beginPath(); ctx.arc(x,y,s/2.4,0,7); ctx.fillStyle="#ff9d2e"; ctx.fill(); }
-      if(scared > 0){ ctx.globalAlpha = 1; ctx.strokeStyle = "#33d4f2"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x,y,s/2,0,7); ctx.stroke(); }
-      ctx.globalAlpha = 1; });
-    const [fx, fy] = lerp(fr, fStep(), now), fsz = cell*1.2;
-    ctx.save(); ctx.translate(fx, fy); if(fr.dir[0] < 0) ctx.scale(-1, 1);
-    ctx.shadowColor = "#ff2fa0"; ctx.shadowBlur = 14;
-    if(fimg.complete && fimg.naturalWidth) ctx.drawImage(fimg, -fsz/2, -fsz/2, fsz, fsz); else { ctx.beginPath(); ctx.arc(0,0,fsz/2.4,0,7); ctx.fillStyle="#ff2f5a"; ctx.fill(); }
+    ghosts.forEach((g,i)=>{ const [x,y] = lerp(g, gStep(), now), s = cell*1.15, bob = Math.sin(now/220 + i)*cell*.05;
+      const img = scared > 0 && !(scared < 1500 && Math.floor(now/150)%2) ? SCARED : g.img[Math.floor(now/400 + i)%2];
+      ctx.save(); ctx.translate(x, y + bob); if(scared <= 0 && g.dir[0] < 0) ctx.scale(-1, 1);
+      if(ok(img)) ctx.drawImage(img, -s/2, -s/2, s, s); else { ctx.beginPath(); ctx.arc(0,0,s/2.4,0,7); ctx.fillStyle="#ff9d2e"; ctx.fill(); }
+      ctx.restore(); });
+    const [fx, fy] = lerp(fr, fStep(), now), fsz = cell*1.25, moving = running && !paused && (fr.dir[0] || fr.dir[1]);
+    const fimg = now < hitUntil ? FS.hit : (moving && Math.floor(now/140)%2 ? FS.o : (scared > 0 ? FS.power : FS.a));
+    ctx.save(); ctx.translate(fx, fy); if(fr.dir[0] < 0 && now >= hitUntil) ctx.scale(-1, 1);
+    ctx.shadowColor = scared > 0 ? "#e4f21c" : "#ff2fa0"; ctx.shadowBlur = scared > 0 ? 22 : 12;
+    if(ok(fimg)) ctx.drawImage(fimg, -fsz/2, -fsz/2, fsz, fsz); else { ctx.beginPath(); ctx.arc(0,0,fsz/2.4,0,7); ctx.fillStyle="#ff2f5a"; ctx.fill(); }
     ctx.restore();
   }
-  function frame(now){ if(!document.body.contains(cv)) return stop(); draw(now); if(!over) requestAnimationFrame(frame); }
+  function frame(now){ if(!document.body.contains(cv)) return stop(); draw(now); requestAnimationFrame(frame); }
   function turn(d){ const m = D[d]; if(!m || over) return; fr.next = m; if(!fr.dir[0] && !fr.dir[1] && !wall(fr.x+m[0], fr.y+m[1])) fr.dir = m;
     if(paused){ paused = false; running = true; last = performance.now(); document.getElementById("smsg").style.display = "none"; } }
   const KEYS = {ArrowUp:"u", ArrowDown:"d", ArrowLeft:"l", ArrowRight:"r", w:"u", s:"d", a:"l", d:"r", W:"u", S:"d", A:"l", D:"r"};
