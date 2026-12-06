@@ -389,12 +389,12 @@ GAMES.read = function(){
 /* ---------- 🕹️ ARCADE: games for using vocabulary with rhythm ---------- */
 const AR = {
   en:{ title:"Arcade", sub:"Play fast with the words you know", unit:"Vocabulary", all:"🎲 Everything", best:"Record",
-       snake:"The snake", pac:"Comecocos", pacSub:"Eat the words in the right order!", pacOrder:"Build the sentence:", pacNot:"Not yet! Which word comes first?", pacHow:"Arrow keys / WASD · swipe on a phone · ghosts are the other fruits", lad:"Word ladder", ladSub:"Change one letter at a time!", lv3:"3 letters", lv4:"4 letters", lvPro:"🕶️ PRO · 5 letters", ladGo:"Change ONE letter. New word:", ladOne:"Change only one letter!", ladLen:n=>`It needs ${n} letters`, ladNo:"Not that one: look at the clue", ladHint:"💡 Which letter?", ladDone:"Ladder complete!", ladNext:"Next ladder →", proGo:"Reach the last word changing one letter each step. Any real Spanish word counts.", proUnk:"I don't know that word", proPar:"Best known route", proSteps:"Your steps", proUndo:"↩︎ Undo", proShow:"👀 Show a route", proNew:"🔀 Another one", proWin:n=>`Done in ${n} steps!`, proPerfect:"Perfect: the shortest route!", check:"Check", rain:"Word rain", rainSub:"Write the word before it lands!", rainPh:"Write in Spanish…", rainHint:"Accents are a bonus: without them it still counts", rainAcc:"Watch the accent:", fishTip:"Type «pez» to catch the fish 🐟", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
+       snake:"The snake", pac:"Comecocos", pacSub:"Eat the words in the right order!", pacOrder:"Build the sentence:", pacNot:"Not yet! Which word comes first?", pacHow:"Arrow keys / WASD · swipe on a phone · bonuses: ⚡ faster · 🍒 +1 life · ⭐ ghost shield for 8 s", lad:"Word ladder", ladSub:"Change one letter at a time!", lv3:"3 letters", lv4:"4 letters", lvPro:"🕶️ PRO · 5 letters", ladGo:"Change ONE letter. New word:", ladOne:"Change only one letter!", ladLen:n=>`It needs ${n} letters`, ladNo:"Not that one: look at the clue", ladHint:"💡 Which letter?", ladDone:"Ladder complete!", ladNext:"Next ladder →", proGo:"Reach the last word changing one letter each step. Any real Spanish word counts.", proUnk:"I don't know that word", proPar:"Best known route", proSteps:"Your steps", proUndo:"↩︎ Undo", proShow:"👀 Show a route", proNew:"🔀 Another one", proWin:n=>`Done in ${n} steps!`, proPerfect:"Perfect: the shortest route!", check:"Check", rain:"Word rain", rainSub:"Write the word before it lands!", rainPh:"Write in Spanish…", rainHint:"Accents are a bonus: without them it still counts", rainAcc:"Watch the accent:", fishTip:"Type «pez» to catch the fish 🐟", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
        start:"Press an arrow key (or swipe) to start", lives:"Lives", eat:"Find and eat:",
        wrongW:"Oops! The right one:", howTo:"Arrow keys / WASD · swipe on a phone", fish:"A fish! Eat it for bonus points",
        newBest:"New record!", by:"Snake inspired by Ben's sticker", learnFirst:"Tip: learn the words in the units first, then play here." },
   sv:{ title:"Arcade", sub:"Spela snabbt med orden du kan", unit:"Ordförråd", all:"🎲 Allt", best:"Rekord",
-       snake:"Ormen", pac:"Comecocos", pacSub:"Ät orden i rätt ordning!", pacOrder:"Bygg meningen:", pacNot:"Inte än! Vilket ord kommer först?", pacHow:"Piltangenter / WASD · svep på mobilen · spökena är de andra frukterna", lad:"Ordstegen", ladSub:"Byt en bokstav i taget!", lv3:"3 bokstäver", lv4:"4 bokstäver", lvPro:"🕶️ PRO · 5 bokstäver", ladGo:"Byt EN bokstav. Nytt ord:", ladOne:"Byt bara en bokstav!", ladLen:n=>`Det behövs ${n} bokstäver`, ladNo:"Inte det: titta på ledtråden", ladHint:"💡 Vilken bokstav?", ladDone:"Stegen klar!", ladNext:"Nästa stege →", proGo:"Ta dig till sista ordet genom att byta en bokstav i varje steg. Alla riktiga spanska ord räknas.", proUnk:"Det ordet känner jag inte till", proPar:"Kortaste kända väg", proSteps:"Dina steg", proUndo:"↩︎ Ångra", proShow:"👀 Visa en väg", proNew:"🔀 En till", proWin:n=>`Klart på ${n} steg!`, proPerfect:"Perfekt: kortaste vägen!", check:"Kolla", rain:"Ordregnet", rainSub:"Skriv ordet innan det landar!", rainPh:"Skriv på spanska…", rainHint:"Accenter är bonus: utan dem räknas det ändå", rainAcc:"Tänk på accenten:", fishTip:"Skriv «pez» för att fånga fisken 🐟", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
+       snake:"Ormen", pac:"Comecocos", pacSub:"Ät orden i rätt ordning!", pacOrder:"Bygg meningen:", pacNot:"Inte än! Vilket ord kommer först?", pacHow:"Piltangenter / WASD · svep på mobilen · bonusar: ⚡ snabbare · 🍒 +1 liv · ⭐ skydd mot spökena i 8 s", lad:"Ordstegen", ladSub:"Byt en bokstav i taget!", lv3:"3 bokstäver", lv4:"4 bokstäver", lvPro:"🕶️ PRO · 5 bokstäver", ladGo:"Byt EN bokstav. Nytt ord:", ladOne:"Byt bara en bokstav!", ladLen:n=>`Det behövs ${n} bokstäver`, ladNo:"Inte det: titta på ledtråden", ladHint:"💡 Vilken bokstav?", ladDone:"Stegen klar!", ladNext:"Nästa stege →", proGo:"Ta dig till sista ordet genom att byta en bokstav i varje steg. Alla riktiga spanska ord räknas.", proUnk:"Det ordet känner jag inte till", proPar:"Kortaste kända väg", proSteps:"Dina steg", proUndo:"↩︎ Ångra", proShow:"👀 Visa en väg", proNew:"🔀 En till", proWin:n=>`Klart på ${n} steg!`, proPerfect:"Perfekt: kortaste vägen!", check:"Kolla", rain:"Ordregnet", rainSub:"Skriv ordet innan det landar!", rainPh:"Skriv på spanska…", rainHint:"Accenter är bonus: utan dem räknas det ändå", rainAcc:"Tänk på accenten:", fishTip:"Skriv «pez» för att fånga fisken 🐟", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
        start:"Tryck på en piltangent (eller svep) för att börja", lives:"Liv", eat:"Hitta och ät:",
        wrongW:"Hoppsan! Rätt svar:", howTo:"Piltangenter / WASD · svep på mobilen", fish:"En fisk! Ät den för bonuspoäng",
        newBest:"Nytt rekord!", by:"Ormen är inspirerad av Bens klistermärke", learnFirst:"Tips: lär dig orden i temana först, spela sedan här." }
@@ -852,6 +852,8 @@ function comecocos(){ document.body.classList.add("arc");
   const spr = n => { const i = new Image(); i.src = `${IMG}arcade/pac/${n}.webp`; return i; };
   const ghostImgs = shuffle(FR.slice()).slice(0, 3).map(n=>[spr(n+"_a"), spr(n+"_b")]);
   const FS = {a:spr("fresca_a"), o:spr("fresca_o"), hit:spr("hit"), power:spr("power")}, SCARED = spr("scared");
+  const BON = {bolt:spr("bolt"), cherry:spr("cherry"), star:spr("star")};
+  let bonus = null, bonusClock = 0, turbo = 0, shield = 0, toast = null;
   const ok = i => i.complete && i.naturalWidth; let hitUntil = 0;
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
@@ -888,7 +890,7 @@ function comecocos(){ document.body.classList.add("arc");
     const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
   function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
   function hold(ms){ running = false; setTimeout(()=>{ if(!over){ running = true; last = performance.now(); } }, ms); }
-  const fStep = () => 190, gStep = () => scared > 0 ? 420 : Math.max(240, 330 - done*15);
+  const fStep = () => turbo > 0 ? 120 : 190, gStep = () => scared > 0 ? 420 : Math.max(240, 330 - done*15);
   function moveFresca(){
     fr.px = fr.x; fr.py = fr.y;
     if(!wall(fr.x+fr.next[0], fr.y+fr.next[1])) fr.dir = fr.next;
@@ -898,6 +900,11 @@ function comecocos(){ document.body.classList.add("arc");
     if(pellets.delete(k)) pts += 1;
     if(fish && fish.x===fr.x && fish.y===fr.y){ fish = null; pts += 5; say("¡Chao pescao!"); hud();
       msg(`<img src="${IMG}concurso/chaopescao.webp" alt="¡Chao pescao!" style="width:min(220px,55%)"><b style="font-size:26px">+5</b>`, 1300); hold(1300); }
+    if(bonus && bonus.x===fr.x && bonus.y===fr.y){ const b = bonus.type; bonus = null; pts += 5;
+      if(b === "bolt"){ turbo = 8000; toast = {t:"⚡ ¡Turbo!", until:performance.now()+1400}; }
+      if(b === "star"){ shield = 8000; toast = {t:"⭐ ¡Escudo!", until:performance.now()+1400}; }
+      if(b === "cherry"){ if(lives < 3){ lives++; toast = {t:"🍒 +1 ❤️", until:performance.now()+1400}; } else { pts += 10; toast = {t:"🍒 +10", until:performance.now()+1400}; } }
+      hud(); }
     const t = toks.find(t=>t.x===fr.x && t.y===fr.y);
     if(t){
       if(t.w === want[idx]){ toks = toks.filter(o=>o!==t); idx++; pts += 5; slots(); hud();
@@ -906,7 +913,7 @@ function comecocos(){ document.body.classList.add("arc");
           msg(`<b>${esc(sent[0].replace(/ ([.,?!])/g,"$1"))}</b><span style="font-size:40px">${sent[1]}</span>`, 1700); hold(1700);
           if(done >= ROUND) return end();
           setTimeout(()=>{ if(!over){ newSentence(); if(done >= 2 && Math.random() < .5){ const c = shuffle(open.filter(([x,y])=>M[y][x]==="." && !toks.some(o=>o.x===x&&o.y===y)))[0]; fish = {x:c[0], y:c[1], ttl:60}; } } }, 900); }
-      } else { clean = false; pts = Math.max(0, pts-2); slots(true); hud(); const m = document.getElementById("smsg"); msg(AR.pacNot, 1000); }
+      } else { clean = false; pts = Math.max(0, pts-2); slots(true); hud(); toast = {t:"✗ ¡Todavía no!", until:performance.now()+1300, bad:true}; }
     }
   }
   function moveGhost(g){
@@ -924,6 +931,7 @@ function comecocos(){ document.body.classList.add("arc");
     for(const g of ghosts){
       const hit = (g.x===fr.x && g.y===fr.y) || (g.x===fr.px && g.y===fr.py && g.px===fr.x && g.py===fr.y);
       if(!hit) continue;
+      if(scared <= 0 && shield > 0) continue;
       if(scared > 0){ pts += 20; hud(); const h = HOUSE[1] || HOUSE[0]; g.x = g.px = h[0]; g.y = g.py = h[1]; g.wait = 10; continue; }
       lives--; hud(); cv.classList.add("shake"); setTimeout(()=>cv.classList.remove("shake"), 400);
       if(lives <= 0){ hitUntil = performance.now() + 5000; return end(); }
@@ -935,7 +943,11 @@ function comecocos(){ document.body.classList.add("arc");
     clearTimeout(timer); if(over) return; if(!document.body.contains(cv)) return stop();
     const now = performance.now(), dt = Math.min(100, now - (last || now)); last = now;
     if(running && !paused){
-      if(scared > 0) scared -= dt;
+      if(scared > 0) scared -= dt; if(turbo > 0) turbo -= dt; if(shield > 0) shield -= dt;
+      if(bonus && (bonus.ttl -= dt) <= 0) bonus = null;
+      if(!bonus && (bonusClock += dt) > (location.search.includes("aj-test") ? 3000 : 13000)){ bonusClock = 0;
+        const types = lives < 3 ? ["cherry","bolt","star"] : ["bolt","star"], c = shuffle(open.filter(([x,y])=>M[y][x]==="." && Math.abs(x-fr.x)+Math.abs(y-fr.y) > 4 && !toks.some(o=>o.x===x&&o.y===y)))[0];
+        if(c) bonus = {type: types[Math.floor(Math.random()*types.length)], x:c[0], y:c[1], ttl:10000}; }
       if(fish && --fish.ttl <= 0) fish = null;
       acc.f += dt; acc.g += dt;
       if(acc.f >= fStep()){ acc.f = 0; fr.t0 = now; moveFresca(); collide(); }
@@ -952,6 +964,8 @@ function comecocos(){ document.body.classList.add("arc");
     ctx.shadowBlur = 0;
     ctx.fillStyle = "#ffe81c"; ctx.strokeStyle = "#141414"; ctx.lineWidth = 1.5; pellets.forEach(k=>{ const [x,y] = k.split(",").map(Number); ctx.beginPath(); ctx.arc(x*cell+cell/2, y*cell+cell/2, Math.max(2.5, cell*.1), 0, 7); ctx.fill(); ctx.stroke(); });
     if(fish){ ctx.font = `${Math.round(cell*.8)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🐟", fish.x*cell+cell/2, fish.y*cell+cell/2 + Math.sin(now/180)*2); }
+    if(bonus && !(bonus.ttl < 2500 && Math.floor(now/180)%2)){ const s = cell*(1 + Math.sin(now/200)*.08), img = BON[bonus.type];
+      if(ok(img)) ctx.drawImage(img, bonus.x*cell+cell/2-s/2, bonus.y*cell+cell/2-s/2, s, s); }
     const fs = Math.max(11, Math.round(cell*.5));
     ctx.font = `900 ${fs}px Nunito, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     toks.forEach(t=>{ const w = ctx.measureText(t.w).width + 12, cx = t.x*cell+cell/2, cy = t.y*cell+cell/2;
@@ -963,11 +977,15 @@ function comecocos(){ document.body.classList.add("arc");
       if(ok(img)) ctx.drawImage(img, -s/2, -s/2, s, s); else { ctx.beginPath(); ctx.arc(0,0,s/2.4,0,7); ctx.fillStyle="#ff9d2e"; ctx.fill(); }
       ctx.restore(); });
     const [fx, fy] = lerp(fr, fStep(), now), fsz = cell*1.25, moving = running && !paused && (fr.dir[0] || fr.dir[1]);
-    const fimg = now < hitUntil ? FS.hit : (moving && Math.floor(now/140)%2 ? FS.o : (scared > 0 ? FS.power : FS.a));
+    const fimg = now < hitUntil ? FS.hit : (moving && Math.floor(now/(turbo > 0 ? 90 : 140))%2 ? FS.o : (scared > 0 || shield > 0 ? FS.power : FS.a));
     ctx.save(); ctx.translate(fx, fy); if(fr.dir[0] < 0 && now >= hitUntil) ctx.scale(-1, 1);
-    ctx.shadowColor = scared > 0 ? "#e4f21c" : "#ff2fa0"; ctx.shadowBlur = scared > 0 ? 22 : 12;
+    ctx.shadowColor = shield > 0 ? "#ff2fa0" : turbo > 0 ? "#33d4f2" : scared > 0 ? "#e4f21c" : "#ff2fa0"; ctx.shadowBlur = shield > 0 || turbo > 0 || scared > 0 ? 24 : 12;
+    if(shield > 0 && !(shield < 1500 && Math.floor(now/150)%2)){ ctx.strokeStyle = "#ff2fa0"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, fsz*.58, 0, 7); ctx.stroke(); }
     if(ok(fimg)) ctx.drawImage(fimg, -fsz/2, -fsz/2, fsz, fsz); else { ctx.beginPath(); ctx.arc(0,0,fsz/2.4,0,7); ctx.fillStyle="#ff2f5a"; ctx.fill(); }
     ctx.restore();
+    if(toast && now < toast.until){ const a = Math.min(1, (toast.until - now)/400); ctx.globalAlpha = a; ctx.font = `900 ${Math.round(cell*.9)}px Nunito, system-ui, sans-serif`;
+      const tw = ctx.measureText(toast.t).width, tx = Math.max(tw/2+4, Math.min(C*cell - tw/2 - 4, fx)), ty = Math.max(cell*.6, fy - cell*(1.1 + (1-a)*.6));
+      ctx.lineWidth = 6; ctx.strokeStyle = "#141414"; ctx.strokeText(toast.t, tx, ty); ctx.fillStyle = toast.bad ? "#ff6b6b" : "#e4f21c"; ctx.fillText(toast.t, tx, ty); ctx.globalAlpha = 1; }
   }
   function frame(now){ if(!document.body.contains(cv)) return stop(); draw(now); requestAnimationFrame(frame); }
   function turn(d){ const m = D[d]; if(!m || over) return; fr.next = m; if(!fr.dir[0] && !fr.dir[1] && !wall(fr.x+m[0], fr.y+m[1])) fr.dir = m;
@@ -989,7 +1007,7 @@ function comecocos(){ document.body.classList.add("arc");
     setTimeout(()=>finish(comecocos, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.pac}`), 1500);
   }
   document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
-  if(location.search.includes("aj-test")) window.__pac = ()=>({fr:[fr.x,fr.y], dir:fr.dir, toks:toks.map(t=>[t.w,t.x,t.y]), want:want[idx], ghosts:ghosts.map(g=>[g.x,g.y]), scared, over, running, paused, M, done, lives});
+  if(location.search.includes("aj-test")) window.__pac = ()=>({bonus, turbo, shield, fr:[fr.x,fr.y], dir:fr.dir, toks:toks.map(t=>[t.w,t.x,t.y]), want:want[idx], ghosts:ghosts.map(g=>[g.x,g.y]), scared, over, running, paused, M, done, lives});
   resetPos(); newSentence(); hud(); tick(); requestAnimationFrame(frame);
 }
 
