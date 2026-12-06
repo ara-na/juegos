@@ -30,3 +30,6 @@ body.fr{font-family:var(--font-body)}
 @media (max-width:559px){ .fr .rooms{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr .room{padding:var(--sp-3)} .fr .room .fr-card__ico,.fr .room .fr-card__ico img{height:54px} .fr .room .fr-card__title{font-size:18px} .fr-story .fresca{width:72px} .fr .chests{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr .lock input{width:48px;height:60px;font-size:32px} }
 .fr .stage.end img.door{display:block;margin:var(--sp-2) auto 0;animation:none}
 .fr .stage.end{overflow:visible;padding-top:var(--sp-5)}
+.fr .chest .chestimg{width:96px;height:96px;object-fit:contain}
+.fr .chest.solved .chestimg{width:72px;height:72px}
+@media (max-width:559px){ .fr .chest .chestimg{width:72px;height:72px} }

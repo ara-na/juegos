@@ -36,6 +36,8 @@
   .day{border-top:3px dashed var(--ink);margin-top:14px;padding-top:10px}
   .chk{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:3px 10px;font-weight:900;font-size:14px;margin-top:6px}
   .chk.on{background:var(--green);color:#fff}
+  .topic.cat{display:inline-flex;align-items:center;gap:6px}
+  .catico{width:34px;height:34px;margin:-6px 0 -6px -8px}
   #print{display:none}
   @media print{
     body{background:#fff!important} .wrap{display:none!important} #print{display:block;font-family:'Nunito',sans-serif;color:#000}
@@ -76,6 +78,8 @@ const today=()=>new Date().toISOString().slice(0,10);
 const V=id=>VIDEOS.find(v=>v.id===id);
 const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 let picks=null, cat=null;
+const CATIMG={animals:"naturaleza",animales:"naturaleza",film:"cine",minds:"mente",science:"ciencia",math:"acertijos",fun:"risa",canciones:"musica"};
+const catLabel=(k,n)=>CATIMG[k]?`<img class="catico" src="../img/fresca/videos/${CATIMG[k]}.webp" alt="">${esc(n.replace(/^\S+\s/,""))}`:esc(n);
 const BACKICO='<img class="ui" src="../img/fresca/ui/volver.webp" alt="">';
 const BACK=()=>FR?`<div class="fr-top"><a class="fr-btn fr-btn--back" href="#" id="back">${BACKICO} Videos</a></div>`:`<a class="home" href="#" id="back">⬅ Videos</a>`;
 
@@ -100,7 +104,7 @@ function home(){
     <div class="vgrid">${picks.map(id=>card(V(id))).join("")}</div>
     <div class="opts" style="justify-content:flex-start;margin-top:12px"><button class="next" id="other" style="background:var(--cyan)">🔀 Other 3 / Tre andra</button></div></div>
   <div class="panel"><p class="label">📚 All videos <span class="sv">Alla videor</span></p>
-    <div class="cats">${Object.entries(CATS).filter(([k])=>LIVE().some(v=>v.cat===k)).map(([k,n])=>`<button class="topic ${k===cat?"on":""}" data-c="${k}">${n}</button>`).join("")}</div>
+    <div class="cats">${Object.entries(CATS).filter(([k])=>LIVE().some(v=>v.cat===k)).map(([k,n])=>`<button class="topic cat ${k===cat?"on":""}" data-c="${k}">${catLabel(k,n)}</button>`).join("")}</div>
     ${cat?`<div class="vgrid">${LIVE().filter(v=>v.cat===cat).map(card).join("")}</div>`:`<p class="note">Choose a group. / Välj en grupp.</p>`}</div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
     <button class="act" id="rec" style="background:var(--pink)"><span class="ico">🙋</span><span>Recommend me a video<span class="sv">Tipsa mig om en video</span></span></button>

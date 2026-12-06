@@ -261,7 +261,7 @@ function roomView(){
     <h1 class="fr-rotulo fr-rotulo--unit">${R.title}</h1><p class="fr-header__sub">${R.lvl} · ${R.sub[L]}</p></div></div>
   <div class="fresca-row fr-story"><img class="fresca" src="${IMG}fresca/personajes/fresca_piensa.webp" alt="Fresca"><div class="fr-bubble bubble">${R.secret?T.secretStory+"<br>":""}${T.roomIntro}</div></div>
   <div class="chests">${R.puzzles.map((p,k)=>`<button class="chest ${S.solved[k]?"solved":""}" data-k="${k}">
-     ${S.solved[k]?`<span class="digit">${S.digits[k]}</span>`:`<span class="big">🧰</span>`}<b>${k+1}. ${T.names[p]}</b></button>`).join("")}</div>
+     ${S.solved[k]?`<img class="chestimg" src="${IMG}fresca/escape/cofre_abierto.webp" alt=""><span class="digit">${S.digits[k]}</span>`:`<img class="chestimg" src="${IMG}fresca/escape/cofre.webp" alt="">`}<b>${k+1}. ${T.names[p]}</b></button>`).join("")}</div>
   <div class="fr-panel" style="margin-top:var(--sp-5)"><h2 class="fr-h2">${T.lock.replace(/^\S+\s/,"")}</h2>
    <div class="lock">${R.puzzles.map((p,k)=>`<div><input inputmode="numeric" maxlength="1" data-k="${k}" aria-label="${T.position} ${k+1}"><div class="pos">${T.position} ${k+1}</div></div>`).join("")}
    <button class="open" id="open">${T.open}</button></div><div class="feedback" id="fb"></div></div>`;
