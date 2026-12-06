@@ -9,14 +9,13 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 | Dibujos del vocabulario | 238 emojis | ⚠️ decidido: se mantienen; encargo único más adelante |
 
 ## B2. Recibidos, pendientes de integrar
-| `img/fresca/arcade/bloques/` | Piezas de Bloques (cuadrado, L, T, barra), versión sin destellos. Para el juego Bloques (pendiente). |
 | `img/fresca/ui/nube.webp` | Nube sonriente (llegó en lugar de la cabeza de Fresca). Sin uso por ahora. |
 
 ## B. Recursos DEFINITIVOS ya integrados ✅
 | Carpeta | Contenido |
 |---|---|
 | `img/fresca/recompensas/` | Marco de las tarjetas legendarias (personaje en la ventana, nombre en la cartela); medalla dorada de tema (`medalla_oro`, la web escribe el nombre en la cinta), 6 doradas legendarias, insignia PRO |
-| `img/fresca/arcade/` | Pez sorpresa, topo (asoma / sorpresa / golpe), serpiente (cabeza / cuerpo / cola), gota y nube de la lluvia |
+| `img/fresca/arcade/` | Piezas de Bloques (barra = bloque que cae, cuadrado = caja de cada artículo; L y T sin uso), pez sorpresa, topo (asoma / sorpresa / golpe), serpiente (cabeza / cuerpo / cola), gota y nube de la lluvia |
 | `img/fresca/ui/` | Cabeza de Fresca (icono de pestaña en las páginas generales e icono de pantalla de inicio en todas: `icono_32/180/512.png`, `/favicon.ico`); estrella, corazón, corazón vacío, trofeo, sonido (megáfono), candado, álbum |
 | `img/fresca/logros/` | **Medallas de logros** (6/12/2026): 13 medallas (primera, perfecto, cien, deletreo, detective, poliglota, racha, llave, oro, explorador, coleccionista, sinrendirse, music). Compartidas por los grupos y Studion. |
 | `img/fresca/album/` | **Pegatinas normales del álbum**: 67 en 10 secciones (7·6·6·6·7·8·6·7·6·8). Base: segunda hoja de Ara; de la primera hoja: Durián, emoji de dormir, matasuegras, regalo, sandía, dónut, bola de discoteca, gafas de natación, caca y gato. Sin repetidas. Se usan en los grupos y en Studion. |

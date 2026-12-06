@@ -224,7 +224,7 @@ function home(){ document.body.classList.remove("arc");
   <div class="panel"><p class="label">${S.chooseUnit}</p>
     <div class="units">${units.map(id=>{const u=window.UNITS[id]; return `<button class="unitcard ${id===G.current?'now':''}" data-u="${id}">${id===G.current?`<i class="badge">${S.now}</i>`:""}<span class="ico">${u.icon}${state.gold[id]?` <i class="goldmini">🥇</i>`:""}</span>${G.labels&&G.labels[id]?`<i class="kap">${esc(G.labels[id])}</i>`:""}<b>${esc(u.title)}</b><span>${esc(tr(u.sub))}</span></button>`;}).join("")}</div>
   </div>
-  <a class="unitcard arcadecard" href="#arcade"><span class="ico">🕹️</span><b>Arcade</b><span>${L==="sv"?"Snabba spel med ordförrådet · 🐍 Ormen · 🔨 Mullvadsjakten · 🌧️ Ordregnet · 🪜 Ordstegen · 🍓 Comecocos":"Fast games with the vocabulary · 🐍 The snake · 🔨 Whack-a-mole · 🌧️ Word rain · 🪜 Word ladder · 🍓 Comecocos"}</span><i class="badge">NEW</i></a>
+  <a class="unitcard arcadecard" href="#arcade"><span class="ico">🕹️</span><b>Arcade</b><span>${L==="sv"?"Snabba spel med ordförrådet · 🐍 Ormen · 🔨 Mullvadsjakten · 🌧️ Ordregnet · 🪜 Ordstegen · 🍓 Comecocos · 🧱 Bloques":"Fast games with the vocabulary · 🐍 The snake · 🔨 Whack-a-mole · 🌧️ Word rain · 🪜 Word ladder · 🍓 Comecocos"}</span><i class="badge">NEW</i></a>
   <a class="unitcard" href="../verbos/?lang=${L}" style="background:var(--purple);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🔐</span><b>¡Escapa de los verbos!</b><span style="color:#fff">${S.escape}</span></a>
   <a class="unitcard" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}" style="background:var(--pink);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🎬</span><b>Mira y piensa</b><span style="color:#fff">${L==="sv"?"Korta videor på spanska med frågor":"Short videos in Spanish with questions"}</span></a>
   ${albumSummary()}
@@ -432,12 +432,12 @@ GAMES.read = function(){
 /* ---------- 🕹️ ARCADE: games for using vocabulary with rhythm ---------- */
 const AR = {
   en:{ title:"Arcade", sub:"Play fast with the words you know", unit:"Vocabulary", all:"🎲 Everything", best:"Record",
-       snake:"The snake", pac:"Comecocos", pacSub:"Eat the words in the right order!", pacOrder:"Build the sentence:", pacNot:"Not yet! Which word comes first?", pacHow:"Arrow keys / WASD · swipe on a phone · bonuses: ⚡ faster · 🍒 +1 life · ⭐ ghost shield for 8 s", lad:"Word ladder", ladSub:"Change one letter at a time!", lv3:"3 letters", lv4:"4 letters", lvPro:"🕶️ PRO · 5 letters", ladGo:"Change ONE letter. New word:", ladOne:"Change only one letter!", ladLen:n=>`It needs ${n} letters`, ladNo:"Not that one: look at the clue", ladHint:"💡 Which letter?", ladDone:"Ladder complete!", ladNext:"Next ladder →", proGo:"Reach the last word changing one letter each step. Any real Spanish word counts.", proUnk:"I don't know that word", proPar:"Best known route", proSteps:"Your steps", proUndo:"↩︎ Undo", proShow:"👀 Show a route", proNew:"🔀 Another one", proWin:n=>`Done in ${n} steps!`, proPerfect:"Perfect: the shortest route!", check:"Check", rain:"Word rain", rainSub:"Write the word before it lands!", rainPh:"Write in Spanish…", rainHint:"Accents are a bonus: without them it still counts", rainAcc:"Watch the accent:", fishTip:"Type «pez» to catch the fish 🐟", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
+       snake:"The snake", blq:"Blocks", blqSub:"el, la, los or las? Drop each word in its box!", blqHow:"← → move · ↓ faster · space = drop · on a phone: tap a column", blqWrong:"Oops! It is", blqFew:"This topic has few nouns, so we use all your vocabulary.", pac:"Comecocos", pacSub:"Eat the words in the right order!", pacOrder:"Build the sentence:", pacNot:"Not yet! Which word comes first?", pacHow:"Arrow keys / WASD · swipe on a phone · bonuses: ⚡ faster · 🍒 +1 life · ⭐ ghost shield for 8 s", lad:"Word ladder", ladSub:"Change one letter at a time!", lv3:"3 letters", lv4:"4 letters", lvPro:"🕶️ PRO · 5 letters", ladGo:"Change ONE letter. New word:", ladOne:"Change only one letter!", ladLen:n=>`It needs ${n} letters`, ladNo:"Not that one: look at the clue", ladHint:"💡 Which letter?", ladDone:"Ladder complete!", ladNext:"Next ladder →", proGo:"Reach the last word changing one letter each step. Any real Spanish word counts.", proUnk:"I don't know that word", proPar:"Best known route", proSteps:"Your steps", proUndo:"↩︎ Undo", proShow:"👀 Show a route", proNew:"🔀 Another one", proWin:n=>`Done in ${n} steps!`, proPerfect:"Perfect: the shortest route!", check:"Check", rain:"Word rain", rainSub:"Write the word before it lands!", rainPh:"Write in Spanish…", rainHint:"Accents are a bonus: without them it still counts", rainAcc:"Watch the accent:", fishTip:"Type «pez» to catch the fish 🐟", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
        start:"Press an arrow key (or swipe) to start", lives:"Lives", eat:"Find and eat:",
        wrongW:"Oops! The right one:", howTo:"Arrow keys / WASD · swipe on a phone", fish:"A fish! Eat it for bonus points",
        newBest:"New record!", by:"Snake inspired by Ben's sticker", learnFirst:"Tip: learn the words in the units first, then play here." },
   sv:{ title:"Arcade", sub:"Spela snabbt med orden du kan", unit:"Ordförråd", all:"🎲 Allt", best:"Rekord",
-       snake:"Ormen", pac:"Comecocos", pacSub:"Ät orden i rätt ordning!", pacOrder:"Bygg meningen:", pacNot:"Inte än! Vilket ord kommer först?", pacHow:"Piltangenter / WASD · svep på mobilen · bonusar: ⚡ snabbare · 🍒 +1 liv · ⭐ skydd mot spökena i 8 s", lad:"Ordstegen", ladSub:"Byt en bokstav i taget!", lv3:"3 bokstäver", lv4:"4 bokstäver", lvPro:"🕶️ PRO · 5 bokstäver", ladGo:"Byt EN bokstav. Nytt ord:", ladOne:"Byt bara en bokstav!", ladLen:n=>`Det behövs ${n} bokstäver`, ladNo:"Inte det: titta på ledtråden", ladHint:"💡 Vilken bokstav?", ladDone:"Stegen klar!", ladNext:"Nästa stege →", proGo:"Ta dig till sista ordet genom att byta en bokstav i varje steg. Alla riktiga spanska ord räknas.", proUnk:"Det ordet känner jag inte till", proPar:"Kortaste kända väg", proSteps:"Dina steg", proUndo:"↩︎ Ångra", proShow:"👀 Visa en väg", proNew:"🔀 En till", proWin:n=>`Klart på ${n} steg!`, proPerfect:"Perfekt: kortaste vägen!", check:"Kolla", rain:"Ordregnet", rainSub:"Skriv ordet innan det landar!", rainPh:"Skriv på spanska…", rainHint:"Accenter är bonus: utan dem räknas det ändå", rainAcc:"Tänk på accenten:", fishTip:"Skriv «pez» för att fånga fisken 🐟", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
+       snake:"Ormen", blq:"Blocken", blqSub:"el, la, los eller las? Släpp varje ord i rätt låda!", blqHow:"← → flytta · ↓ snabbare · mellanslag = släpp · på mobilen: tryck på en kolumn", blqWrong:"Hoppsan! Det heter", blqFew:"Temat har få substantiv, så vi använder allt ditt ordförråd.", pac:"Comecocos", pacSub:"Ät orden i rätt ordning!", pacOrder:"Bygg meningen:", pacNot:"Inte än! Vilket ord kommer först?", pacHow:"Piltangenter / WASD · svep på mobilen · bonusar: ⚡ snabbare · 🍒 +1 liv · ⭐ skydd mot spökena i 8 s", lad:"Ordstegen", ladSub:"Byt en bokstav i taget!", lv3:"3 bokstäver", lv4:"4 bokstäver", lvPro:"🕶️ PRO · 5 bokstäver", ladGo:"Byt EN bokstav. Nytt ord:", ladOne:"Byt bara en bokstav!", ladLen:n=>`Det behövs ${n} bokstäver`, ladNo:"Inte det: titta på ledtråden", ladHint:"💡 Vilken bokstav?", ladDone:"Stegen klar!", ladNext:"Nästa stege →", proGo:"Ta dig till sista ordet genom att byta en bokstav i varje steg. Alla riktiga spanska ord räknas.", proUnk:"Det ordet känner jag inte till", proPar:"Kortaste kända väg", proSteps:"Dina steg", proUndo:"↩︎ Ångra", proShow:"👀 Visa en väg", proNew:"🔀 En till", proWin:n=>`Klart på ${n} steg!`, proPerfect:"Perfekt: kortaste vägen!", check:"Kolla", rain:"Ordregnet", rainSub:"Skriv ordet innan det landar!", rainPh:"Skriv på spanska…", rainHint:"Accenter är bonus: utan dem räknas det ändå", rainAcc:"Tänk på accenten:", fishTip:"Skriv «pez» för att fånga fisken 🐟", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
        start:"Tryck på en piltangent (eller svep) för att börja", lives:"Liv", eat:"Hitta och ät:",
        wrongW:"Hoppsan! Rätt svar:", howTo:"Piltangenter / WASD · svep på mobilen", fish:"En fisk! Ät den för bonuspoäng",
        newBest:"Nytt rekord!", by:"Ormen är inspirerad av Bens klistermärke", learnFirst:"Tips: lär dig orden i temana först, spela sedan här." }
@@ -465,7 +465,7 @@ function arcade(){ document.body.classList.add("arc");
     <button class="arcard" id="goRain"><img class="arlogo" src="${IMG}arcade/rain.webp" alt="${AR.rain}"><span>${AR.rainSub}</span><i>${UI("trophy","🏆")} ${AR.best}: ${state.arc.best.rain||0}</i></button>
     <button class="arcard" id="goPac"><img class="arlogo" src="${IMG}arcade/pac.webp" alt="${AR.pac}"><span>${AR.pacSub}</span><i>${UI("trophy","🏆")} ${AR.best}: ${state.arc.best.pac||0}</i></button>
     <button class="arcard" id="goLad"><img class="arlogo" src="${IMG}arcade/lad.webp" alt="${AR.lad}"><span>${AR.ladSub}</span><i>🕶️ PRO: ${(state.arc.pro||[]).length}</i></button>
-    <div class="arcard soon"><b>🔜</b><span>${AR.soon}</span></div>
+    <button class="arcard" id="goBlq"><img class="arlogo" src="${IMG}arcade/bloques.webp" alt="${AR.blq}"><span>${AR.blqSub}</span><i>${UI("trophy","🏆")} ${AR.best}: ${state.arc.best.blq||0}</i></button>
   </div>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
   app.querySelectorAll("[data-au]").forEach(b=>b.onclick=()=>{ state.arcU=b.dataset.au; state.arcT="*"; save(); arcade(); });
@@ -475,6 +475,7 @@ function arcade(){ document.body.classList.add("arc");
   document.getElementById("goRain").onclick = rain;
   document.getElementById("goPac").onclick = comecocos;
   document.getElementById("goLad").onclick = ()=>escalera();
+  document.getElementById("goBlq").onclick = bloques;
 }
 
 /* 🐍 La serpiente: a Spanish word appears, the snake eats the right picture. */
@@ -1071,6 +1072,82 @@ function comecocos(){ markMode("arc-pac"); curGame = null; document.body.classLi
   document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
   if(location.search.includes("aj-test")) window.__pac = ()=>({bonus, turbo, shield, fr:[fr.x,fr.y], dir:fr.dir, toks:toks.map(t=>[t.w,t.x,t.y,t.k]), want:want[idx], ghosts:ghosts.map(g=>[g.x,g.y]), scared, over, running, paused, M, done, lives});
   resetPos(); newSentence(); hud(); tick(); requestAnimationFrame(frame);
+}
+
+
+/* 🧱 Bloques: cae un sustantivo sin artículo; el alumno lo lleva a la columna el / la / los / las.
+   Acierto: el bloque desaparece. Fallo: se queda apilado y la palabra vuelve más tarde. */
+function bloques(){ document.body.classList.add("arc"); markMode("arc-blq"); curGame = null;
+  const ART = ["el","la","los","las"], RX = /^(el|la|los|las)\s+(.+)$/i;
+  const nouns = list => { const seen = {}; return list.map(it=>{ const m = String(it[0]).match(RX); return m && !seen[it[0]] && (seen[it[0]]=1) ? {art:m[1].toLowerCase(), w:m[2], it} : null; }).filter(Boolean); };
+  let pool = nouns(arcPool()), few = false;
+  if(pool.length < 6){ few = true; pool = nouns(groupUnits().flatMap(id=>Object.values(window.UNITS[id].topics).flatMap(t=>t.items))); }
+  if(pool.length < 4) return arcade();
+  const ROUND = 15, ROWS = 6, PIECE = `${IMG}fresca/arcade/bloques/barra.webp`, HEAD = `${IMG}fresca/arcade/bloques/cuadrado.webp`;
+  app.innerHTML = `
+  <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
+  <div class="snkhud"><div class="snkq"><small>🧱</small><b id="sq"></b><span id="spic" class="blqpic"></span>${canSpeak?`<button class="snksay" id="ssay" aria-label="🔊">${UI("sound","🔊")}</button>`:""}</div>
+    <div class="snkst"><span id="slives"></span><span>${UI("trophy","🏆")} <b id="spts">0</b></span></div></div>
+  ${few?`<p class="note" style="text-align:center">${AR.blqFew}</p>`:""}
+  <div class="blqboard" id="bb"><div class="blqcols">${ART.map((a,i)=>`<div class="blqcol" data-c="${i}"><div class="blqstack"></div><div class="blqhead"><img src="${HEAD}" alt=""><b>${a}</b></div></div>`).join("")}</div>
+    <div class="blqfall" id="bf"><img src="${PIECE}" alt=""><b></b></div>
+    <div class="snkmsg" id="smsg" style="pointer-events:auto;cursor:pointer">▶ ${AR.tapStart}</div></div>
+  <div class="snkpad blqpad"><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div>
+  <p class="note" style="text-align:center">${AR.blqHow}</p>`;
+  const board = document.getElementById("bb"), fall = document.getElementById("bf"), cols = [...app.querySelectorAll(".blqcol")];
+  const stacks = [0,0,0,0];
+  let cur = null, col = 1, y = 0, pts = 0, done = 0, earned = 0, sticker = false, over = false, started = false, fast = false, last = 0, raf = 0, holdUntil = 0, missQ = [], deck = shuffle(pool.slice());
+  const rowH = () => (board.clientHeight - cols[0].querySelector(".blqhead").offsetHeight) / ROWS;
+  const fallMs = () => Math.max(3800, 7500 - done*220);
+  function hud(){ document.getElementById("slives").innerHTML = ""; document.getElementById("spts").textContent = pts;
+    const b = app.querySelector(".bar i"); if(b) b.style.width = Math.round(done/ROUND*100)+"%"; }
+  function msg(html, ms){ const m = document.getElementById("smsg"); m.innerHTML = html; m.style.pointerEvents = "none"; m.style.display = "flex"; if(ms) setTimeout(()=>{ if(!over) m.style.display = "none"; }, ms); }
+  function place(){ fall.style.left = `calc(${col*25}% + 1.5%)`; fall.style.top = y + "px"; }
+  function next(){
+    if(done >= ROUND) return end();
+    cur = missQ.length && missQ[0].due <= done ? missQ.shift().n : (deck.length ? deck.pop() : (deck = shuffle(pool.slice())).pop());
+    col = 1 + Math.floor(Math.random()*2); y = 0; fast = false;
+    fall.querySelector("b").textContent = cur.w; fall.style.display = "block";
+    document.getElementById("sq").textContent = cur.w;
+    document.getElementById("spic").innerHTML = typeof cur.it[1]==="string" ? cur.it[1] : (cur.it[1] && cur.it[1].t ? esc(tr(cur.it[1].t)) : "");
+    say(cur.w); place();
+  }
+  function land(){
+    const ok = ART[col] === cur.art; fall.style.display = "none"; done++;
+    say(cur.art + " " + cur.w);
+    if(ok){ pts += 10; earned++; if(addStar()) sticker = true; cols[col].classList.add("flash"); setTimeout(()=>cols[col].classList.remove("flash"), 400); }
+    else { stacks[col]++; const d = document.createElement("div"); d.className = "blqdead"; d.innerHTML = `<img src="${PIECE}" alt=""><b>${esc(cur.w)}</b>`; cols[col].querySelector(".blqstack").appendChild(d);
+      missQ.push({n:cur, due:done+3}); board.classList.add("shake"); setTimeout(()=>board.classList.remove("shake"), 400);
+      msg(`<small>${AR.blqWrong}</small><b>${esc(cur.art)} ${esc(cur.w)}</b>`, 1500); holdUntil = performance.now() + 1500;
+      if(stacks[col] >= ROWS - 1){ hud(); return end(); } }
+    hud(); cur = null; setTimeout(()=>{ if(!over) next(); }, ok ? 300 : 1500);
+  }
+  function frame(now){
+    if(over || !document.body.contains(board)) return stop();
+    const dt = last ? Math.min(60, now - last) : 0; last = now;
+    if(started && cur && now >= holdUntil){
+      const floor = board.clientHeight - cols[0].querySelector(".blqhead").offsetHeight - stacks[col]*rowH() - fall.offsetHeight;
+      y += dt * (board.clientHeight / fallMs()) * (fast ? 8 : 1);
+      if(y >= floor){ y = floor; place(); land(); } else place();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function move(d){ if(!cur || over) return; if(d==="l" && col>0) col--; if(d==="r" && col<3) col++; if(d==="d") fast = true; place(); }
+  const onKey = e => { if(!document.body.contains(board)) return stop();
+    const k = {ArrowLeft:"l", ArrowRight:"r", ArrowDown:"d", a:"l", d:"r", s:"d", A:"l", D:"r", S:"d", " ":"d"}[e.key]; if(k){ e.preventDefault(); move(k); } };
+  document.addEventListener("keydown", onKey);
+  cols.forEach((c,i)=>c.onpointerdown = e=>{ if(!cur || !started) return; e.preventDefault(); col = i; fast = true; place(); });
+  app.querySelectorAll(".snkpad button").forEach(b=>b.onpointerdown = e=>{ e.preventDefault(); move(b.dataset.d); });
+  function stop(){ over = true; cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey); }
+  function end(){ if(over) return; stop(); fall.style.display = "none";
+    const rec = pts > (state.arc.best.blq || 0); if(rec && state.arc.best.blq) state.arc.beats = (state.arc.beats||0) + 1; if(rec){ state.arc.best.blq = pts; save(); }
+    setTimeout(()=>finish(bloques, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.blq}`), 1300); }
+  const startBtn = document.getElementById("smsg");
+  startBtn.onclick = ()=>{ startBtn.style.display = "none"; startBtn.onclick = null; started = true; next(); };
+  const sb = document.getElementById("ssay"); if(sb) sb.onclick = ()=>{ if(cur) say(cur.w); sb.blur(); };
+  document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
+  if(location.search.includes("aj-test")) window.__blq = ()=>({cur: cur && {art:cur.art, w:cur.w}, col, over, done, stacks:stacks.slice()});
+  hud(); raf = requestAnimationFrame(frame);
 }
 
 /* ---------- routing: #unit-id opens a unit directly (good for QR codes) ---------- */
