@@ -345,3 +345,6 @@ img.art{width:1.15em;height:1.15em;object-fit:contain;vertical-align:-.15em}
 .shelfsec .shelf{display:grid;grid-template-columns:repeat(8,minmax(0,64px));gap:4px}
 .shelfsec .shelf img.art{width:100%;height:auto;aspect-ratio:1}
 @media (max-width:520px){.shelfsec .shelf{grid-template-columns:repeat(6,1fr)}}
+/* medallas de logros (imágenes de la dirección artística) */
+.achv .ai img.art{width:72px;height:72px}
+.newsticker > img.art{display:block;margin:8px auto;width:130px;height:130px}

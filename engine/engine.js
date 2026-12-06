@@ -79,6 +79,9 @@ let state = {stars:0, topics:{}, ach:{}, gold:{}, played:{}, days:[], games:0, s
 try{ const s = JSON.parse(localStorage.getItem(KEY)||"null"); if(s) state = Object.assign(state, s); }catch(e){}
 ["ach","gold","played"].forEach(k=>{ if(!state[k]) state[k]={}; }); if(!state.days) state.days=[]; state.games=state.games||0; state.spellOk=state.spellOk||0;
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+/* logros Explorador / Sin rendirse: qué modalidades se han probado y qué juego se falló por última vez */
+let curGame = null;
+const markMode = m => { if(!state.modes) state.modes = []; if(!state.modes.includes(m)){ state.modes.push(m); save(); } };
 
 const app = document.getElementById("app");
 const rnd = a => a[Math.floor(Math.random()*a.length)];
@@ -127,10 +130,13 @@ const ACH = [
   {id:"cien",    ico:"⭐", rare:"vamos",    n:{en:"100 stars",sv:"100 stjärnor"},              d:{en:"Collect 100 stars",sv:"Samla 100 stjärnor"}, ok:()=>state.stars>=100},
   {id:"deletreo",ico:"🔤", rare:"planazo",  n:{en:"Spelling ace",sv:"Stavningsproffs"},        d:{en:"Spell 10 words right first time",sv:"Stava 10 ord rätt på första försöket"}, ok:()=>state.spellOk>=10},
   {id:"detective",ico:"🔐",rare:"quefuerte",n:{en:"Verb detective",sv:"Verbdetektiv"},         d:{en:"Escape from the 5 verb rooms",sv:"Rym från de 5 verbrummen"}, ok:()=>{const e=escapeSave(); return ["presente","irregulares","futuro","perfecto","gerundio"].every(k=>e[k]);}},
-  {id:"poliglota",ico:"🌍",rare:"chao",     n:{en:"Explorer",sv:"Upptäckare"},                d:{en:"Play every unit",sv:"Spela alla teman"}, ok:()=>groupUnits().every(u=>state.played[u])},
+  {id:"poliglota",ico:"🌍",rare:"chao",     n:{en:"Globetrotter",sv:"Världsresenär"},          d:{en:"Play every unit",sv:"Spela alla teman"}, ok:()=>groupUnits().every(u=>state.played[u])},
   {id:"racha",   ico:"🔥", n:{en:"On fire",sv:"Het som eld"},                                  d:{en:"Play on 5 different days",sv:"Spela 5 olika dagar"}, ok:()=>state.days.length>=5},
   {id:"llave",   ico:"🗝️", n:{en:"Master key",sv:"Huvudnyckel"},                               d:{en:"Escape from the secret room",sv:"Rym från det hemliga rummet"}, ok:()=>!!escapeSave().secreto},
-  {id:"oro",     ico:"🥇", n:{en:"Golden album",sv:"Guldalbum"},                               d:{en:"Get every gold sticker",sv:"Få alla guldklistermärken"}, ok:()=>groupUnits().every(u=>state.gold[u])}
+  {id:"oro",     ico:"🥇", n:{en:"Golden album",sv:"Guldalbum"},                               d:{en:"Get every gold sticker",sv:"Få alla guldklistermärken"}, ok:()=>groupUnits().every(u=>state.gold[u])},
+  {id:"explorador",ico:"🧭", n:{en:"Explorer",sv:"Upptäckare"},                       d:{en:"Try 6 different kinds of games",sv:"Testa 6 olika sorters spel"}, ok:()=>(state.modes||[]).length>=6},
+  {id:"coleccionista",ico:"📒", n:{en:"Collector",sv:"Samlare"},                       d:{en:"Collect 30 stickers for your album",sv:"Samla 30 klistermärken till albumet"}, ok:()=>Math.floor(state.stars/PER)>=30},
+  {id:"sinrendirse",ico:"💪", n:{en:"Never give up",sv:"Ge aldrig upp"},                d:{en:"Try again and get a perfect game after a mistake",sv:"Försök igen och gör ett perfekt spel efter ett misstag"}, ok:()=>!!state.comeback},
 ];
 ACH.forEach(a=>{ if(FA.achievements && FA.achievements[a.id]) a.ico = FA.achievements[a.id]; });
 const RARES = ACH.filter(a=>a.rare);
@@ -226,7 +232,7 @@ function unitMenu(){ document.body.classList.remove("arc");
 }
 
 /* ---------- shell ---------- */
-function shell(id){ document.body.classList.remove("arc");
+function shell(id){ document.body.classList.remove("arc"); markMode(id); curGame = (U ? U.id : "") + ":" + id;
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">${S.back}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
   <div class="task outline">${S.g[id][0]}<span class="sub">${S.g[id][2]}</span></div>
@@ -239,6 +245,7 @@ function finish(again, earned, newSticker, total, menu, extra){
   menu = menu || unitMenu;
   confetti();
   const perfect = total && earned>=total, newGold = perfect && !state.gold[U.id];
+  if(total && curGame){ if(perfect && state.failKey === curGame){ state.comeback = true; state.failKey = null; } else if(!perfect) state.failKey = curGame; }
   if(perfect) state.gold[U.id]=true;
   state.games++; if(U) state.played[U.id]=true;
   const today=new Date().toISOString().slice(0,10); if(!state.days.includes(today)) state.days.push(today);
@@ -443,7 +450,7 @@ function arcade(){ document.body.classList.add("arc");
 }
 
 /* 🐍 La serpiente: a Spanish word appears, the snake eats the right picture. */
-function snake(){ document.body.classList.add("arc");
+function snake(){ markMode("arc-snake"); curGame = null; document.body.classList.add("arc");
   const pool = arcPool(); if(pool.length < 3) return;
   const ROUND = 15, narrow = innerWidth < 560, COLS_ = narrow ? 12 : 18, ROWS_ = narrow ? 14 : 12;
   app.innerHTML = `
@@ -596,7 +603,7 @@ function signHTML(p){
   if(p.n !== undefined) return `<span class="tpnum">${p.n}</span>`;
   return `<span class="tptxt">${esc(tr(p.t))}</span>`;
 }
-function topos(){ document.body.classList.add("arc");
+function topos(){ markMode("arc-topos"); curGame = null; document.body.classList.add("arc");
   const pool = arcPool(); if(pool.length < 3) return;
   const ROUND = 15, key = p => JSON.stringify(p), kind = p => typeof p==="string" ? "e" : Object.keys(p||{})[0];
   app.innerHTML = `
@@ -677,7 +684,7 @@ function topos(){ document.body.classList.add("arc");
 /* 🌧️ Lluvia de palabras: pictures fall, write the Spanish word before they land (production + spelling). */
 const rnNorm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¡!¿?.,…]/g,"").replace(/\s+/g," ").trim();
 const rnBare = t => rnNorm(t).replace(/^(el|la|los|las|un|una|unos|unas) /,"");
-function rain(){ document.body.classList.add("arc");
+function rain(){ markMode("arc-rain"); curGame = null; document.body.classList.add("arc");
   const pool = arcPool(); if(pool.length < 3) return;
   const ROUND = 15;
   app.innerHTML = `
@@ -784,7 +791,7 @@ async function escalera(level){ document.body.classList.add("arc");
   const wire = () => { document.getElementById("back").onclick = arcade; app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>escalera(b.dataset.lv)); };
   level === "pro" ? ladPro(head, wire) : ladClues(level, head, wire);
 }
-function ladClues(level, head, wire){
+function ladClues(level, head, wire){ markMode("arc-lad"); curGame = null;
   const N = 4, ladders = shuffle(window.ESCALERAS[level].slice()).slice(0, N), clue = r => `<span class="lclue"><span class="lemo">${r[1]}</span><small>${esc(L==="sv" ? r[3] : r[2])}</small></span>`;
   let li = 0, step = 1, tries = 0, hint = false, earned = 0, sticker = false;
   function render(){
@@ -811,7 +818,7 @@ function ladClues(level, head, wire){
   }
   render();
 }
-function ladPro(head, wire){
+function ladPro(head, wire){ markMode("arc-lad"); curGame = null;
   const P = window.ESCALERAS.pro, todo = P.map((_,i)=>i).filter(i=>!state.arc.pro.includes(i));
   const pi = (todo.length ? todo : P.map((_,i)=>i))[Math.floor(Math.random() * (todo.length || P.length))], pz = P[pi], start = pz[0], goal = pz[pz.length-1], par = pz.length-1;
   let path = [start], shown = false, done = false;
@@ -853,7 +860,7 @@ const MAZES = {
   wide:["###################","#.................#","#.###.#.###.#.###.#","#.#...#.....#...#.#","#.#.#####.#####.#.#","#.......GGG.......#","###.#.#.###.#.#.###","#...#.........#...#","#.###.###.###.###.#","#.....#.....#.....#","#.###.#.###.#.###.#","#........P........#","###################"],
   narrow:["#############","#.....#.....#","#.###.#.###.#","#...........#","#.#.#####.#.#","#.#...#...#.#","#.###.#.###.#","#....GGG....#","###.#.#.#.###","#...#...#...#","#.#.##.##.#.#","#.#.......#.#","#.###.#.###.#","#.....#.....#","#.#.#####.#.#","#.....P.....#","#############"]};
 const pacTokens = t => t.split(" ").reduce((a,w)=>{ if(/^[.,?!]$/.test(w) && a.length) a[a.length-1] += w; else a.push(w); return a; }, []);
-function comecocos(){ document.body.classList.add("arc");
+function comecocos(){ markMode("arc-pac"); curGame = null; document.body.classList.add("arc");
   const u = window.UNITS[arcUnit()], sents = shuffle((u.sentences||[]).slice()); if(sents.length < 2) return;
   const ROUND = Math.min(5, sents.length), narrow = innerWidth < 560, M = MAZES[narrow ? "narrow" : "wide"], R = M.length, C = M[0].length;
   const FR = ["arandano","banana","coco","durian","manzana","pera","pina"];

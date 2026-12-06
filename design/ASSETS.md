@@ -5,9 +5,9 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## A. Recursos que FALTAN (por prioridad)
 
 ### Prioridad 1: recompensas (las ven todos los alumnos cada pocos minutos)
+| `logro_music` | Medalla «Music star» (solo Studion / English basics) | 1 | ⚠️ emoji 🎧 | `english-basics/extra.js` |
 | Id | Qué | Cantidad | Hoy | Dónde se integra |
 |---|---|---|---|---|
-| `logro_*` | Medallas de logros: primera, perfecto, cien, deletreo, detective, poliglota, racha, llave, oro | 9 | ⚠️ emojis | `engine/assets.js` → `achievements` |
 | `medalla_oro` | Medalla de oro por tema (¿una común o una por tema?) | 1 o 12 | ⚠️ círculo CSS + emoji | álbum |
 | `marco_legendaria` | Marco o fondo de las tarjetas legendarias | 1 | ⚠️ CSS | álbum |
 | `insignia_pro` | Insignia PRO | 1 | ⚠️ círculo arcoíris CSS | álbum y Misión PRO |
@@ -39,6 +39,7 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 ## B. Recursos DEFINITIVOS ya integrados ✅
 | Carpeta | Contenido |
 |---|---|
+| `img/fresca/logros/` | **Medallas de logros** (6/12/2026): 12 medallas (primera, perfecto, cien, deletreo, detective, poliglota, racha, llave, oro, explorador, coleccionista, sinrendirse). En Studion también, salvo «Music star», que aún no tiene medalla. |
 | `img/fresca/album/` | **Pegatinas normales del álbum**: 67 en 10 secciones (7·6·6·6·7·8·6·7·6·8). Base: segunda hoja de Ara; de la primera hoja: Durián, emoji de dormir, matasuegras, regalo, sandía, dónut, bola de discoteca, gafas de natación, caca y gato. Sin repetidas. Se usan en los grupos y en Studion. |
 | `img/fresca.webp`, `img/pj/` | Fresca + Arándano, Banana, Coco, Durián, Manzana, Pera, Piña (imagen, tarjeta, icono) |
 | `img/*.webp` | ¡Vamos!, Planazo, ¡Qué fuerte!, Todo bien, ¡Hola!, ¡Chao pescao! |

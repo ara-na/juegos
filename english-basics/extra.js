@@ -15,6 +15,9 @@ const ACH = [
   {id:"fire",    ico:"🔥",                  pj:"durian",   n:"On fire",         sv:"Het som eld",             d:"Play on 5 different days",      dsv:"Spela 5 olika dagar",             ok:()=>state.days.length>=5},
   {id:"gold",    ico:"🥇",                  pj:"fresca",   n:"Golden album",    sv:"Guldalbum",               d:"Get every gold sticker",        dsv:"Få alla guldklistermärken",       ok:()=>Object.keys(TOPICS).every(t=>state.gold[t])}
 ];
+/* medallas compartidas con los grupos (engine/assets.js); «music» aún no tiene medalla propia */
+const ACH_ART = {"first": "primera", "perfect": "perfecto", "stars": "cien", "speller": "deletreo", "explorer": "poliglota", "fire": "racha", "gold": "oro"};
+ACH.forEach(a=>{ const k = ACH_ART[a.id], fa = window.FRESCA_ASSETS && FRESCA_ASSETS.achievements; if(k && fa && fa[k]) a.ico = fa[k]; });
 const RARES = ACH.filter(a=>a.rare);
 const TITLES = [[0,"Beginner","Nybörjare"],[50,"Explorer","Upptäckare"],[150,"Expert","Expert"],[300,"English Master","Engelskamästare"]];
 function titleInfo(){ let t=TITLES[0], nx=null; TITLES.forEach((x,i)=>{ if(state.stars>=x[0]){ t=x; nx=TITLES[i+1]||null; } }); return {t: state.ach.gold?["👑 Legend","Legend"]:[t[1],t[2]], next:nx}; }
@@ -32,7 +35,7 @@ function recordFinish(earned, total){
   return `${newGold?`<div class="newsticker gold">New gold sticker! / Nytt guldklistermärke!<span>${goldBadge(k,true)}</span></div>`:""}
     ${fresh.map(achBanner).join("")}`;
 }
-const achBanner = a => `<div class="newsticker">New achievement! / Ny prestation! ${a.ico} <b>${a.n}</b><span>${a.rare?`<img src="${IMG}${a.rare}.webp" alt="" style="width:140px">`:""}<img src="${IMG}pj/${a.pj}_card.webp" alt="" style="width:110px;margin-left:8px"></span></div>`;
+const achBanner = a => `<div class="newsticker">New achievement! / Ny prestation! ${art(a.ico)} <b>${a.n}</b><span>${a.rare?`<img src="${IMG}${a.rare}.webp" alt="" style="width:140px">`:""}<img src="${IMG}pj/${a.pj}_card.webp" alt="" style="width:110px;margin-left:8px"></span></div>`;
 
 function albumSummaryEN(){
   const ti=titleInfo(), unlocked=Math.min(STICKERS.length, Math.floor(state.stars/STARS_PER_STICKER)), tk=Object.keys(TOPICS);
@@ -48,12 +51,12 @@ function album(){
   <header><h1 class="outline"><span class="w3">My album</span><span class="sv">Mitt album</span></h1></header>
   <div class="panel titlebox"><img class="fresca" src="${IMG}pj/pera.webp" alt=""><div><span class="sv">Your title · Din titel</span><div class="ttl">${ti.t[0]}</div>
     <span class="sv">${ti.next?`Next title at ${ti.next[0]} ⭐ → ${ti.next[1]}`:"Top title! · Högsta titeln!"}</span></div></div>
-  <div class="panel"><p class="label">🏅 Achievements <span class="sv">Prestationer</span></p><div class="achs">${ACH.map(a=>`<div class="achv ${state.ach[a.id]?"on":""}"><span class="ai">${a.ico}</span><b>${a.n}</b><span>${a.d}<br>${a.dsv}</span>${a.rare?"<i>✨</i>":""}</div>`).join("")}</div></div>
+  <div class="panel"><p class="label">🏅 Achievements <span class="sv">Prestationer</span></p><div class="achs">${ACH.map(a=>`<div class="achv ${state.ach[a.id]?"on":""}"><span class="ai">${art(a.ico)}</span><b>${a.n}</b><span>${a.d}<br>${a.dsv}</span>${a.rare?"<i>✨</i>":""}</div>`).join("")}</div></div>
   <div class="panel"><p class="label">✨ Rare stickers <span class="sv">Sällsynta klistermärken</span></p><div class="rares">${RARES.map(a=>`<div class="rarest ${state.ach[a.id]?"on":""}"><img src="${IMG}${a.rare}.webp" alt=""><span>${state.ach[a.id]?"":a.ico+" "+a.n}</span></div>`).join("")}</div></div>
   <div class="panel"><p class="label">🥇 Gold stickers <span class="sv">Guldklistermärken</span></p><p class="note" style="margin-top:0">Play a perfect game (no mistakes) in a topic. · Spela en perfekt omgång (inga fel) i ett tema.</p>
     <div class="golds">${Object.keys(TOPICS).map(k=>`<div class="goldcell">${goldBadge(k,state.gold[k])}<span>${TOPICS[k].name.replace(/^\S+\s/,"")}</span></div>`).join("")}</div></div>
   <div class="panel"><p class="label">👑 Legendary <span class="sv">Legendariska</span></p><div class="legends">${ACH.map(a=>{const on=!!state.ach[a.id];
-    return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${a.pj}_card.webp" alt=""><b>${on?PJN[a.pj]:"???"}</b><span>${a.ico} ${a.n}</span></div>`;}).join("")}</div></div>
+    return `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${a.pj}_card.webp" alt=""><b>${on?PJN[a.pj]:"???"}</b><span>${art(a.ico)} ${a.n}</span></div>`;}).join("")}</div></div>
   <div class="panel"><p class="label">⭐ Stickers <span class="sv">${STARS_PER_STICKER - state.stars % STARS_PER_STICKER} ⭐ to the next one / till nästa</span></p>
     <div class="shelfgrid">${(((window.FRESCA_ASSETS&&FRESCA_ASSETS.albumGroups))||[["",STICKERS.length]]).reduce((acc,[g,len])=>{ const start = acc.n, part = STICKERS.slice(start, start+len), got = part.filter((_,k)=>start+k<unlocked).length; acc.n += len;
       acc.html += `<div class="shelfsec ${got===part.length?"full":""}">${g?`<p class="shelfg">${g} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${start+k<unlocked?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; return acc; }, {n:0, html:""}).html}</div></div>

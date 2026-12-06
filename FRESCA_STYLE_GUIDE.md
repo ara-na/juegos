@@ -75,7 +75,7 @@ Para cada personaje: ficha, proporciones, colores, expresiones permitidas y pose
 ## 7. Recompensas y medallas ⏳
 Pendientes de diseño, hoy son provisionales:
 - ✅ Álbum: «pegatinas normales» de la dirección artística, 67 en 10 secciones (`img/fresca/album/`). Una cada 10 ⭐. Orden y secciones en `engine/assets.js`.
-- 9 logros (hoy emojis).
+- ✅ 12 medallas de logros (`img/fresca/logros/`).
 - Medalla de oro por tema (hoy círculo dorado CSS con emoji).
 - Legendarias (hoy tarjeta del personaje con marco CSS).
 - Insignia PRO (hoy círculo arcoíris CSS).
@@ -107,3 +107,4 @@ Pendientes de diseño, hoy son provisionales:
 ## Historial
 - 6/12/2026: esqueleto inicial y auditoría. Ningún cambio visual.
 - 6/12/2026: integradas las pegatinas normales del álbum (sustituyen a 30 emojis).
+- 6/12/2026: integradas las 12 medallas de logros; nuevos logros Explorador, Coleccionista y Sin rendirse.
