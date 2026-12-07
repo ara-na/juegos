@@ -40,3 +40,6 @@ Recursos de la hoja Fresca Arcade todavía sin usar: corazón y punto. El punto 
 3. **Álbum y logros:** en `engine/assets.js`, se cambia el emoji por la ruta (p. ej. `"fresca/album/album_01.webp"`).
 4. **Archivos que ya son imagen:** se sobrescribe el archivo con el mismo nombre.
 5. Se marca como ✅ en esta lista.
+
+## Recortes
+Todos los iconos con borde de pegatina se perfilan con `design/perfil.py` (separa el dibujo, quita restos y retraza el borde blanco con grosor uniforme y bordes suaves). Las pegatinas de colecciones (`img/pegatinas/`) van sin borde blanco: `perfil.py origen destino - 0`.
