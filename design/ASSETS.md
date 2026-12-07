@@ -17,7 +17,7 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 | `img/fresca/marca/` | Logotipo «¡A jugar!» (6/12/2026) |
 | `img/fresca/personajes/` | Fresca saluda / piensa / celebra |
 | `img/fresca/secciones/` | Arcade, Mira y piensa, Escape, Álbum, Reto |
-| `img/fresca/juegos/` | Tipos de juego: emparejar, elegir, escuchar, deletrear, memoria, frase, hueco |
+| `img/fresca/juegos/` | Tipos de juego: emparejar, elegir, escuchar, deletrear, memoria, frase, hueco, pregunta (Fråga & svar), leer (Lee y responde) |
 | `img/fresca/escape/` | Salas #01–#06 (la #06 con candado = sala secreta) |
 | `img/fresca/ui/` (ampliado) | Volver, menú, pista, idioma, cerrar, reloj, siguiente |
 | `img/fresca/recompensas/` | Marco de las tarjetas legendarias (personaje en la ventana, nombre en la cartela); medalla dorada de tema (`medalla_oro`, la web escribe el nombre en la cinta), 6 doradas legendarias, insignia PRO |
