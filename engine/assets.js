@@ -12,7 +12,7 @@ window.FRESCA_ASSETS = {
   /* marca, poses de Fresca, secciones, tipos de juego, salas del escape (dirección artística, 6/12/2026) */
   logo: "fresca/marca/logo_ajugar.webp",
   fresca: { saluda:"fresca/personajes/fresca_saluda.webp", piensa:"fresca/personajes/fresca_piensa.webp", celebra:"fresca/personajes/fresca_celebra.webp" },
-  sections: { arcade:"fresca/secciones/arcade.webp", mira:"fresca/secciones/mira.webp", escape:"fresca/secciones/escape.webp", album:"fresca/secciones/album.webp", reto:"fresca/secciones/reto.webp" },
+  sections: { arcade:"fresca/secciones/arcade.webp", mira:"fresca/secciones/mira.webp", escape:"fresca/secciones/escape.webp", album:"fresca/secciones/album.webp", reto:"fresca/secciones/reto.webp", musica:"fresca/secciones/musica.webp" },
   gameTypes: { match:"fresca/juegos/emparejar.webp", choose:"fresca/juegos/elegir.webp", listen:"fresca/juegos/escuchar.webp", spell:"fresca/juegos/deletrear.webp", memory:"fresca/juegos/memoria.webp", sentence:"fresca/juegos/frase.webp", gap:"fresca/juegos/hueco.webp", qa:"fresca/juegos/pregunta.webp", read:"fresca/juegos/leer.webp" },
   escapeChest: { closed:"fresca/escape/cofre.webp", open:"fresca/escape/cofre_abierto.webp" },
   videoCats: { naturaleza:"fresca/videos/naturaleza.webp", cine:"fresca/videos/cine.webp", mente:"fresca/videos/mente.webp", musica:"fresca/videos/musica.webp", ciencia:"fresca/videos/ciencia.webp", acertijos:"fresca/videos/acertijos.webp", risa:"fresca/videos/risa.webp" },

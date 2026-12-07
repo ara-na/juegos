@@ -16,7 +16,7 @@ Leyenda: ✅ definitivo · ⚠️ provisional o improvisado (hay que sustituirlo
 |---|---|
 | `img/fresca/marca/` | Logotipo «¡A jugar!» (6/12/2026) |
 | `img/fresca/personajes/` | Fresca saluda / piensa / celebra |
-| `img/fresca/secciones/` | Arcade, Mira y piensa, Escape, Álbum, Reto |
+| `img/fresca/secciones/` | Arcade, Mira y piensa, Escape, Álbum, Reto, musica (Music quiz, Studion) |
 | `img/fresca/juegos/` | Tipos de juego: emparejar, elegir, escuchar, deletrear, memoria, frase, hueco, pregunta (Fråga & svar), leer (Lee y responde) |
 | `img/fresca/escape/` | Salas #01–#06 (la #06 con candado = sala secreta) |
 | `img/fresca/ui/` (ampliado) | Volver, menú, pista, idioma, cerrar, reloj, siguiente |
