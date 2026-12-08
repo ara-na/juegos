@@ -59,9 +59,9 @@ if(L!=="en" && L!=="sv") L = "sv";   // always Swedish unless the link says lang
 const T = {
  en:{ sub:"Digital escape room · Spanish verbs", story:"¡Socorro! I'm locked in the school! Every classroom has a padlock. Solve the 5 challenges, write down the numbers and open the door.",
    choose:"Choose a room", best:"best", roomIntro:"Solve the 5 challenges. Each one gives you a number for the padlock. Write the numbers down!",
-   lock:"🔐 The padlock", open:"Open the door 🚪", wrongCode:"¡Ese no es el código! That's not the code.", rooms:"← Rooms", room:"← Room",
-   found:"Number found! Write it down:", win:"You escaped in", next:"Next room →", again:"🔁 Otra vez", check:"Check ✔", almost:"Almost! Watch the accent:",
-   answerIs:"The answer is:", typeIt:"Now type it yourself 🙂", tryAgain:"¡Otra vez! Try again", position:"N°", allGames:"🏠 ¡A jugar!",
+   lock:"The padlock", open:"Open the door", wrongCode:"¡Ese no es el código! That's not the code.", rooms:"Rooms", room:"Room",
+   found:"Number found! Write it down:", win:"You escaped in", next:"Next room", again:"Otra vez", check:"Check", almost:"Almost! Watch the accent:",
+   answerIs:"The answer is:", typeIt:"Now type it yourself", tryAgain:"¡Otra vez! Try again", position:"N°", allGames:"¡A jugar!",
    names:{tabla:"The table",quien:"Who is it?",intruso:"The intruder",escribe:"Write it",escribe2:"Write it",traduce:"Translate",serestar:"Ser, estar, tener or ir?",ordena:"Word order",participio:"The participle",gerundio:"The gerund",tiempo:"Which tense?",quienMix:"Who is it?",marcador:"The time word",escribeMix:"Write it",traduceMix:"Translate"},
    how:{tabla:"Click the right form for each person, from top to bottom.",quien:"Who is doing it? Choose the right person.",intruso:"One form is wrong. Find it!",
         escribe:"Write the right form of the verb. Use the buttons for á é í ó ú ñ.",escribe2:"Write the right form of the verb. Use the buttons for á é í ó ú ñ.",traduce:"Choose the Spanish for:",
@@ -69,13 +69,13 @@ const T = {
         tiempo:"Which tense is it?",quienMix:"All tenses mixed! Who is doing it?",marcador:"Look at the time word and choose the right form.",
         escribeMix:"Look at the time word and write the right form. Use the buttons for á é í ó ú ñ.",traduceMix:"Careful – every option is a different tense!"},
    tenses:{presente:"Present",futuro:"Future (ir a)",perfecto:"Perfect (haber)",gerundio:"Right now (estar + -ndo)"},
-   secretLocked:"🔒 Escape from the other 5 rooms to open this one!",
+   secretLocked:"Escape from the other 5 rooms to open this one!",
    secretStory:"You found the secret classroom! Here all the tenses are mixed. Only real verb masters get out…" },
  sv:{ sub:"Digitalt escape room · spanska verb", story:"¡Socorro! Jag är inlåst i skolan! Varje klassrum har ett hänglås. Lös de 5 uppdragen, skriv upp siffrorna och öppna dörren.",
    choose:"Välj ett rum", best:"bästa tid", roomIntro:"Lös de 5 uppdragen. Varje uppdrag ger dig en siffra till hänglåset. Skriv upp siffrorna!",
-   lock:"🔐 Hänglåset", open:"Öppna dörren 🚪", wrongCode:"¡Ese no es el código! Det är inte koden.", rooms:"← Rummen", room:"← Rummet",
-   found:"Siffra hittad! Skriv upp den:", win:"Du rymde på", next:"Nästa rum →", again:"🔁 Otra vez", check:"Kolla ✔", almost:"Nästan! Tänk på accenten:",
-   answerIs:"Svaret är:", typeIt:"Skriv det nu själv 🙂", tryAgain:"¡Otra vez! Försök igen", position:"Nr", allGames:"🏠 ¡A jugar!",
+   lock:"Hänglåset", open:"Öppna dörren", wrongCode:"¡Ese no es el código! Det är inte koden.", rooms:"Rummen", room:"Rummet",
+   found:"Siffra hittad! Skriv upp den:", win:"Du rymde på", next:"Nästa rum", again:"Otra vez", check:"Kolla", almost:"Nästan! Tänk på accenten:",
+   answerIs:"Svaret är:", typeIt:"Skriv det nu själv", tryAgain:"¡Otra vez! Försök igen", position:"Nr", allGames:"¡A jugar!",
    names:{tabla:"Tabellen",quien:"Vem är det?",intruso:"Inkräktaren",escribe:"Skriv",escribe2:"Skriv",traduce:"Översätt",serestar:"Ser, estar, tener eller ir?",ordena:"Ordningen",participio:"Participet",gerundio:"Gerundiet",tiempo:"Vilken tid?",quienMix:"Vem är det?",marcador:"Tidsordet",escribeMix:"Skriv",traduceMix:"Översätt"},
    how:{tabla:"Klicka på rätt form för varje person, uppifrån och ner.",quien:"Vem gör det? Välj rätt person.",intruso:"En form är fel. Hitta den!",
         escribe:"Skriv rätt form av verbet. Använd knapparna för á é í ó ú ñ.",escribe2:"Skriv rätt form av verbet. Använd knapparna för á é í ó ú ñ.",traduce:"Välj den spanska formen för:",
@@ -83,7 +83,7 @@ const T = {
         tiempo:"Vilken tid är det?",quienMix:"Alla tider blandade! Vem gör det?",marcador:"Titta på tidsordet och välj rätt form.",
         escribeMix:"Titta på tidsordet och skriv rätt form. Använd knapparna för á é í ó ú ñ.",traduceMix:"Se upp – alla alternativ är olika tider!"},
    tenses:{presente:"Presens",futuro:"Futurum (ir a)",perfecto:"Perfekt (haber)",gerundio:"Just nu (estar + -ndo)"},
-   secretLocked:"🔒 Rym från de andra 5 rummen för att öppna det här!",
+   secretLocked:"Rym från de andra 5 rummen för att öppna det här!",
    secretStory:"Du hittade det hemliga klassrummet! Här är alla tider blandade. Bara riktiga verbmästare kommer ut…" }
 }[L];
 
@@ -238,7 +238,7 @@ function home(){
      ${save[r.id]?`<span class="fr-tag fr-tag--ok">${fmt(save[r.id])}</span>`:""}
      <span class="fr-card__ico"><img src="${SALA(i)}" alt="#0${i+1}"></span><span class="fr-card__kicker">${r.lvl}</span><span class="fr-card__title">${lock?"???":r.title}</span><span class="fr-card__sub">${lock?T.secretLocked:r.sub[L]}</span></button>`;}).join("")}</div>
    <div class="feedback" id="hfb"></div></div>
-  <p class="fr-muted" style="margin-top:var(--sp-5);text-align:center">✏️ Fresca: diseño de Elliot</p>`;
+  <p class="fr-muted" style="margin-top:var(--sp-5);text-align:center">Fresca: diseño de Elliot</p>`;
   app.querySelectorAll(".room").forEach(b=>b.onclick=()=>{
     const r = ROOMS[+b.dataset.r];
     if(r.secret && !secretOpen()){ bad(b); oops(document.getElementById("hfb"), T.secretLocked); return; }
@@ -365,7 +365,7 @@ PUZ.intruso = (stage, done) => {
     return {p, opts, wrong:opts[w], right:R.form(vs[w],p)};
   });
   rounds(stage, items, (st,it,next)=>{
-    choice(st, `<div class="question" style="font-size:28px">${PRON[it.p]}: ?</div>`, it.opts, it.wrong, ()=>{ st.querySelector("#fb").textContent = `✔ ${it.wrong} → ${it.right}`; say(it.right); next(); });
+    choice(st, `<div class="question" style="font-size:28px">${PRON[it.p]}: ?</div>`, it.opts, it.wrong, ()=>{ st.querySelector("#fb").textContent = `${it.wrong} ${it.right}`; say(it.right); next(); });
   }, done);
 };
 

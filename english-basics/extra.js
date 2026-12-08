@@ -20,7 +20,7 @@ const ACH_ART = {"music": "music", "first": "primera", "perfect": "perfecto", "s
 ACH.forEach(a=>{ const k = ACH_ART[a.id], fa = window.FRESCA_ASSETS && FRESCA_ASSETS.achievements; if(k && fa && fa[k]) a.ico = fa[k]; });
 const RARES = ACH.filter(a=>a.rare);
 const TITLES = [[0,"Beginner","Nybörjare"],[50,"Explorer","Upptäckare"],[150,"Expert","Expert"],[300,"English Master","Engelskamästare"]];
-function titleInfo(){ let t=TITLES[0], nx=null; TITLES.forEach((x,i)=>{ if(state.stars>=x[0]){ t=x; nx=TITLES[i+1]||null; } }); return {t: state.ach.gold?["👑 Legend","Legend"]:[t[1],t[2]], next:nx}; }
+function titleInfo(){ let t=TITLES[0], nx=null; TITLES.forEach((x,i)=>{ if(state.stars>=x[0]){ t=x; nx=TITLES[i+1]||null; } }); return {t: state.ach.gold?["Legend","Legend"]:[t[1],t[2]], next:nx}; }
 function checkAch(){ const fresh=[]; ACH.concat(typeof DOR!=="undefined"?DOR:[]).forEach(a=>{ if(!state.ach[a.id] && a.ok()){ state.ach[a.id]=new Date().toISOString().slice(0,10); fresh.push(a); } }); if(fresh.length) save(); return fresh; }
 const topicIcon = k => TOPICS[k].name.split(" ")[0];
 /* medalla dorada de tema (dirección artística): nombre del tema escrito en la cinta */
@@ -52,7 +52,7 @@ const DOR = [
   {id:"d_album", k:"album", n:"Album complete", sv:"Fullt album", d:"Collect every sticker in the album", dsv:"Samla alla klistermärken i albumet", ok:()=>ALB.albumCount()>=STICKERS.length}
 ];
 DOR.forEach(a=>{ a.ico = FAD[a.k] || "🏅"; });
-function collectionsHTML(){ return COLS().map(c=>{ const n=ALB.colCount(c); return `<div class="panel"><p class="label">${c.ico} ${escC(c.nombre.es)} <span class="sv">${n}/${c.items.length} · ✨ special / speciella</span></p>
+function collectionsHTML(){ return COLS().map(c=>{ const n=ALB.colCount(c); return `<div class="panel"><p class="label">${escC(c.nombre.es)} <span class="sv">${n}/${c.items.length} · special / speciella</span></p>
     <div class="colgrid">${c.items.map((it,i)=>ALB.ownCol(c,i)?`<div class="colst on"><img src="${colImg(c,i)}" alt="${escC(it[3])}" loading="lazy"><b>${escC(it[3])}</b><span>${escC(it[2])}</span></div>`:`<div class="colst"><img src="${colImg(c,i)}" alt="" loading="lazy"><b>?</b></div>`).join("")}</div></div>`; }).join(""); }
 function recordFinish(earned, total){
   const k = state.topic, perfect = total && earned>=total, newGold = perfect && !state.gold[k];
@@ -62,7 +62,7 @@ function recordFinish(earned, total){
   save(); const fresh=checkAch();
   const drops = ALB.takeFresh();
   const cf = drops.map(d=> d.type==="album" ? `<div class="newsticker">New sticker! / Nytt klistermärke!<span>${art(STICKERS[d.i])}</span></div>`
-    : `<div class="newsticker colsticker">✨ ${d.c.ico} New sticker! / Nytt klistermärke!<span><img src="${colImg(d.c,d.i)}" alt="" style="width:120px;vertical-align:middle"> <b>${escC(d.c.items[d.i][3])}</b></span></div>`).join("");
+    : `<div class="newsticker colsticker">New sticker! / Nytt klistermärke!<span><img src="${colImg(d.c,d.i)}" alt="" style="width:120px;vertical-align:middle"> <b>${escC(d.c.items[d.i][3])}</b></span></div>`).join("");
   return cf + `${newGold?`<div class="newsticker gold">New gold sticker! / Nytt guldklistermärke!<span>${goldBadge(k,true)}</span></div>`:""}
     ${fresh.map(achBanner).join("")}`;
 }
@@ -70,9 +70,9 @@ const achBanner = a => `<div class="newsticker">New achievement! / Ny prestation
 
 function albumSummaryEN(){
   const ti=titleInfo(), unlocked=ALB.albumCount(), tk=Object.keys(TOPICS);
-  return `<div class="panel albumsum"><div><p class="label">📒 My album <span class="sv">Mitt album</span></p><div class="ttl">${ti.t[0]}</div>
-    <div class="counts"><span>⭐ ${unlocked}/${STICKERS.length}</span><span>✨ ${RARES.filter(a=>state.ach[a.id]).length}/${RARES.length}</span><span>🥇 ${tk.filter(k=>state.gold[k]).length}/${tk.length}</span><span>👑 ${ACH.filter(a=>state.ach[a.id]).length}/8</span></div></div>
-    <button class="next" id="toAlbum">Open my album 📒</button></div>`;
+  return `<div class="panel albumsum"><div><p class="label">My album <span class="sv">Mitt album</span></p><div class="ttl">${ti.t[0]}</div>
+    <div class="counts"><span><img class="ui" src="../img/fresca/ui/estrella.webp" alt=""> ${unlocked}/${STICKERS.length}</span><span>Rare ${RARES.filter(a=>state.ach[a.id]).length}/${RARES.length}</span><span>Gold ${tk.filter(k=>state.gold[k]).length}/${tk.length}</span><span>Legend ${ACH.filter(a=>state.ach[a.id]).length}/8</span></div></div>
+    <button class="next" id="toAlbum">Open my album</button></div>`;
 }
 function album(){
   checkAch();
@@ -81,20 +81,20 @@ function album(){
   <div class="topbar"><button class="back" id="back">← Menu</button><div style="flex:1"></div><div class="stars"><img class="ui" src="../img/fresca/ui/estrella.webp" alt="⭐"> <span id="starCount">${state.stars}</span></div></div>
   <header><h1 class="outline"><span class="w3">My album</span><span class="sv">Mitt album</span></h1></header>
   <div class="panel titlebox"><img class="fresca" src="${IMG}pj/pera.webp" alt=""><div><span class="sv">Your title · Din titel</span><div class="ttl">${ti.t[0]}</div>
-    <span class="sv">${ti.next?`Next title at ${ti.next[0]} ⭐ → ${ti.next[1]}`:"Top title! · Högsta titeln!"}</span></div></div>
-  <div class="panel"><p class="label">🏅 Achievements <span class="sv">Prestationer</span></p><div class="achs">${ACH.map(a=>`<div class="achv ${state.ach[a.id]?"on":""}"><span class="ai">${art(a.ico)}</span><b>${a.n}</b><span>${a.d}<br>${a.dsv}</span>${a.rare?"<i>✨</i>":""}</div>`).join("")}</div></div>
-  <div class="panel"><p class="label">✨ Rare stickers <span class="sv">Sällsynta klistermärken</span></p><div class="rares">${RARES.map(a=>`<div class="rarest ${state.ach[a.id]?"on":""}"><img src="${IMG}${a.rare}.webp" alt=""><span>${state.ach[a.id]?"":art(a.ico)+" "+a.n}</span></div>`).join("")}</div></div>
-  <div class="panel"><p class="label">🥇 Gold stickers <span class="sv">Guldklistermärken</span></p><p class="note" style="margin-top:0">Play a perfect game (no mistakes) in a topic. · Spela en perfekt omgång (inga fel) i ett tema.</p>
+    <span class="sv">${ti.next?`Next title at ${ti.next[0]} <img class="ui" src="../img/fresca/ui/estrella.webp" alt=""> → ${ti.next[1]}`:"Top title! · Högsta titeln!"}</span></div></div>
+  <div class="panel"><p class="label">Achievements <span class="sv">Prestationer</span></p><div class="achs">${ACH.map(a=>`<div class="achv ${state.ach[a.id]?"on":""}"><span class="ai">${art(a.ico)}</span><b>${a.n}</b><span>${a.d}<br>${a.dsv}</span>${a.rare?"<i></i>":""}</div>`).join("")}</div></div>
+  <div class="panel"><p class="label">Rare stickers <span class="sv">Sällsynta klistermärken</span></p><div class="rares">${RARES.map(a=>`<div class="rarest ${state.ach[a.id]?"on":""}"><img src="${IMG}${a.rare}.webp" alt=""><span>${state.ach[a.id]?"":art(a.ico)+" "+a.n}</span></div>`).join("")}</div></div>
+  <div class="panel"><p class="label">Gold stickers <span class="sv">Guldklistermärken</span></p><p class="note" style="margin-top:0">Play a perfect game (no mistakes) in a topic. · Spela en perfekt omgång (inga fel) i ett tema.</p>
     <div class="golds">${Object.keys(TOPICS).map(k=>`<div class="goldcell">${goldBadge(k,state.gold[k])}</div>`).join("")}</div></div>
-  <div class="panel"><p class="label">👑 Legendary <span class="sv">Legendariska</span></p><div class="legends">${ACH.map(a=>{const on=!!state.ach[a.id];
+  <div class="panel"><p class="label">Legendary <span class="sv">Legendariska</span></p><div class="legends">${ACH.map(a=>{const on=!!state.ach[a.id];
     return (window.FRESCA_ASSETS||{}).legendFrame ? legendCardHTML(`${IMG}pj/${a.pj}.webp`, PJN[a.pj], on, `${art(a.ico)} ${a.n}`) : `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${a.pj}_card.webp" alt=""><b>${on?PJN[a.pj]:"???"}</b><span>${art(a.ico)} ${a.n}</span></div>`;}).join("")}</div>
     <p class="shelfg" style="margin-top:16px">Golden / Gyllene <span>${DOR.filter(a=>state.ach[a.id]).length}/${DOR.length}</span></p>
     <div class="legends">${DOR.map(a=>{ const on=!!state.ach[a.id]; return `<div class="legst dor ${on?"on":""}">${art(a.ico).replace('class="art"','class="dorimg"')}<b>${a.n}</b><span>${a.d}<br>${a.dsv}</span></div>`; }).join("")}</div></div>
   ${collectionsHTML()}
-  <div class="panel"><p class="label">⭐ Stickers <span class="sv">${ALB.toNext()} ⭐ to the next one / till nästa</span></p>
+  <div class="panel"><p class="label">Stickers <span class="sv">${ALB.toNext()} <img class="ui" src="../img/fresca/ui/estrella.webp" alt=""> to the next one / till nästa</span></p>
     <div class="shelfgrid">${(((window.FRESCA_ASSETS&&FRESCA_ASSETS.albumGroups))||[["",STICKERS.length]]).reduce((acc,[g,len])=>{ const start = acc.n, part = STICKERS.slice(start, start+len), got = part.filter((_,k)=>ALB.hasAlbum(start+k)).length; acc.n += len;
       acc.html += `<div class="shelfsec ${got===part.length?"full":""}">${g?`<p class="shelfg">${g} <span>${got}/${part.length}</span></p>`:""}<div class="shelf">${part.map((s,k)=>`<span class="${ALB.hasAlbum(start+k)?'':'locked'}">${art(s)}</span>`).join("")}</div></div>`; return acc; }, {n:0, html:""}).html}</div></div>
-  <footer>Complete your album and show it to your teacher 😉 · Fyll albumet och visa det för din lärare</footer>`;
+  <footer>Complete your album and show it to your teacher · Fyll albumet och visa det för din lärare</footer>`;
   document.getElementById("back").onclick = menu; window.scrollTo(0,0);
 }
 
@@ -140,9 +140,9 @@ function musicQuiz(){
     if(i>=MQ.length) return musicResult(score, picks);
     const Q=MQ[i];
     app.innerHTML = `
-    <div class="topbar"><button class="back" id="back">← Menu</button><div class="bar"><i style="width:${Math.round(i/MQ.length*100)}%"></i></div><div class="stars">🎧 ${i+1}/${MQ.length}</div></div>
+    <div class="topbar"><button class="back" id="back">Menu</button><div class="bar"><i style="width:${Math.round(i/MQ.length*100)}%"></i></div><div class="stars"><img class="ui" src="../img/fresca/secciones/musica.webp" alt=""> ${i+1}/${MQ.length}</div></div>
     <div class="task outline">Music quiz<span class="sv">Musiktest – bara för skojs skull! Inga rätt eller fel.</span></div>
-    <div class="stage"><div class="question">${Q.q} ${canSpeak?`<button class="speak" id="rd">🔊</button>`:""}</div><div class="gloss">${Q.sv}</div>
+    <div class="stage"><div class="question">${Q.q} ${canSpeak?`<button class="speak" id="rd"><img class="ui" src="../img/fresca/ui/sonido.webp" alt="Listen"></button>`:""}</div><div class="gloss">${Q.sv}</div>
       <div class="opts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">${shuffle(Q.o).map(([en,sv,t])=>`<button class="opt" data-t="${t}" data-w="${en}">${en}${sv?`<span class="sv" style="font-size:14px">${sv}</span>`:""}</button>`).join("")}</div></div>`;
     document.getElementById("back").onclick = menu;
     if(canSpeak){ document.getElementById("rd").onclick=()=>say(Q.q); }
@@ -161,19 +161,19 @@ function musicResult(score, picks){
   <div class="stage end" style="background:${M.col}">
     <div style="font-weight:900;font-size:20px">Your music type is… <span class="sv">Din musiktyp är…</span></div>
     <img src="${IMG}pj/${M.pj}_card.webp" alt="" style="width:170px;margin:8px 0">
-    <h2 class="outline" style="color:#fff">${M.icon} ${M.name}</h2>
+    <h2 class="outline" style="color:#fff">${M.name}</h2>
     <div class="panel" style="max-width:560px;margin:10px auto;text-align:left">
       <p style="font-weight:900;font-size:19px;margin:0 0 4px">${M.en}</p><p class="sv" style="margin:0;font-size:15px">${M.svd}</p>
       ${feel?`<p style="font-weight:900;margin:10px 0 0">Music makes you feel <span style="color:var(--pink)">${feel}</span>.</p>`:""}
     </div>
-    <div class="panel" style="max-width:560px;margin:10px auto"><p class="label">🎧 Your music match <span class="sv">Dina musikmatchningar</span></p>
+    <div class="panel" style="max-width:560px;margin:10px auto"><p class="label">Your music match <span class="sv">Dina musikmatchningar</span></p>
       <div class="opts">${M.match.map(a=>`<span class="opt" style="cursor:default">${a}</span>`).join("")}</div>
       <p class="note">Not your style? That's OK – all music taste is cool! 😎<br>Inte din stil? Helt okej – all musiksmak är cool!</p></div>
     ${mtick}
     ${secretBox()}
     ${fresh.map(achBanner).join("")}
-    <p class="note">🔒 Only on this computer. You decide if you show it to someone. · Bara på den här datorn. Du bestämmer om du visar det för någon.</p>
-    <div class="opts"><button class="next" id="again">🔁 Again / Igen</button><button class="next" id="tomenu" style="background:var(--lime)">🏠 Meny</button></div>
+    <p class="note">Only on this computer. You decide if you show it to someone. · Bara på den här datorn. Du bestämmer om du visar det för någon.</p>
+    <div class="opts"><button class="next" id="again">Again / Igen</button><button class="next" id="tomenu" style="background:var(--lime)">Meny</button></div>
   </div>`;
   document.getElementById("back").onclick = menu; document.getElementById("tomenu").onclick = menu; document.getElementById("again").onclick = musicQuiz;
   wireSecret(); window.scrollTo(0,0);
@@ -185,10 +185,10 @@ const esc2 = x => String(x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").repla
 function secretBox(){
   const sec = (state.music && state.music.secret) || null;
   return `<div class="panel secret" style="max-width:560px;margin:12px auto;text-align:left;background:#1b1b1b;color:#fff">
-    <p class="label" style="color:#fff;margin-bottom:6px">🔒 My secret favourite <span class="sv" style="color:#ccc">Min hemliga favorit</span></p>
+    <p class="label" style="color:#fff;margin-bottom:6px">My secret favourite <span class="sv" style="color:#ccc">Min hemliga favorit</span></p>
     <p style="margin:0 0 10px;font-weight:700;font-size:15px;color:#ddd">Your favourite band or singer. Only you can see it – it stays on this computer.<br><span style="color:#aaa">Ditt favoritband eller din favoritartist. Bara du kan se det – det stannar på den här datorn.</span></p>
     <div id="secView" style="${sec?"":"display:none"}">
-      <button class="next" id="secShow" style="background:var(--pink);color:#fff">👀 Show / Visa</button>
+      <button class="next" id="secShow" style="background:var(--pink);color:#fff">Show / Visa</button>
       <div id="secText" style="display:none;margin-top:10px">
         <div class="ttl" id="secName" style="color:var(--lime)">${esc2(sec&&sec.name)}</div>
         <div id="secWhy" style="font-weight:800;margin-top:4px">${sec&&sec.why?"♥ "+esc2(sec.why):""}</div>
@@ -200,7 +200,7 @@ function secretBox(){
         style="width:100%;font-family:inherit;font-size:22px;font-weight:900;border:3px solid #fff;border-radius:14px;padding:10px 12px;background:#fff;color:#141414">
       <p style="margin:10px 0 4px;font-weight:800;font-size:15px">I like it because… <span style="color:#aaa">(optional / frivilligt)</span></p>
       <div class="opts" id="secWhyOpts" style="justify-content:flex-start;margin-top:4px">${["it makes me happy","it makes me calm","the voice","the beat","the words","it makes me strong"].map(w=>`<button class="opt" data-w="${w}" style="font-size:16px;min-width:0;padding:8px 12px;background:#fff">${w}</button>`).join("")}</div>
-      <button class="next" id="secSave" style="background:var(--lime);margin-top:12px">🔒 Save secretly / Spara hemligt</button>
+      <button class="next" id="secSave" style="background:var(--lime);margin-top:12px">Save secretly / Spara hemligt</button>
     </div>
   </div>`;
 }
@@ -216,12 +216,12 @@ function wireSecret(){
     $("secForm").style.display="none"; $("secView").style.display=""; $("secText").style.display="none";
     say("Saved! It's your secret."); 
   };
-  $("secShow").onclick = ()=>{ const t=$("secText"); const open = t.style.display==="none"; t.style.display = open?"":"none"; $("secShow").textContent = open ? "🙈 Hide / Dölj" : "👀 Show / Visa"; };
+  $("secShow").onclick = ()=>{ const t=$("secText"); const open = t.style.display==="none"; t.style.display = open?"":"none"; $("secShow").textContent = open ? "Hide / Dölj" : "Show / Visa"; };
   $("secEdit").onclick = ()=>{ $("secForm").style.display=""; $("secView").style.display="none"; $("secIn").focus(); };
 }
 function secretPage(){
   app.innerHTML = `<div class="topbar"><button class="back" id="back">← Menu</button></div>
-    <header><h1 class="outline"><span class="w1">🔒 Secret</span></h1></header>${secretBox()}`;
+    <header><h1 class="outline"><span class="w1">Secret</span></h1></header>${secretBox()}`;
   document.getElementById("back").onclick = menu; wireSecret();
 }
 
@@ -282,12 +282,12 @@ function missionPanel(){
   return `<div class="panel mission ${d.done?"complete":""}">
     <p class="label">🎯 Mission of the day <span class="sv">Dagens uppdrag · ${n}/${all}</span>
       <span style="float:right">${feel(d.feel).e} ${d.plan==="calm"?"🌙":"⚡"}</span></p>
-    ${d.blocks?`<p class="note" style="margin:0 0 6px">🔁 Block ${d.blocks+1} · ✔ ${d.blocks} done</p>`:""}
+    ${d.blocks?`<p class="note" style="margin:0 0 6px">Block ${d.blocks+1} · ${d.blocks} done</p>`:""}
     <div class="mlist">${d.missions.map((m,i)=>`<button class="mi ${m.done?"ok":""}" data-m="${i}" ${m.done?"disabled":""}><span class="box">${m.done?"✔":""}</span>${GNAME[m.g][1]} ${GNAME[m.g][0]}${m.t?` <span class="mt">· ${tname(m.t)}</span>`:""}</button>`).join("")}</div>
     <div class="opts" style="justify-content:flex-start;margin-top:10px">
       ${nextMission()?`<button class="next" id="goMission" style="background:var(--pink);color:#fff">▶ Start mission / Starta</button>`:""}
-      ${d.done?`<button class="next" id="newBlock" style="background:var(--cyan)">🔁 New block / Nytt block</button>`:""}
-      <button class="next" id="toDay" style="background:#fff">📒 My day / Min dag</button></div>
+      ${d.done?`<button class="next" id="newBlock" style="background:var(--cyan)">New block / Nytt block</button>`:""}
+      <button class="next" id="toDay" style="background:#fff">My day / Min dag</button></div>
   </div>`;
 }
 // called when a game (or the music quiz) is finished
@@ -303,9 +303,9 @@ function tickMission(gid){
 function breakTime(){
   let left=5*60;
   app.innerHTML = `<div class="stage end" style="background:var(--cyan)">
-    <div style="font-size:90px">☕</div><h2 class="outline" style="color:#fff">Break time!</h2><div style="font-weight:900;font-size:20px">Paus! Rör på dig, drick vatten 💧</div>
+    <h2 class="outline" style="color:#fff">Break time!</h2><div style="font-weight:900;font-size:20px">Paus! Rör på dig, drick vatten</div>
     <div class="ttl" id="brk" style="font-size:64px;margin:12px 0">5:00</div>
-    <div class="opts"><button class="next" id="brkDone" style="background:var(--lime)">🔁 I'm ready! New block / Jag är redo!</button><button class="next" id="brkMenu" style="background:#fff">🏠 Meny</button></div></div>`;
+    <div class="opts"><button class="next" id="brkDone" style="background:var(--lime)">I'm ready! New block / Jag är redo!</button><button class="next" id="brkMenu" style="background:#fff">Meny</button></div></div>`;
   const t=setInterval(()=>{ left--; const el=document.getElementById("brk"); if(!el){ clearInterval(t); return; } el.textContent=`${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,"0")}`; if(left<=0){ clearInterval(t); say("Break is over! Let's play!"); } },1000);
   document.getElementById("brkDone").onclick=()=>{ clearInterval(t); newBlock(); };
   document.getElementById("brkMenu").onclick=()=>{ clearInterval(t); menu(); };
@@ -332,15 +332,15 @@ function logbookBox(v,l){
 }
 function videosPanel(date){
   const vs=videosOn(date);
-  return `<div class="panel"><p class="label">🎬 Videos I watched <span class="sv">Videor jag tittade på · ${vs.length}</span></p>
+  return `<div class="panel"><p class="label">Videos I watched <span class="sv">Videor jag tittade på · ${vs.length}</span></p>
     ${vs.length?vs.map(({v,l})=>`<div class="q" style="background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;margin:8px 0">
       <b style="font-size:18px">${escW(v.t)}</b> <span class="sv" style="display:inline;font-size:14px">${escW(v.ch)} · ${["","😐","🙂","🤩"][l.stars||0]}${l.word?" · 📝 "+escW(l.word):""}</span>
-      ${l.guess?`<div class="row2"><span>🤔 ${v.pre?v.pre[0]:"My guess"}</span><b>${escW(l.guess)}</b></div>`:""}
+      ${l.guess?`<div class="row2"><span>${v.pre?v.pre[0]:"My guess"}</span><b>${escW(l.guess)}</b></div>`:""}
       ${(v.think||[]).map((q,i)=>{ const has=l.ans&&l.ans[i]; return `<div class="row2 ${has?"favq":""}" ${has?`data-fav="${v.id}|${i}" style="cursor:pointer"`:""}><span>${i+1}. ${q[0]}</span><b>${has?escW(l.ans[i])+(favOf(l)===i?" ⭐":""):(l.told&&l.told[i]?"💬 told my teacher":"—")}</b></div>`; }).join("")}
       ${logbookBox(v,l)}
       ${l.chk?`<div class="note" style="color:var(--green);font-weight:900">✔ Checked by teacher · ${l.chk}</div>`:""}</div>`).join("")
       :`<p class="note">No videos yet today. / Inga videor än idag.</p>`}
-    <div class="opts" style="justify-content:flex-start"><a class="next" href="../watch/" style="background:var(--pink);color:#fff;text-decoration:none">🎬 Watch & think</a></div></div>`;
+    <div class="opts" style="justify-content:flex-start"><a class="next" href="../watch/" style="background:var(--pink);color:#fff;text-decoration:none">Watch & think</a></div></div>`;
 }
 if(!window._favWired){ window._favWired=true; document.addEventListener("click",e=>{ const r=e.target.closest("[data-fav]"); if(!r) return;
   const [id,i]=r.dataset.fav.split("|"); const W=watchLog(); if(!W.log||!W.log[id]) return; W.log[id].fav=+i; try{ localStorage.setItem("aJugar-watch",JSON.stringify(W)); }catch(err){}

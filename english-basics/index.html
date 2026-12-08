@@ -193,6 +193,7 @@ const ACTS = [
 ];
 
 const FA_ = window.FRESCA_ASSETS || {}, IMGP = "../img/";
+const noEmo = t => String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{FE0F}\u{200D}]/gu,"").replace(/\s{2,}/g," ").trim();
 const BACKICO = `<img class="ui" src="${IMGP}fresca/ui/volver.webp" alt="">`;
 const frStarsEN = () => `<span class="fr-stars"><img class="ui" src="${IMGP}fresca/ui/estrella.webp" alt="⭐"><span id="starCount">${state.stars}</span></span>`;
 const secIco = (k, emo) => (FA_.sections||{})[k] ? `<img src="${IMGP+FA_.sections[k]}" alt="">` : `<span class="fr-prov" title="provisional">${emo}</span>`;
@@ -207,7 +208,7 @@ function menu(){
     <div class="fr-bubble" style="margin-top:12px">Hi! I'm Pera. Let's play!<span class="sv">Hej! Jag heter Pera. Nu spelar vi!</span></div></div></div>
   ${missionPanel()}
   <div class="fr-panel"><h2 class="fr-h2">1. Choose a topic <span class="sv">Välj ett tema</span></h2>
-    <div class="fr-chips">${Object.entries(TOPICS).map(([k,v])=>`<button class="topic fr-chip" aria-pressed="${k===state.topic}" data-t="${k}">${v.name}</button>`).join("")}</div>
+    <div class="fr-chips">${Object.entries(TOPICS).map(([k,v])=>`<button class="topic fr-chip" aria-pressed="${k===state.topic}" data-t="${k}">${noEmo(v.name)}</button>`).join("")}</div>
     <p class="fr-muted" style="margin:var(--sp-3) 0 0">${TOPICS[state.topic].sentences?"Det här temat gäller för alla spel, även meningar och luckor.":"Temat gäller för: Match, What is it?, Listen, Spell och Memory."}</p></div>
   <div class="fr-panel" style="margin-top:var(--sp-4)"><h2 class="fr-h2">2. Choose a game <span class="sv">Välj ett spel</span></h2>
     <div class="fr-grid fr-grid--acts">${ACTS.map(a=>`<button class="act fr-card fr-act" data-a="${a.id}"><span class="fr-act__ico">${gt[a.id]?`<img src="${IMGP+gt[a.id]}" alt="">`:`<span class="fr-prov" title="provisional">${a.ico}</span>`}</span><span class="fr-card__title">${a.t}</span><span class="fr-card__sub">${a.sv}</span></button>`).join("")}</div></div>
@@ -274,7 +275,7 @@ function confetti(){
   const e=["⭐","🎉","✨","🌟","🎊"];
   for(let i=0;i<26;i++){ const s=document.createElement("div"); s.className="confetti"; s.textContent=rnd(e); s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(1.6+Math.random()*1.8)+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),3600); }
 }
-function speakBtn(text){ return canSpeak?`<button class="speak" data-say="${text}">🔊</button>`:""; }
+function speakBtn(text){ return canSpeak?`<button class="speak" data-say="${text}"><img class="ui" src="../img/fresca/ui/sonido.webp" alt="Listen"></button>`:""; }
 function wireSpeak(root){ root.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say)); }
 
 /* generic question-runner */
@@ -343,9 +344,9 @@ GAMES.listen = function(){
   runQuestions(GAMES.listen, "Listen and click the picture", "Lyssna och klicka på bilden", qs, (stage,[w,p],done)=>{
     const opts = shuffle([[w,p], ...shuffle(items().filter(x=>x[0]!==w)).slice(0,3)]);
     stage.innerHTML = `
-      ${canSpeak?`<button class="speak" id="play" style="font-size:34px;padding:12px 28px">🔊 Lyssna / Listen</button>`:""}
+      ${canSpeak?`<button class="speak" id="play" style="font-size:34px;padding:12px 28px"><img class="ui" src="../img/fresca/ui/sonido.webp" alt="Listen"> Lyssna / Listen</button>`:""}
       <div id="showw" style="font-size:40px;font-weight:900;margin-top:8px;${canSpeak?'visibility:hidden':''}">${w}</div>
-      ${canSpeak?`<button class="hint" id="showbtn">👀 Show the word / Visa ordet</button>`:""}
+      ${canSpeak?`<button class="hint" id="showbtn">Show the word / Visa ordet</button>`:""}
       <div class="pics">${opts.map(([ow,op])=>`<button class="picbtn" data-o="${ow}">${picHTML(op,90)}</button>`).join("")}</div>
       <div class="feedback" id="fb"></div>`;
     if(canSpeak){ stage.querySelector("#play").onclick=()=>say(w); stage.querySelector("#showbtn").onclick=()=>{stage.querySelector("#showw").style.visibility="visible";}; setTimeout(()=>say(w),350); }
@@ -366,7 +367,7 @@ GAMES.spell = function(){
     stage.innerHTML = `<div class="bigpic">${picHTML(p)}</div>
       <div class="slots">${w.split("").map(()=>`<div class="slot"></div>`).join("")}</div>
       <div class="tiles">${letters.map((o,k)=>`<button class="letter" data-l="${o.l}" data-k="${k}">${o.l}</button>`).join("")}</div>
-      <button class="hint" id="hint">💡 Help / Hjälp</button>
+      <button class="hint" id="hint"><img class="ui" src="../img/fresca/ui/pista.webp" alt=""> Help / Hjälp</button>
       <div class="feedback" id="fb"></div>`;
     let pos=0, first=true;
     const slots = stage.querySelectorAll(".slot");
@@ -412,7 +413,7 @@ GAMES.sentence = function(){
     stage.innerHTML = `<div class="bigpic" style="font-size:90px;min-height:110px">${p}</div>
       <div class="slots">${words.map(()=>`<div class="slot wslot"></div>`).join("")}</div>
       <div class="tiles">${tiles.map(t=>`<button class="word" data-w="${t.w}">${t.w}</button>`).join("")}</div>
-      <button class="hint" id="hint">💡 Help / Hjälp</button>
+      <button class="hint" id="hint"><img class="ui" src="../img/fresca/ui/pista.webp" alt=""> Help / Hjälp</button>
       <div class="feedback" id="fb"></div>`;
     let pos=0, first=true;
     const slots = stage.querySelectorAll(".slot");

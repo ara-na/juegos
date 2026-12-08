@@ -63,17 +63,17 @@ GAMES.read = function(){
   if(pool.length<2) pool = pool.concat(shuffle(READS.filter(r=>!r.pack)));
   const picked = pool.slice(0,2);
   const qs = []; picked.forEach(r => shuffle(r.qs).slice(0,2).forEach(q => qs.push({r,q})));
-  runQuestions(GAMES.read, "Read and answer", "Läs texten och svara – tryck 💡 om du vill se var svaret finns", qs, (stage,{r,q},done)=>{
+  runQuestions(GAMES.read, "Read and answer", "Läs texten och svara – tryck på ledtråden om du vill se var svaret finns", qs, (stage,{r,q},done)=>{
     const [question, opts, ans, s] = q;
     const order = shuffle(opts.map((o,i)=>({o,i})));
     stage.innerHTML = `
       <div class="readbox">
-        <div class="rtitle"><span class="rpic">${r.pic}</span><b>${r.t}</b><button class="hint" id="rsay" style="margin-left:auto">🔊</button></div>
+        <div class="rtitle"><span class="rpic">${r.pic}</span><b>${r.t}</b><button class="hint" id="rsay" style="margin-left:auto"><img class="ui" src="../img/fresca/ui/sonido.webp" alt="Listen"></button></div>
         <p class="rtext">${r.text.map((x,k)=>`<span class="rs" data-s="${k}">${x}</span>`).join(" ")}</p>
       </div>
       <div class="gapline" style="margin-top:10px">${question}</div>
       <div class="ropts">${order.map(({o,i})=>`<button class="ropt" data-i="${i}"><span class="rp">${o[1]}</span><span>${o[0]}</span></button>`).join("")}</div>
-      <button class="hint" id="where">💡 Where is the answer? / Var står svaret?</button>
+      <button class="hint" id="where"><img class="ui" src="../img/fresca/ui/pista.webp" alt=""> Where is the answer? / Var står svaret?</button>
       <div class="feedback" id="fb"></div>`;
     let first = true;
     stage.querySelector("#rsay").onclick = () => say(r.text.join(" "));

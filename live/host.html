@@ -33,11 +33,11 @@ const JOIN = "ara-na.github.io/juegos/live";
 const TX = {
  sv:{ title:"Live-quiz", cls:"1. Välj klass", unit:"2. Välj tema", count:"3. Antal frågor", secs:"4. Sekunder per fråga", opts:"5. Svarsalternativ", easy:"lätt", create:"Skapa spel",
       join:"Gå till", code:"och skriv koden", players:"spelare", start:"Starta! ▶", waiting:"Väntar på spelare…", answered:"har svarat",
-      next:"Nästa ➜", reveal:"Visa svaret", top:"Topplista", podium:"Prispallen", close:"Avsluta och radera spelet", closed:"Spelet är raderat. ¡Chao pescao!",
+      next:"Nästa", reveal:"Visa svaret", top:"Topplista", podium:"Prispallen", close:"Avsluta och radera spelet", closed:"Spelet är raderat. ¡Chao pescao!",
       q:"Fråga", of:"av", again:"Nytt spel", note:"Spelet raderas automatiskt när du stänger den här fliken.", kick:"Klicka på en spelare för att ta bort den." },
  en:{ title:"Live quiz", cls:"1. Choose a class", unit:"2. Choose a unit", count:"3. Number of questions", secs:"4. Seconds per question", opts:"5. Answer options", easy:"easy", create:"Create game",
       join:"Go to", code:"and enter the code", players:"players", start:"Start! ▶", waiting:"Waiting for players…", answered:"have answered",
-      next:"Next ➜", reveal:"Show answer", top:"Leaderboard", podium:"Podium", close:"End and delete the game", closed:"The game has been deleted. ¡Chao pescao!",
+      next:"Next", reveal:"Show answer", top:"Leaderboard", podium:"Podium", close:"End and delete the game", closed:"The game has been deleted. ¡Chao pescao!",
       q:"Question", of:"of", again:"New game", note:"The game is deleted automatically when you close this tab.", kick:"Click a player to remove them." }
 };
 let cfg = {g:"ak7", u:null, n:10, s:20, o:4};
@@ -63,7 +63,7 @@ function buildQuestions(U, n){
     return others.length>=1 ? {html:pic(p), opts:shuffle([w,...others]), ans:w, say:null} : null; }).filter(Boolean);
   const gaps = shuffle(U.gaps||[]).map(([s,opts,ans,p,gl])=>({html:`${pic(p)}<div class="lsent">${esc(s).replace("___",'<b class="gap">?</b>')}</div>${gl?`<div class="lgloss">${esc(tr(gl.t))}</div>`:""}`,
       opts:shuffle([ans,...shuffle(opts.filter(o=>o!==ans)).slice(0,(cfg.o||4)-1)]), ans, say:s}));
-  const qa = shuffle(U.qa||[]).map(([q,a])=>({html:`<div class="lsent">💬 ${esc(q)}</div>`, opts:shuffle([a,...shuffle(qaWrong(U.qa||[],a,(cfg.o||4)-1)).slice(0,(cfg.o||4)-1).map(x=>x[1])]), ans:a, say:q}));
+  const qa = shuffle(U.qa||[]).map(([q,a])=>({html:`<div class="lsent">${esc(q)}</div>`, opts:shuffle([a,...shuffle(qaWrong(U.qa||[],a,(cfg.o||4)-1)).slice(0,(cfg.o||4)-1).map(x=>x[1])]), ans:a, say:q}));
   const want = {p:Math.round(n*.45), g:Math.round(n*.3)}; want.q = n-want.p-want.g;
   let out=[...pool.slice(0,want.p),...gaps.slice(0,want.g),...qa.slice(0,want.q)];
   const rest=shuffle([...pool.slice(want.p),...gaps.slice(want.g),...qa.slice(want.q)]);
@@ -74,10 +74,10 @@ function buildQuestions(U, n){
 /* ---------------- setup ---------------- */
 function setup(){
   const G=GROUPS[cfg.g]; if(!G.units.includes(cfg.u)) cfg.u=G.current; const t=T();
-  app.innerHTML = `<a class="home" href="../index.html">🏠 ¡A jugar!</a>
-  <header><h1 class="outline"><span class="w1">¡En</span> <span class="w3">directo!</span><span class="sub">📡 ${t.title}</span></h1></header>
+  app.innerHTML = `<a class="home" href="../index.html">¡A jugar!</a>
+  <header><h1 class="outline"><span class="w1">¡En</span> <span class="w3">directo!</span><span class="sub">${t.title}</span></h1></header>
   <div class="panel"><p class="label">${t.cls}</p><div class="pick">${Object.entries(GROUPS).map(([k,g])=>`<button data-g="${k}" class="${k===cfg.g?"on":""}">${esc(g.name)}</button>`).join("")}</div></div>
-  <div class="panel"><p class="label">${t.unit}</p><div class="pick">${G.units.map(id=>`<button data-u="${id}" class="${id===cfg.u?"on":""}">${UNITS[id].icon} ${esc(UNITS[id].title)}</button>`).join("")}</div></div>
+  <div class="panel"><p class="label">${t.unit}</p><div class="pick">${G.units.map(id=>`<button data-u="${id}" class="${id===cfg.u?"on":""}">${esc(UNITS[id].title)}</button>`).join("")}</div></div>
   <div class="panel" style="display:flex;flex-wrap:wrap;gap:30px">
    <div><p class="label">${t.count}</p><div class="pick">${[5,10,15,20].map(n=>`<button data-n="${n}" class="${n===cfg.n?"on":""}">${n}</button>`).join("")}</div></div>
    <div><p class="label">${t.secs}</p><div class="pick">${[10,20,30,60].map(n=>`<button data-s="${n}" class="${n===cfg.s?"on":""}">${n}</button>`).join("")}</div></div>
@@ -89,7 +89,7 @@ function setup(){
   app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ cfg.n=+b.dataset.n; sv(); setup(); });
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ cfg.s=+b.dataset.s; sv(); setup(); });
   app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{ cfg.o=+b.dataset.o; sv(); setup(); });
-  document.getElementById("go").onclick = ()=>create().catch(e=>{ document.getElementById("err").textContent = "⚠️ "+e.message; });
+  document.getElementById("go").onclick = ()=>create().catch(e=>{ document.getElementById("err").textContent = ""+e.message; });
 }
 
 /* ---------------- game state ---------------- */
@@ -116,10 +116,10 @@ function lobby(){
   app.innerHTML = `<div class="lobby">
     <div class="joinbox panel"><div class="sub">${t.join}</div><div class="url">${JOIN}</div><div class="sub">${t.code}</div><div class="code">${code.slice(0,2)} ${code.slice(2)}</div></div>
     <div class="qr panel">${qr}</div></div>
-    <div class="panel"><p class="label">👥 ${list.length} ${t.players} <span class="sub">${list.length?t.kick:t.waiting}</span></p>
+    <div class="panel"><p class="label">${list.length} ${t.players} <span class="sub">${list.length?t.kick:t.waiting}</span></p>
      <div class="plist">${list.map(([id,p])=>`<button class="pl" data-id="${id}"><img src="${IMG}pj/${p.av}_icon.webp" alt=""><span>${esc(p.name)}</span></button>`).join("")}</div></div>
     <div style="text-align:center"><button class="go" id="start" ${list.length?"":"disabled"}>${t.start}</button></div>
-    <footer>🔒 ${t.note}</footer>`;
+    <footer>${t.note}</footer>`;
   app.querySelectorAll(".pl").forEach(b=>b.onclick=()=>remove(R(`players/${code}/${b.dataset.id}`)));
   document.getElementById("start").onclick = ()=>ask(0);
 }
@@ -128,7 +128,7 @@ async function ask(i){
   await remove(R(`responses/${code}/${i-1}`)).catch(()=>{});
   await update(R("games/"+code), {state:"question", q:i, qStart:serverTimestamp(), correct:null});
   const q=QS[i], t=T();
-  app.innerHTML = `<div class="topbar"><div class="qnum">${t.q} ${i+1} ${t.of} ${QS.length}</div><div style="flex:1"></div><div class="stars">🔑 ${code}</div></div>
+  app.innerHTML = `<div class="topbar"><div class="qnum">${t.q} ${i+1} ${t.of} ${QS.length}</div><div style="flex:1"></div><div class="stars">${code}</div></div>
    <div class="clock" id="clock"><i style="width:100%"></i></div>
    <div class="board"><div class="prompt">${q.html}</div>
     <div class="lans">${q.opts.map((o,k)=>`<div class="la c${k}"><span class="k">${"▲●■★"[k]}</span>${esc(o)}</div>`).join("")}</div>
@@ -159,11 +159,11 @@ async function reveal(){
   await update(R("games/"+code), {state:"reveal", correct:key, top});
   say(q.say ? q.say.replace("___", q.ans) : q.ans);
   const t=T(), max=Math.max(1,...dist);
-  app.innerHTML = `<div class="topbar"><div class="qnum">${t.q} ${i+1} ${t.of} ${QS.length}</div><div style="flex:1"></div><div class="stars">🔑 ${code}</div></div>
+  app.innerHTML = `<div class="topbar"><div class="qnum">${t.q} ${i+1} ${t.of} ${QS.length}</div><div style="flex:1"></div><div class="stars">${code}</div></div>
    <div class="board"><div class="prompt small">${q.html}</div>
     <div class="lans">${q.opts.map((o,k)=>`<div class="la c${k} ${k===key?"right":"wrong"}"><span class="k">${"▲●■★"[k]}</span>${esc(o)}<b class="dist">${dist[k]||0}</b></div>`).join("")}</div></div>
-   <div class="panel"><p class="label">🏆 ${t.top}</p>${top.map((p,k)=>`<div class="row"><span class="pos">${k+1}</span><img src="${IMG}pj/${p.av}_icon.webp" alt=""><b>${esc(p.name)}</b><span class="pts">${p.s}</span></div>`).join("")}</div>
-   <div style="text-align:center"><button class="go" id="nx">${i+1<QS.length?t.next:"🏆 "+t.podium}</button></div>`;
+   <div class="panel"><p class="label">${t.top}</p>${top.map((p,k)=>`<div class="row"><span class="pos">${k+1}</span><img src="${IMG}pj/${p.av}_icon.webp" alt=""><b>${esc(p.name)}</b><span class="pts">${p.s}</span></div>`).join("")}</div>
+   <div style="text-align:center"><button class="go" id="nx">${i+1<QS.length?t.next:""+t.podium}</button></div>`;
   document.getElementById("nx").onclick = ()=> i+1<QS.length ? ask(i+1) : end();
 }
 async function end(){
@@ -174,7 +174,7 @@ async function end(){
   const order=[1,0,2];
   app.innerHTML = `<div class="board winner"><img src="${IMG}chao.webp" alt="" style="width:min(300px,60vw)">
    <div class="podium">${order.filter(k=>top[k]).map(k=>`<div class="step s${k}"><img src="${IMG}pj/${top[k].av}_card.webp" alt=""><b>${esc(top[k].name)}</b><span>${top[k].s}</span><div class="blk">${k+1}</div></div>`).join("")}</div>
-   <div class="ctrl"><button class="big" id="close">🗑️ ${t.close}</button></div></div>`;
+   <div class="ctrl"><button class="big" id="close">${t.close}</button></div></div>`;
   for(let k=0;k<40;k++){ const s=document.createElement("div"); s.className="confetti"; s.textContent=rnd(["⭐","🎉","✨","🌟","🎊"]); s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(1.6+Math.random()*1.8)+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),3600); }
   document.getElementById("close").onclick = closeGame;
 }

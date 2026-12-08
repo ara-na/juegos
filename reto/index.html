@@ -86,15 +86,15 @@ function say(t){ try{ speechSynthesis.cancel(); const en = G && G.U && G.U.targe
 
 const TX = {
  sv:{ title:"Klassen mot Fresca", group:"1. Välj klass", unit:"2. Välj tema", count:"3. Antal frågor", secs:"4. Sekunder per fråga", start:"¡A jugar!",
-      clase:"Klassen", q:"Fråga", of:"av", reveal:"Visa svaret", next:"Nästa ➜", read:"🔊 Läs upp", pause:"⏸ Paus", resume:"▶ Fortsätt",
-      full:"⛶ Helskärm", menu:"← Meny", keys:"Tangenter: A B C = svar · Mellanslag = visa svar / nästa · R = läs upp · P = paus",
+      clase:"Klassen", q:"Fråga", of:"av", reveal:"Visa svaret", next:"Nästa", read:"Läs upp", pause:"⏸ Paus", resume:"▶ Fortsätt",
+      full:"Helskärm", menu:"Meny", keys:"Tangenter: A B C = svar · Mellanslag = visa svar / nästa · R = läs upp · P = paus",
       howPic:"Vad heter det på spanska?", howPicEn:"Vad heter det på engelska?", howGap:"Vilket ord saknas?", howQa:"Vilket är det bästa svaret?",
-      win:"¡Ganó la clase!", lose:"¡Ganó Fresca!", tie:"¡Empate!", again:"🔁 Otra vez", howto:"Visa på tavlan. Klassen svarar högt tillsammans – läraren klickar på svaret." },
+      win:"¡Ganó la clase!", lose:"¡Ganó Fresca!", tie:"¡Empate!", again:"Otra vez", howto:"Visa på tavlan. Klassen svarar högt tillsammans – läraren klickar på svaret." },
  en:{ title:"The class vs Fresca", group:"1. Choose a class", unit:"2. Choose a unit", count:"3. Number of questions", secs:"4. Seconds per question", start:"¡A jugar!",
-      clase:"The class", q:"Question", of:"of", reveal:"Show answer", next:"Next ➜", read:"🔊 Read aloud", pause:"⏸ Pause", resume:"▶ Resume",
-      full:"⛶ Full screen", menu:"← Menu", keys:"Keys: A B C = answer · Space = show answer / next · R = read aloud · P = pause",
+      clase:"The class", q:"Question", of:"of", reveal:"Show answer", next:"Next", read:"Read aloud", pause:"⏸ Pause", resume:"▶ Resume",
+      full:"Full screen", menu:"Menu", keys:"Keys: A B C = answer · Space = show answer / next · R = read aloud · P = pause",
       howPic:"What is it in Spanish?", howPicEn:"What is it in English?", howGap:"Which word is missing?", howQa:"Which is the best answer?",
-      win:"¡Ganó la clase!", lose:"¡Ganó Fresca!", tie:"¡Empate!", again:"🔁 Otra vez", howto:"Project this. The class answers out loud together – the teacher clicks the answer." }
+      win:"¡Ganó la clase!", lose:"¡Ganó Fresca!", tie:"¡Empate!", again:"Otra vez", howto:"Project this. The class answers out loud together – the teacher clicks the answer." }
 };
 let cfg = {g:"myp12", u:null, n:10, s:20};
 try{ Object.assign(cfg, JSON.parse(localStorage.getItem("aJugar-reto")||"{}")); }catch(e){}
@@ -133,7 +133,7 @@ function recordTrophies(g, game){
 }
 function shelf(g){
   const r=trophyRec(g), L=GROUPS[g].lang==="sv"?"sv":"en";
-  return `<div class="panel"><p class="label">🏆 ${L==="sv"?"Klassens troféer":"Class trophies"} <span style="font-weight:800;color:var(--soft);font-size:14px">· ${r.wins}/${r.games} ${L==="sv"?"segrar":"wins"}${r.streak>1?` · 🔥 ${r.streak}`:""}</span></p>
+  return `<div class="panel"><p class="label">${L==="sv"?"Klassens troféer":"Class trophies"} <span style="font-weight:800;color:var(--soft);font-size:14px">· ${r.wins}/${r.games} ${L==="sv"?"segrar":"wins"}${r.streak>1?` · ${r.streak}`:""}</span></p>
     <div class="trophies">${TROPHIES.map(t=>{ const on=r.got.includes(t.id); return `<div class="tro ${on?"on":""}" title="${esc(t.d[L])}"><span class="ti">${on?t.i:"❔"}</span><b>${esc(t.n[L])}</b><small>${esc(t.d[L])}</small></div>`; }).join("")}</div></div>`;
 }
 
@@ -142,18 +142,18 @@ function setup(){
   const G = GROUPS[cfg.g]; if(!G.units.includes(cfg.u)) cfg.u = G.current;
   const t = T();
   app.innerHTML = `
-  <a class="home" href="../index.html">🏠 ¡A jugar!</a>
-  <header><h1 class="outline"><span class="w1">¡Reto</span> <span class="w2">de</span> <span class="w3">clase!</span><span class="sub">🏆 ${t.title}</span></h1></header>
+  <a class="home" href="../index.html">¡A jugar!</a>
+  <header><h1 class="outline"><span class="w1">¡Reto</span> <span class="w2">de</span> <span class="w3">clase!</span><span class="sub">${t.title}</span></h1></header>
   <div class="fresca-row"><img class="fresca" src="${IMG}fresca.webp" alt="Fresca"><div class="bubble">${t.howto}</div></div>
   <div class="panel"><p class="label">${t.group}</p><div class="pick">${Object.entries(GROUPS).map(([k,g])=>`<button data-g="${k}" class="${k===cfg.g?"on":""}">${esc(g.name)}</button>`).join("")}</div></div>
-  <div class="panel"><p class="label">${t.unit}</p><div class="pick">${G.units.map(id=>{const u=UNITS[id]; return `<button data-u="${id}" class="${id===cfg.u?"on":""} ${id===G.current?"now":""}">${u.icon} ${esc(u.title)}</button>`;}).join("")}</div></div>
+  <div class="panel"><p class="label">${t.unit}</p><div class="pick">${G.units.map(id=>{const u=UNITS[id]; return `<button data-u="${id}" class="${id===cfg.u?"on":""} ${id===G.current?"now":""}">${esc(u.title)}</button>`;}).join("")}</div></div>
   <div class="panel" style="display:flex;flex-wrap:wrap;gap:30px">
     <div><p class="label">${t.count}</p><div class="pick">${[5,10,15,20].map(n=>`<button data-n="${n}" class="${n===cfg.n?"on":""}">${n}</button>`).join("")}</div></div>
     <div><p class="label">${t.secs}</p><div class="pick">${[10,20,30,0].map(n=>`<button data-s="${n}" class="${n===cfg.s?"on":""}">${n||"∞"}</button>`).join("")}</div></div>
   </div>
   <div style="text-align:center"><button class="go" id="go">${t.start}</button></div>
   ${shelf(cfg.g)}
-  <footer>✏️ Fresca: diseño de Elliot · <a href="../live/host.html" style="color:inherit">📡 ¡En directo! – live quiz</a></footer>`;
+  <footer>Fresca: diseño de Elliot · <a href="../live/host.html" style="color:inherit">¡En directo! – live quiz</a></footer>`;
   const sv = () => { try{ localStorage.setItem("aJugar-reto", JSON.stringify(cfg)); }catch(e){} };
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ cfg.g=b.dataset.g; cfg.u=GROUPS[cfg.g].current; sv(); setup(); });
   app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{ cfg.u=b.dataset.u; sv(); setup(); });
@@ -173,7 +173,7 @@ function buildQuestions(U, n){
     if(others.length===2) pool.push({kind:"pic", prompt:pic(p), say:null, opts:shuffle([w,...others]), ans:w});
   });
   const gaps = shuffle(U.gaps||[]).map(([s,opts,ans,p,gl])=>({kind:"gap", prompt:`${pic(p)}<div>${esc(s).replace("___",'<b class="gap">?</b>')}</div>`, gloss:gl?tr(gl.t):"", say:s, full:s.replace("___",ans), opts:shuffle([ans,...shuffle(opts.filter(o=>o!==ans)).slice(0,2)]), ans}));
-  const qa = shuffle(U.qa||[]).map(([q,a])=>({kind:"qa", prompt:`💬 ${esc(q)}`, say:q, full:q+" "+a, opts:shuffle([a,...shuffle(qaWrong(U.qa||[],a,2)).slice(0,2).map(x=>x[1])]), ans:a}));
+  const qa = shuffle(U.qa||[]).map(([q,a])=>({kind:"qa", prompt:`${esc(q)}`, say:q, full:q+" "+a, opts:shuffle([a,...shuffle(qaWrong(U.qa||[],a,2)).slice(0,2).map(x=>x[1])]), ans:a}));
   // mix: ~45% vocab, ~30% gaps, ~25% qa
   const want = {pic:Math.round(n*.45), gap:Math.round(n*.3)}; want.qa = n - want.pic - want.gap;
   let out = [...pool.slice(0,want.pic), ...gaps.slice(0,want.gap), ...qa.slice(0,want.qa)];

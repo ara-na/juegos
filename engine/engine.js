@@ -17,15 +17,15 @@ window.UNITS = window.UNITS || {};
 const G = window.GROUP;
 const L = G.lang || "en";
 const S = {
-  en:{ practice:"Spanish practice", chooseUnit:"Choose a unit", now:"NOW", units:"← Units", back:"← Menu",
+  en:{ practice:"Spanish practice", chooseUnit:"Choose a unit", now:"NOW", units:"Units", back:"Menu",
        chooseTopic:"1. Choose a topic", chooseGame:"2. Choose a game",
        topicNote:"The topic is used in the first five games. The last three mix the whole unit.",
-       stickers:"🏅 My stickers", toNext:n=>`${n} ⭐ to the next sticker`, meaning:"ENGLISH", gloss:"EN:",
-       help:"💡 Help", showWord:"👀 Show the word", tryAgain:"¡Otra vez! Try again 🙂", listenAgain:"¡Escucha otra vez! Listen again 👂",
-       youGot:n=>`You got ${n} ⭐`, newSticker:"¡Nueva pegatina! New sticker!", again:"🔁 Otra vez", menu:"🏠 Menu",
-       album:"📒 My album", seeAlbum:"Open my album 📒", title:"Your title", ach:"🏅 Achievements", rare:"✨ Rare stickers", gold:"🥇 Gold stickers", legend:"👑 Legendary", common:"⭐ Common stickers",
+       stickers:"My stickers", toNext:n=>`${n} ${UI("star","⭐")} to the next sticker`, meaning:"ENGLISH", gloss:"EN:",
+       help:"Help", showWord:"Show the word", tryAgain:"¡Otra vez! Try again", listenAgain:"¡Escucha otra vez! Listen again",
+       youGot:n=>`You got ${n}`, newSticker:"¡Nueva pegatina! New sticker!", again:"Otra vez", menu:"Menu",
+       album:"My album", seeAlbum:"Open my album", title:"Your title", ach:"Achievements", rare:"Rare stickers", gold:"Gold stickers", legend:"Legendary", common:"Common stickers",
        goldHow:"Play a perfect game (no mistakes) in a unit to get its gold sticker.", soon:"Coming soon", newAch:"New achievement!", newGold:"New gold sticker!",
-       showTeacher:"Complete the album and show it to your teacher 😉", colNew:"New stickers", colFrom:"from", colHow:"special: they can turn up instead of a normal sticker", colNum:"stickers", next:"next title at", maxTitle:"Top title!",
+       showTeacher:"Complete the album and show it to your teacher", colNew:"New stickers", colFrom:"from", colHow:"special: they can turn up instead of a normal sticker", colNum:"stickers", next:"next title at", maxTitle:"Top title!",
        escape:"Escape room: present, ser/estar/tener/ir, future, perfect, gerund", hello:"¡Hola! I'm %N, Fresca's friend. Choose a unit!", pick:"¡Vamos! Pick a topic and a game.",
        footer:"No accounts, no personal data. Your stars are saved only on this computer.",
        g:{ match:["Match it","Pair the Spanish word with its meaning","Click a meaning, then the Spanish word"],
@@ -36,16 +36,16 @@ const S = {
            sentence:["Make a sentence","Put the words in order","Click the words in the right order"],
            gap:["Fill the gap","Choose the missing word","Choose the word that completes the sentence"],
            qa:["Question & answer","Find the right answer","Read (or listen to) the question and choose the best answer"],
-           read:["Lee y responde","Read a short text and answer","Read the text and choose the answer – 💡 shows where it is"] }, trBtn:"👀 Translation", where:"💡 Where is the answer?" },
-  sv:{ practice:"Spanska", chooseUnit:"Välj ett tema", now:"NU", units:"← Teman", back:"← Meny",
+           read:["Lee y responde","Read a short text and answer","Read the text and choose the answer – shows where it is"] }, trBtn:"Translation", where:"Where is the answer?" },
+  sv:{ practice:"Spanska", chooseUnit:"Välj ett tema", now:"NU", units:"Teman", back:"Meny",
        chooseTopic:"1. Välj ett område", chooseGame:"2. Välj ett spel",
        topicNote:"Området används i de fem första spelen. De tre sista blandar hela temat.",
-       stickers:"🏅 Mina klistermärken", toNext:n=>`${n} ⭐ till nästa klistermärke`, meaning:"SVENSKA", gloss:"SV:",
-       help:"💡 Hjälp", showWord:"👀 Visa ordet", tryAgain:"¡Otra vez! Försök igen 🙂", listenAgain:"¡Escucha otra vez! Lyssna igen 👂",
-       youGot:n=>`Du fick ${n} ⭐`, newSticker:"¡Nueva pegatina! Nytt klistermärke!", again:"🔁 Otra vez", menu:"🏠 Meny",
-       album:"📒 Mitt album", seeAlbum:"Öppna mitt album 📒", title:"Din titel", ach:"🏅 Prestationer", rare:"✨ Sällsynta klistermärken", gold:"🥇 Guldklistermärken", legend:"👑 Legendariska", common:"⭐ Vanliga klistermärken",
+       stickers:"Mina klistermärken", toNext:n=>`${n} ${UI("star","⭐")} till nästa klistermärke`, meaning:"SVENSKA", gloss:"SV:",
+       help:"Hjälp", showWord:"Visa ordet", tryAgain:"¡Otra vez! Försök igen", listenAgain:"¡Escucha otra vez! Lyssna igen",
+       youGot:n=>`Du fick ${n}`, newSticker:"¡Nueva pegatina! Nytt klistermärke!", again:"Otra vez", menu:"Meny",
+       album:"Mitt album", seeAlbum:"Öppna mitt album", title:"Din titel", ach:"Prestationer", rare:"Sällsynta klistermärken", gold:"Guldklistermärken", legend:"Legendariska", common:"Vanliga klistermärken",
        goldHow:"Spela en perfekt omgång (inga fel) i ett tema för att få dess guldklistermärke.", soon:"Kommer snart", newAch:"Ny prestation!", newGold:"Nytt guldklistermärke!",
-       showTeacher:"Fyll albumet och visa det för din lärare 😉", colNew:"Nya klistermärken", colFrom:"från", colHow:"special: de kan dyka upp istället för ett vanligt klistermärke", colNum:"klistermärken", next:"nästa titel vid", maxTitle:"Högsta titeln!",
+       showTeacher:"Fyll albumet och visa det för din lärare", colNew:"Nya klistermärken", colFrom:"från", colHow:"special: de kan dyka upp istället för ett vanligt klistermärke", colNum:"klistermärken", next:"nästa titel vid", maxTitle:"Högsta titeln!",
        escape:"Escape room: presens, ser/estar/tener/ir, futurum, perfekt, gerundium", hello:"¡Hola! Jag heter %N och är Frescas kompis. Välj ett tema!", pick:"¡Vamos! Välj ett område och ett spel.",
        footer:"Inga konton, inga personuppgifter. Dina stjärnor sparas bara på den här datorn.",
        g:{ match:["Para ihop","Para ihop det spanska ordet med betydelsen","Klicka på en betydelse och sedan på det spanska ordet"],
@@ -56,7 +56,7 @@ const S = {
            sentence:["Bygg en mening","Sätt orden i rätt ordning","Klicka på orden i rätt ordning"],
            gap:["Fyll i luckan","Välj ordet som saknas","Välj ordet som fattas i meningen"],
            qa:["Fråga & svar","Hitta rätt svar","Läs (eller lyssna på) frågan och välj det bästa svaret"],
-           read:["Lee y responde","Läs en kort text och svara","Läs texten och välj svaret – 💡 visar var det står"] }, trBtn:"👀 Översättning", where:"💡 Var står svaret?" }
+           read:["Lee y responde","Läs en kort text och svara","Läs texten och välj svaret – visar var det står"] }, trBtn:"Översättning", where:"Var står svaret?" }
 }[L];
 
 /* graphic resources come from engine/assets.js (FRESCA_ASSETS); emoji values are provisional placeholders */
@@ -93,6 +93,8 @@ const app = document.getElementById("app");
 const rnd = a => a[Math.floor(Math.random()*a.length)];
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+/* Fase 2: los emojis son recurso de juego; en títulos, etiquetas y botones se quitan */
+const noEmo = t => String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{FE0F}\u{200D}]/gu,"").replace(/\s{2,}/g," ").trim();
 const tr = v => (v && typeof v === "object") ? (v[L] || v.en) : v;
 
 let U = null;          // current unit
@@ -157,7 +159,7 @@ let proClicks=0, proTimer=null;
 function proDoor(){ const f=app.querySelector(".fresca-row .fresca"); if(!f) return; f.style.cursor="pointer";
   f.onclick=()=>{ proClicks++; f.animate([{transform:"rotate(0)"},{transform:"rotate(-12deg)"},{transform:"rotate(0)"}],{duration:250}); clearTimeout(proTimer); proTimer=setTimeout(()=>proClicks=0,2500); if(proClicks>=5) location.href="../pro/"; }; }
 try{ console.log("%c¿Hacker? 🕵️","font:bold 20px monospace;color:#39ff88;background:#141414;padding:4px 8px","\nHay una puerta secreta en esta página. Busca a la mascota y haz clic cinco veces.\n(Det finns en hemlig dörr. Klicka fem gånger på maskoten.)"); }catch(e){}
-function titleInfo(){ let t=TITLES[0], nx=null; TITLES.forEach((x,i)=>{ if(state.stars>=x[0]){ t=x; nx=TITLES[i+1]||null; } }); return {name: state.ach.oro ? "👑 Leyenda" : (isPro()? "🕶️ PRO · "+t[1] : t[1]), next: nx}; }
+function titleInfo(){ let t=TITLES[0], nx=null; TITLES.forEach((x,i)=>{ if(state.stars>=x[0]){ t=x; nx=TITLES[i+1]||null; } }); return {name: state.ach.oro ? "Leyenda" : (isPro()? "🕶️ PRO · "+t[1] : t[1]), next: nx}; }
 /* doradas legendarias: premian constancia, superación y coleccionar (no tiempo ni suerte) */
 const DOR = [
   {id:"d_record",   k:"record",    n:{en:"Record breaker",sv:"Rekordslagare"}, d:{en:"Beat your own Arcade record 5 times",sv:"Slå ditt eget Arcade-rekord 5 gånger"}, ok:()=>((state.arc||{}).beats||0)>=5},
@@ -235,10 +237,10 @@ function albumFr(){ document.body.classList.add("fr");
         <div class="fr-counters">${[[T.alb,nAlb,STICKERS.length],[T.col,nCol,tCol],[T.med,nGold,us.length],[T.ach,nAch,ACH.length],[T.rare,nRare,RARES.length],[T.dor,nDor,DOR.length],[T.leg,nLeg,Object.keys(LEGEND).length]].map(([t,h,a])=>`<span class="fr-counter">${t} ${h}/${a}</span>`).join("")}</div></div>
     </div>
     ${isPro()?`<section class="fr-block"><div class="fr-term fr-term--album"><div class="fr-term__head"><div><h2>&gt; ${L==="sv"?"HEMLIGT KLISTERMÄRKE":"SECRET STICKER"}_</h2><p class="dim">// ${L==="sv"?"Du hittade den hemliga dörren!":"You found the secret door!"}</p></div>${FA.pro?`<img class="fr-term__badge" src="${IMG+FA.pro}" alt="PRO">`:""}</div></div></section>`:""}
-    ${COLS().map(c=>{ const n=ALB.colCount(c); return block(`${c.ico} ${esc(c.nombre.es)}${isNewCol(c)?` <span class="fr-tag fr-tag--inline">${S.now==="NU"?"NY":"NEW"}</span>`:""}`, n, c.items.length,
+    ${COLS().map(c=>{ const n=ALB.colCount(c); return block(`${esc(c.nombre.es)}${isNewCol(c)?` <span class="fr-tag fr-tag--inline">${S.now==="NU"?"NY":"NEW"}</span>`:""}`, n, c.items.length,
       `<div class="fr-shelf fr-shelf--col">${c.items.map((it,i)=>ALB.ownCol(c,i)?`<button class="fr-colst" data-say="${esc(it[1])}"><img src="${colImg(c,i)}" alt="${esc(it[1])}" loading="lazy"><b>${esc(it[1])}</b><small>${esc(colGloss(it))}</small></button>`:`<span class="fr-colst is-locked"><img src="${colImg(c,i)}" alt="" loading="lazy"></span>`).join("")}</div>`,
       `<p class="fr-muted fr-block__note">${S.colHow}</p>`); }).join("")}
-    ${SOON().map(c=>block(`${c.ico} ${esc(c.nombre.es)}`, null, null, `<p class="fr-soon">${UI("lock","🔒")} ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)} · ${c.items.length} ${S.colNum}</p>`)).join("")}
+    ${SOON().map(c=>block(`${esc(c.nombre.es)}`, null, null, `<p class="fr-soon">${UI("lock","🔒")} ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)} · ${c.items.length} ${S.colNum}</p>`)).join("")}
     ${block(T.ach, nAch, ACH.length, `<div class="fr-shelf fr-shelf--medals">${ACH.map(a=>cell(art(a.ico), state.ach[a.id], a.n[L], a.d[L])).join("")}</div>`)}
     ${block(T.rare, nRare, RARES.length, `<div class="fr-shelf fr-shelf--medals">${RARES.map(a=>cell(`<img src="${IMG}${a.rare}.webp" alt="">`, state.ach[a.id], state.ach[a.id]?"":a.n[L], "")).join("")}</div>`)}
     ${block(T.med, nGold, us.length, `<div class="fr-shelf fr-shelf--medals fr-shelf--golds">${us.map(id=>`<div class="fr-goldcell">${goldBadge(UNITS[id], state.gold[id], true)}</div>`).join("")}</div>`, `<p class="fr-muted fr-block__note">${S.goldHow}</p>`)}
@@ -314,9 +316,9 @@ function homeFr(){
     </a>
     <a class="fr-card fr-card--wide" href="../verbos/?lang=${L}"><span class="fr-card__ico">${ico("escape","🔐")}</span><span><span class="fr-card__title">¡Escapa de los verbos!</span><br><span class="fr-card__sub">${S.escape}</span></span></a>
     <a class="fr-card fr-card--wide" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}"><span class="fr-card__ico">${ico("mira","🎬")}</span><span><span class="fr-card__title">Mira y piensa</span><br><span class="fr-card__sub">${L==="sv"?"Korta videor på spanska med frågor":"Short videos in Spanish with questions"}</span></span></a>
-    <div class="fr-card fr-card--wide" id="toAlbum" role="button" tabindex="0"><span class="fr-card__ico">${ico("album","📒")}</span><span><span class="fr-card__title">${S.album.replace(/^\S+\s/,"")}</span><br><span class="fr-card__sub">${esc(ti.name)} · ${ALB.albumCount()}/${STICKERS.length} · ${COLS().length?`${L==="sv"?"samlingar":"collections"} ${nCol}/${tCol}`:""}</span>${COLS().some(isNewCol)?`<br><span class="fr-card__kicker">✨ ${S.colNew}: ${COLS().filter(isNewCol).map(c=>esc(tr(c.nombre)||c.nombre.es)).join(" · ")}</span>`:""}</span><span class="fr-btn fr-btn--main fr-card__cta">${S.seeAlbum.replace(/\s*\S*$/u, m=>/[a-zåäö]/i.test(m)?m:"")}</span></div>
+    <div class="fr-card fr-card--wide" id="toAlbum" role="button" tabindex="0"><span class="fr-card__ico">${ico("album","📒")}</span><span><span class="fr-card__title">${S.album}</span><br><span class="fr-card__sub">${esc(ti.name)} · ${ALB.albumCount()}/${STICKERS.length} · ${COLS().length?`${L==="sv"?"samlingar":"collections"} ${nCol}/${tCol}`:""}</span>${COLS().some(isNewCol)?`<br><span class="fr-card__kicker">${S.colNew}: ${COLS().filter(isNewCol).map(c=>esc(tr(c.nombre)||c.nombre.es)).join(" · ")}</span>`:""}</span><span class="fr-btn fr-btn--main fr-card__cta">${S.seeAlbum.replace(/\s*\S*$/u, m=>/[a-zåäö]/i.test(m)?m:"")}</span></div>
   </div>
-  <p class="fr-muted" style="margin-top:var(--sp-6);text-align:center">✏️ Fresca: diseño original de Elliot · ${S.footer}</p>`;
+  <p class="fr-muted" style="margin-top:var(--sp-6);text-align:center">Fresca: diseño original de Elliot · ${S.footer}</p>`;
   app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{ location.hash = b.dataset.u; });
   const ta = document.getElementById("toAlbum"); ta.onclick = ()=>{ location.hash = "album"; }; ta.onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); ta.onclick(); } };
   proDoor();
@@ -365,7 +367,7 @@ function unitMenuFr(){ document.body.classList.add("fr");
     </div>
   </div>
   <div class="fr-panel"><h2 class="fr-h2">${S.chooseTopic}</h2>
-    <div class="fr-chips">${Object.entries(U.topics).map(([k,v])=>`<button class="topic fr-chip" aria-pressed="${k===cur}" data-t="${k}">${v.icon} ${esc(tr(v.name))}</button>`).join("")}</div>
+    <div class="fr-chips">${Object.entries(U.topics).map(([k,v])=>`<button class="topic fr-chip" aria-pressed="${k===cur}" data-t="${k}">${esc(noEmo(tr(v.name)))}</button>`).join("")}</div>
     <p class="fr-muted" style="margin:var(--sp-3) 0 0">${S.topicNote}</p></div>
   <div class="fr-panel" style="margin-top:var(--sp-4)"><h2 class="fr-h2">${S.chooseGame}</h2>
     <div class="fr-grid fr-grid--acts">${acts.map(a=>`<button class="act fr-card fr-act" data-a="${a.id}"><span class="fr-act__ico">${gt[a.id]?`<img src="${IMG+gt[a.id]}" alt="">`:`<span class="fr-prov" title="provisional">${a.ico}</span>`}</span><span class="fr-card__title">${S.g[a.id][0]}</span><span class="fr-card__sub">${S.g[a.id][1]}</span></button>`).join("")}</div></div>`;
@@ -498,7 +500,7 @@ GAMES.spell = function(){
     stage.innerHTML = `<div class="bigpic">${picHTML(p)}</div>${full!==w?`<div class="gloss">${full.split(" ")[0]} …</div>`:""}
       <div class="slots">${w.split("").map(()=>`<div class="slot"></div>`).join("")}</div>
       <div class="tiles">${shuffle(w.split("")).map(l=>`<button class="letter" data-l="${l}">${l}</button>`).join("")}</div>
-      <button class="hint" id="hint">${S.help}</button><div class="feedback" id="fb"></div>`;
+      <button class="hint" id="hint">${UI("hint","")} ${S.help}</button><div class="feedback" id="fb"></div>`;
     let pos=0, first=true; const slots = stage.querySelectorAll(".slot");
     stage.querySelector("#hint").onclick=()=>{ first=false; say(full); const fb=stage.querySelector("#fb"); fb.textContent=w; setTimeout(()=>{ if(pos<w.length) fb.textContent=""; },1800); };
     stage.querySelectorAll(".letter").forEach(b=>b.onclick=()=>{ if(b.dataset.l===w[pos]){ slots[pos].textContent=w[pos]; slots[pos].classList.add("filled"); b.classList.add("used"); pos++; if(pos===w.length){ say(full); praise(stage.querySelector("#fb"), full); done(first); } } else { first=false; b.classList.add("bad"); setTimeout(()=>b.classList.remove("bad"),400); } });
@@ -523,7 +525,7 @@ GAMES.sentence = function(){
     stage.innerHTML = `<div class="bigpic" style="font-size:90px;min-height:110px">${picHTML(p,90)}</div>
       <div class="slots">${words.map(()=>`<div class="slot wslot"></div>`).join("")}</div>
       <div class="tiles">${shuffle(words).map(t=>`<button class="word" data-w="${esc(t)}">${t}</button>`).join("")}</div>
-      <button class="hint" id="hint">${S.help}</button><div class="feedback" id="fb"></div>`;
+      <button class="hint" id="hint">${UI("hint","")} ${S.help}</button><div class="feedback" id="fb"></div>`;
     let pos=0, first=true; const slots = stage.querySelectorAll(".slot");
     stage.querySelector("#hint").onclick=()=>{ first=false; say(s); const btn=[...stage.querySelectorAll(".word")].find(b=>!b.classList.contains("used")&&b.dataset.w===words[pos]); if(btn){ btn.classList.add("ok"); setTimeout(()=>btn.classList.remove("ok"),900); } };
     stage.querySelectorAll(".word").forEach(b=>b.onclick=()=>{ if(b.dataset.w===words[pos]){ slots[pos].textContent=words[pos]; slots[pos].classList.add("filled"); b.classList.add("used"); pos++; if(pos===words.length){ say(s); praise(stage.querySelector("#fb")); done(first); } } else { first=false; b.classList.add("bad"); setTimeout(()=>b.classList.remove("bad"),400); } });
@@ -542,7 +544,7 @@ GAMES.gap = function(){
 GAMES.qa = function(){
   run("qa", GAMES.qa, shuffle(U.qa).slice(0,8), (stage,[q,a],done)=>{
     const opts = shuffle([a, ...shuffle(qaWrong(U.qa,a,2)).slice(0,2).map(x=>x[1])]);
-    stage.innerHTML = `<div class="question">💬 ${q}</div>${canSpeak?`<button class="speak" id="play">🔊</button>`:""}
+    stage.innerHTML = `<div class="question">${q}</div>${canSpeak?`<button class="speak" id="play">${UI("sound","🔊")}</button>`:""}
       <div class="opts" style="flex-direction:column;align-items:center">${opts.map(o=>`<button class="opt long" data-o="${esc(o)}">${o}</button>`).join("")}</div><div class="feedback" id="fb"></div>`;
     if(canSpeak) stage.querySelector("#play").onclick=()=>say(q);
     let first=true;
@@ -559,7 +561,7 @@ GAMES.read = function(){
       ${r.tr?`<button class="hint" id="rtr" style="font-size:14px">${S.trBtn}</button><div class="gloss" id="rtrt" style="display:none">${esc(tr(r.tr.t))}</div>`:""}</div>
       <div class="gapline" style="margin-top:10px">${esc(question)}</div>
       <div class="ropts">${order.map(({o,i})=>`<button class="ropt" data-i="${i}"><span class="rp">${o[1]}</span><span>${esc(o[0])}</span></button>`).join("")}</div>
-      <button class="hint" id="where">${S.where}</button><div class="feedback" id="fb"></div>`;
+      <button class="hint" id="where">${UI("hint","")} ${S.where}</button><div class="feedback" id="fb"></div>`;
     let first=true; const lit=()=>stage.querySelector(`.rs[data-s="${si}"]`).classList.add("lit");
     if(canSpeak) stage.querySelector("#rsay").onclick=()=>say(r.text.join(" "));
     if(r.tr) stage.querySelector("#rtr").onclick=()=>{ const t=stage.querySelector("#rtrt"); t.style.display=t.style.display==="none"?"block":"none"; };
@@ -570,13 +572,13 @@ GAMES.read = function(){
 
 /* ---------- 🕹️ ARCADE: games for using vocabulary with rhythm ---------- */
 const AR = {
-  en:{ title:"Arcade", sub:"Play fast with the words you know", unit:"Vocabulary", all:"🎲 Everything", best:"Record",
-       snake:"The snake", blq:"Blocks", blqSub:"el, la, los or las? Drop each word in its box!", blqHow:"← → move · ↓ faster · space = drop · on a phone: tap a column", blqWrong:"Oops! It is", blqFew:"This topic has few nouns, so we use all your vocabulary.", pac:"Comecocos", pacSub:"Eat the words in the right order!", pacOrder:"Build the sentence:", pacNot:"Not yet! Which word comes first?", pacHow:"Arrow keys / WASD · swipe on a phone · bonuses: ⚡ faster · 🍒 +1 life · ⭐ ghost shield for 8 s", lad:"Word ladder", ladSub:"Change one letter at a time!", lv3:"3 letters", lv4:"4 letters", lvPro:"🕶️ PRO · 5 letters", ladGo:"Change ONE letter. New word:", ladOne:"Change only one letter!", ladLen:n=>`It needs ${n} letters`, ladNo:"Not that one: look at the clue", ladHint:"💡 Which letter?", ladDone:"Ladder complete!", ladNext:"Next ladder →", proGo:"Reach the last word changing one letter each step. Any real Spanish word counts.", proUnk:"I don't know that word", proPar:"Best known route", proSteps:"Your steps", proUndo:"↩︎ Undo", proShow:"👀 Show a route", proNew:"🔀 Another one", proWin:n=>`Done in ${n} steps!`, proPerfect:"Perfect: the shortest route!", check:"Check", rain:"Word rain", rainSub:"Write the word before it lands!", rainPh:"Write in Spanish…", rainHint:"Accents are a bonus: without them it still counts", rainAcc:"Watch the accent:", fishTip:"Type «pez» to catch the fish 🐟", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
+  en:{ title:"Arcade", sub:"Play fast with the words you know", unit:"Vocabulary", all:"Everything", best:"Record",
+       snake:"The snake", blq:"Blocks", blqSub:"el, la, los or las? Drop each word in its box!", blqHow:"← → move · ↓ faster · space = drop · on a phone: tap a column", blqWrong:"Oops! It is", blqFew:"This topic has few nouns, so we use all your vocabulary.", pac:"Comecocos", pacSub:"Eat the words in the right order!", pacOrder:"Build the sentence:", pacNot:"Not yet! Which word comes first?", pacHow:"Arrow keys / WASD · swipe on a phone · bonuses: ⚡ faster · 🍒 +1 life · ⭐ ghost shield for 8 s", lad:"Word ladder", ladSub:"Change one letter at a time!", lv3:"3 letters", lv4:"4 letters", lvPro:"PRO · 5 letters", ladGo:"Change ONE letter. New word:", ladOne:"Change only one letter!", ladLen:n=>`It needs ${n} letters`, ladNo:"Not that one: look at the clue", ladHint:"Which letter?", ladDone:"Ladder complete!", ladNext:"Next ladder →", proGo:"Reach the last word changing one letter each step. Any real Spanish word counts.", proUnk:"I don't know that word", proPar:"Best known route", proSteps:"Your steps", proUndo:"Undo", proShow:"Show a route", proNew:"Another one", proWin:n=>`Done in ${n} steps!`, proPerfect:"Perfect: the shortest route!", check:"Check", rain:"Word rain", rainSub:"Write the word before it lands!", rainPh:"Write in Spanish…", rainHint:"Accents are a bonus: without them it still counts", rainAcc:"Watch the accent:", fishTip:"Type «pez» to catch the fish 🐟", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
        start:"Press an arrow key (or swipe) to start", lives:"Lives", eat:"Find and eat:",
        wrongW:"Oops! The right one:", howTo:"Arrow keys / WASD · swipe on a phone", fish:"A fish! Eat it for bonus points",
        newBest:"New record!", by:"Snake inspired by Ben's sticker", learnFirst:"Tip: learn the words in the units first, then play here." },
-  sv:{ title:"Arcade", sub:"Spela snabbt med orden du kan", unit:"Ordförråd", all:"🎲 Allt", best:"Rekord",
-       snake:"Ormen", blq:"Blocken", blqSub:"el, la, los eller las? Släpp varje ord i rätt låda!", blqHow:"← → flytta · ↓ snabbare · mellanslag = släpp · på mobilen: tryck på en kolumn", blqWrong:"Hoppsan! Det heter", blqFew:"Temat har få substantiv, så vi använder allt ditt ordförråd.", pac:"Comecocos", pacSub:"Ät orden i rätt ordning!", pacOrder:"Bygg meningen:", pacNot:"Inte än! Vilket ord kommer först?", pacHow:"Piltangenter / WASD · svep på mobilen · bonusar: ⚡ snabbare · 🍒 +1 liv · ⭐ skydd mot spökena i 8 s", lad:"Ordstegen", ladSub:"Byt en bokstav i taget!", lv3:"3 bokstäver", lv4:"4 bokstäver", lvPro:"🕶️ PRO · 5 bokstäver", ladGo:"Byt EN bokstav. Nytt ord:", ladOne:"Byt bara en bokstav!", ladLen:n=>`Det behövs ${n} bokstäver`, ladNo:"Inte det: titta på ledtråden", ladHint:"💡 Vilken bokstav?", ladDone:"Stegen klar!", ladNext:"Nästa stege →", proGo:"Ta dig till sista ordet genom att byta en bokstav i varje steg. Alla riktiga spanska ord räknas.", proUnk:"Det ordet känner jag inte till", proPar:"Kortaste kända väg", proSteps:"Dina steg", proUndo:"↩︎ Ångra", proShow:"👀 Visa en väg", proNew:"🔀 En till", proWin:n=>`Klart på ${n} steg!`, proPerfect:"Perfekt: kortaste vägen!", check:"Kolla", rain:"Ordregnet", rainSub:"Skriv ordet innan det landar!", rainPh:"Skriv på spanska…", rainHint:"Accenter är bonus: utan dem räknas det ändå", rainAcc:"Tänk på accenten:", fishTip:"Skriv «pez» för att fånga fisken 🐟", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
+  sv:{ title:"Arcade", sub:"Spela snabbt med orden du kan", unit:"Ordförråd", all:"Allt", best:"Rekord",
+       snake:"Ormen", blq:"Blocken", blqSub:"el, la, los eller las? Släpp varje ord i rätt låda!", blqHow:"← → flytta · ↓ snabbare · mellanslag = släpp · på mobilen: tryck på en kolumn", blqWrong:"Hoppsan! Det heter", blqFew:"Temat har få substantiv, så vi använder allt ditt ordförråd.", pac:"Comecocos", pacSub:"Ät orden i rätt ordning!", pacOrder:"Bygg meningen:", pacNot:"Inte än! Vilket ord kommer först?", pacHow:"Piltangenter / WASD · svep på mobilen · bonusar: ⚡ snabbare · 🍒 +1 liv · ⭐ skydd mot spökena i 8 s", lad:"Ordstegen", ladSub:"Byt en bokstav i taget!", lv3:"3 bokstäver", lv4:"4 bokstäver", lvPro:"PRO · 5 bokstäver", ladGo:"Byt EN bokstav. Nytt ord:", ladOne:"Byt bara en bokstav!", ladLen:n=>`Det behövs ${n} bokstäver`, ladNo:"Inte det: titta på ledtråden", ladHint:"Vilken bokstav?", ladDone:"Stegen klar!", ladNext:"Nästa stege →", proGo:"Ta dig till sista ordet genom att byta en bokstav i varje steg. Alla riktiga spanska ord räknas.", proUnk:"Det ordet känner jag inte till", proPar:"Kortaste kända väg", proSteps:"Dina steg", proUndo:"Ångra", proShow:"Visa en väg", proNew:"En till", proWin:n=>`Klart på ${n} steg!`, proPerfect:"Perfekt: kortaste vägen!", check:"Kolla", rain:"Ordregnet", rainSub:"Skriv ordet innan det landar!", rainPh:"Skriv på spanska…", rainHint:"Accenter är bonus: utan dem räknas det ändå", rainAcc:"Tänk på accenten:", fishTip:"Skriv «pez» för att fånga fisken 🐟", topos:"Mullvadsjakten", toposSub:"Bonka rätt bild!", tapStart:"Tryck för att börja", keysTp:"Klicka eller tryck · tangenterna 1–9 funkar också", missed:"För långsamt! Rätt svar:", snakeSub:"Ät rätt bild!", soon:"Fler spel kommer snart…",
        start:"Tryck på en piltangent (eller svep) för att börja", lives:"Liv", eat:"Hitta och ät:",
        wrongW:"Hoppsan! Rätt svar:", howTo:"Piltangenter / WASD · svep på mobilen", fish:"En fisk! Ät den för bonuspoäng",
        newBest:"Nytt rekord!", by:"Ormen är inspirerad av Bens klistermärke", learnFirst:"Tips: lär dig orden i temana först, spela sedan här." }
@@ -597,7 +599,7 @@ function arcade(){ document.body.classList.add("arc");
   <header><h1 class="outline"><span class="w2">🕹️ ${AR.title}</span><span class="sub">${esc(G.name)} · ${AR.sub}</span></h1></header>
   <div class="panel"><p class="label">${AR.unit}</p>
     <div class="topics">${groupUnits().map(id=>`<button class="topic ${id===uid?'on':''}" data-au="${id}">${window.UNITS[id].icon} ${esc(window.UNITS[id].title)}</button>`).join("")}</div>
-    <div class="topics" style="margin-top:12px">${[["*",AR.all]].concat(Object.entries(u.topics).map(([k,v])=>[k,v.icon+" "+tr(v.name)])).map(([k,n])=>`<button class="topic ${k===t?'on':''}" data-at="${k}" style="font-size:15px;padding:6px 13px">${esc(n)}</button>`).join("")}</div>
+    <div class="topics" style="margin-top:12px">${[["*",AR.all]].concat(Object.entries(u.topics).map(([k,v])=>[k,noEmo(tr(v.name))])).map(([k,n])=>`<button class="topic ${k===t?'on':''}" data-at="${k}" style="font-size:15px;padding:6px 13px">${esc(n)}</button>`).join("")}</div>
     <p class="note">${AR.learnFirst}</p></div>
   <div class="arcgrid">
     <button class="arcard" id="goSnake"><img class="arlogo" src="${IMG}arcade/snake.webp" alt="${AR.snake}"><span>${AR.snakeSub}</span><i>${UI("trophy","🏆")} ${AR.best}: ${best}</i></button>
@@ -631,7 +633,7 @@ function arcadeFr(){ document.body.classList.add("arc","fr","amb-noche");
   <section class="fr-arcpick">
     <h2 class="fr-h2">${AR.unit}</h2>
     <div class="fr-chips">${groupUnits().map(id=>`<button class="fr-chip" aria-pressed="${id===uid}" data-au="${id}"><span class="fr-code fr-code--chip">${themeCode(lab(id))}</span> ${esc(window.UNITS[id].title)}</button>`).join("")}</div>
-    <div class="fr-chips" style="margin-top:var(--sp-3)">${[["*",AR.all.replace(/^\S+\s/,"")]].concat(Object.entries(u.topics).map(([k,v])=>[k,v.icon+" "+tr(v.name)])).map(([k,n])=>`<button class="fr-chip fr-chip--s" aria-pressed="${k===t}" data-at="${k}">${esc(n)}</button>`).join("")}</div>
+    <div class="fr-chips" style="margin-top:var(--sp-3)">${[["*",AR.all]].concat(Object.entries(u.topics).map(([k,v])=>[k,noEmo(tr(v.name))])).map(([k,n])=>`<button class="fr-chip fr-chip--s" aria-pressed="${k===t}" data-at="${k}">${esc(n)}</button>`).join("")}</div>
     <p class="fr-muted" style="margin:var(--sp-3) 0 0">${AR.learnFirst}</p>
   </section>
   <div class="fr-arcgrid">
@@ -663,7 +665,7 @@ function snake(){ const SSPR = ["cabeza","cuerpo","cola"].map(n=>{ const im = ne
     <div class="snkst"><span id="slives"></span><span>${UI("trophy","🏆")} <b id="spts">0</b></span></div></div>
   <div class="snkwrap"><canvas id="cv"></canvas><div class="snkmsg" id="smsg">${AR.start}</div></div>
   <div class="snkpad"><button data-d="u">▲</button><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div>
-  <p class="note" style="text-align:center">${AR.howTo} · 🐍 ${AR.by}</p>`;
+  <p class="note" style="text-align:center">${AR.howTo} · ${AR.by}</p>`;
   const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
   const cell = Math.floor(Math.min(app.clientWidth, 760) / COLS_), dpr = window.devicePixelRatio || 1;
   cv.width = COLS_*cell*dpr; cv.height = ROWS_*cell*dpr; cv.style.width = COLS_*cell+"px"; cv.style.height = ROWS_*cell+"px";
@@ -801,7 +803,7 @@ function snake(){ const SSPR = ["cabeza","cuerpo","cola"].map(n=>{ const im = ne
   function stop(){ over = true; clearTimeout(timer); document.removeEventListener("keydown", onKey); document.removeEventListener("visibilitychange", onVis); }
   function end(){
     stop(); const rec = pts > (state.arc.best.snake || 0); if(rec && state.arc.best.snake) state.arc.beats = (state.arc.beats||0) + 1; if(rec){ state.arc.best.snake = pts; save(); }
-    setTimeout(()=>finish(snake, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.snake}`), 1200);
+    setTimeout(()=>finish(snake, earned, sticker, 0, arcade, rec ? `${UI("trophy","🏆")} ${AR.newBest} ${pts}` : `${UI("trophy","🏆")} ${pts} · ${AR.best}: ${state.arc.best.snake}`), 1200);
   }
   document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
   if(location.search.includes("aj-test")) window.__snk = ()=>({tokens, snk, fish, dir, over, running, paused, C:COLS_, R:ROWS_});
@@ -822,7 +824,7 @@ function topos(){ markMode("arc-topos"); curGame = null; document.body.classList
   const ROUND = 15, key = p => JSON.stringify(p), kind = p => typeof p==="string" ? "e" : Object.keys(p||{})[0];
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
-  <div class="snkhud"><div class="snkq"><small>🔨</small><b id="sq"></b>${canSpeak?`<button class="snksay" id="ssay" aria-label="🔊">${UI("sound","🔊")}</button>`:""}</div>
+  <div class="snkhud"><div class="snkq"><b id="sq"></b>${canSpeak?`<button class="snksay" id="ssay" aria-label="🔊">${UI("sound","🔊")}</button>`:""}</div>
     <div class="snkst"><span id="slives"></span><span>${UI("trophy","🏆")} <b id="spts">0</b></span></div></div>
   <div class="tpboard"><div class="tpgrid">${[...Array(9)].map((_,i)=>`<button class="tphole" data-h="${i}" aria-label="${i+1}"><span class="tpclip"><span class="tpm"><span class="tpsign"></span>${MOLE}</span></span><span class="tprim"></span><span class="tpk">${[7,8,9,4,5,6,1,2,3][i]}</span></button>`).join("")}</div>
     <div class="snkmsg" id="smsg" style="pointer-events:auto;cursor:pointer">▶ ${AR.tapStart}</div></div>
@@ -884,7 +886,7 @@ function topos(){ markMode("arc-topos"); curGame = null; document.body.classList
   function stop(){ over = true; clearT(); document.removeEventListener("keydown", onKey); }
   function end(){
     stop(); const rec = pts > (state.arc.best.topos || 0); if(rec && state.arc.best.topos) state.arc.beats = (state.arc.beats||0) + 1; if(rec){ state.arc.best.topos = pts; save(); }
-    setTimeout(()=>finish(topos, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.topos}`), 1300);
+    setTimeout(()=>finish(topos, earned, sticker, 0, arcade, rec ? `${UI("trophy","🏆")} ${AR.newBest} ${pts}` : `${UI("trophy","🏆")} ${pts} · ${AR.best}: ${state.arc.best.topos}`), 1300);
   }
   const startBtn = document.getElementById("smsg");
   startBtn.onclick = ()=>{ startBtn.style.display = "none"; startBtn.onclick = null; newQ(); };
@@ -903,7 +905,7 @@ function rain(){ markMode("arc-rain"); curGame = null; document.body.classList.a
   const ROUND = 15;
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
-  <div class="snkhud"><div class="snkq rnq"><small>✏️</small><span id="rnlast">${AR.rainHint}</span></div>
+  <div class="snkhud"><div class="snkq rnq"><span id="rnlast">${AR.rainHint}</span></div>
     <div class="snkst"><span id="slives"></span><span>${UI("trophy","🏆")} <b id="spts">0</b></span></div></div>
   <div class="rnboard" id="rnb"><div class="rnclouds">${[0,1,2].map(i=>`<img src="${IMG}fresca/arcade/nube.webp" alt="" class="rncloud c${i}">`).join("")}</div><div class="rnground"></div><div class="snkmsg" id="smsg" style="pointer-events:auto;cursor:pointer">▶ ${AR.tapStart}</div></div>
   <form class="rnform" id="rnf" autocomplete="off"><input id="rni" lang="es" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${AR.rainPh}" aria-label="${AR.rainPh}">
@@ -979,7 +981,7 @@ function rain(){ markMode("arc-rain"); curGame = null; document.body.classList.a
   function end(){
     if(over) return; stop(); drops.forEach(d=>d.el.remove()); drops = []; inp.disabled = true;
     const rec = pts > (state.arc.best.rain || 0); if(rec && state.arc.best.rain) state.arc.beats = (state.arc.beats||0) + 1; if(rec){ state.arc.best.rain = pts; save(); }
-    setTimeout(()=>finish(rain, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.rain}`), 1400);
+    setTimeout(()=>finish(rain, earned, sticker, 0, arcade, rec ? `${UI("trophy","🏆")} ${AR.newBest} ${pts}` : `${UI("trophy","🏆")} ${pts} · ${AR.best}: ${state.arc.best.rain}`), 1400);
   }
   const startBtn = document.getElementById("smsg");
   startBtn.onclick = ()=>{ startBtn.style.display = "none"; startBtn.onclick = null; started = true; inp.focus(); };
@@ -1000,7 +1002,7 @@ async function escalera(level){ document.body.classList.add("arc");
   state.arcLv = level; save();
   if(!state.arc.pro) state.arc.pro = [];
   const head = `<div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
-    <header><h1 class="outline"><span class="w2">🪜 ${AR.lad}</span></h1></header>
+    <header><h1 class="outline"><span class="w2">${AR.lad}</span></h1></header>
     <div class="topics ladlv">${[["3",AR.lv3],["4",AR.lv4],["pro",AR.lvPro]].map(([k,n])=>`<button class="topic ${k===level?'on':''}" data-lv="${k}">${n}</button>`).join("")}</div>`;
   const wire = () => { document.getElementById("back").onclick = arcade; app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>escalera(b.dataset.lv)); };
   level === "pro" ? ladPro(head, wire) : ladClues(level, head, wire);
@@ -1017,7 +1019,7 @@ function ladClues(level, head, wire){ markMode("arc-lad"); curGame = null;
     ${step < lad.length ? `<form class="rnform" id="lf" autocomplete="off"><p class="label" style="color:#fff">${AR.ladGo}</p>
       <div style="display:flex;gap:8px"><input id="li" lang="es" maxlength="${lad[0][0].length}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:6px"><button class="next" style="margin:0">${AR.check}</button></div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span id="lmsg" class="lmsg"></span><button type="button" class="topic" id="lh">${AR.ladHint}</button></div></form>`
-      : `<div class="ladwin"><b>🎉 ${AR.ladDone}</b><button class="next" id="lnext">${li+1 < N ? AR.ladNext : "🏁"}</button></div>`}`;
+      : `<div class="ladwin"><b>${AR.ladDone}</b><button class="next" id="lnext">${li+1 < N ? AR.ladNext : "OK"}</button></div>`}`;
     wire(); if(location.search.includes("aj-test")) window.__ladWant = lad[step] ? lad[step][0] : null; const bar = app.querySelector(".bar i"); if(bar) bar.style.width = Math.round((li + (step-1)/(lad.length-1))/N*100)+"%";
     const f = document.getElementById("lf");
     if(f){ const inp = document.getElementById("li"); inp.focus();
@@ -1045,7 +1047,7 @@ function ladPro(head, wire){ markMode("arc-lad"); curGame = null;
       ${done ? "" : `<div class="lrow now">${ladTiles("?????", null, "empty")}</div><div class="ldots">⋮</div><div class="lrow goal">${ladTiles(goal, null, "goalt")}</div>`}
     </div>
     <p class="lmeta">${AR.proSteps}: <b>${path.length-1}</b> · ${AR.proPar}: <b>${par}</b></p>
-    ${done ? `<div class="ladwin"><b>🎉 ${AR.proWin(path.length-1)}</b>${path.length-1 <= par ? `<span>⭐ ${AR.proPerfect}</span>` : ""}<button class="next" id="pnew">${AR.proNew}</button></div>`
+    ${done ? `<div class="ladwin"><b>${AR.proWin(path.length-1)}</b>${path.length-1 <= par ? `<span>${UI("star","⭐")} ${AR.proPerfect}</span>` : ""}<button class="next" id="pnew">${AR.proNew}</button></div>`
     : `<form class="rnform" id="lf" autocomplete="off"><div style="display:flex;gap:8px"><input id="li" lang="es" maxlength="5" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:6px"><button class="next" style="margin:0">${AR.check}</button></div>
       <span id="lmsg" class="lmsg">${msg||""}</span>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="topic" id="pundo">${AR.proUndo}</button><button type="button" class="topic" id="pshow">${AR.proShow}</button><button type="button" class="topic" id="pnew">${AR.proNew}</button></div>
@@ -1242,7 +1244,7 @@ function comecocos(){ markMode("arc-pac"); curGame = null; document.body.classLi
   function stop(){ over = true; clearTimeout(timer); document.removeEventListener("keydown", onKey); document.removeEventListener("visibilitychange", onVis); }
   function end(){
     stop(); const rec = pts > (state.arc.best.pac || 0); if(rec && state.arc.best.pac) state.arc.beats = (state.arc.beats||0) + 1; if(rec){ state.arc.best.pac = pts; save(); }
-    setTimeout(()=>finish(comecocos, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.pac}`), 1500);
+    setTimeout(()=>finish(comecocos, earned, sticker, 0, arcade, rec ? `${UI("trophy","🏆")} ${AR.newBest} ${pts}` : `${UI("trophy","🏆")} ${pts} · ${AR.best}: ${state.arc.best.pac}`), 1500);
   }
   document.getElementById("back").onclick = ()=>{ stop(); try{ speechSynthesis.cancel(); }catch(e){} arcade(); };
   if(location.search.includes("aj-test")) window.__pac = ()=>({bonus, turbo, shield, fr:[fr.x,fr.y], dir:fr.dir, toks:toks.map(t=>[t.w,t.x,t.y,t.k]), want:want[idx], ghosts:ghosts.map(g=>[g.x,g.y]), scared, over, running, paused, M, done, lives});
@@ -1261,7 +1263,7 @@ function bloques(){ document.body.classList.add("arc"); markMode("arc-blq"); cur
   const ROUND = 15, ROWS = 6, PIECE = `${IMG}fresca/arcade/bloques/barra.webp`, HEAD = `${IMG}fresca/arcade/bloques/cuadrado.webp`;
   app.innerHTML = `
   <div class="topbar"><button class="back" id="back">← ${AR.title}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
-  <div class="snkhud"><div class="snkq"><small>🧱</small><b id="sq"></b><span id="spic" class="blqpic"></span>${canSpeak?`<button class="snksay" id="ssay" aria-label="🔊">${UI("sound","🔊")}</button>`:""}</div>
+  <div class="snkhud"><div class="snkq"><b id="sq"></b><span id="spic" class="blqpic"></span>${canSpeak?`<button class="snksay" id="ssay" aria-label="🔊">${UI("sound","🔊")}</button>`:""}</div>
     <div class="snkst"><span id="slives"></span><span>${UI("trophy","🏆")} <b id="spts">0</b></span></div></div>
   ${few?`<p class="note" style="text-align:center">${AR.blqFew}</p>`:""}
   <div class="blqboard" id="bb"><div class="blqcols">${ART.map((a,i)=>`<div class="blqcol" data-c="${i}"><div class="blqstack"></div><div class="blqhead"><img src="${HEAD}" alt=""><b>${a}</b></div></div>`).join("")}</div>
@@ -1316,7 +1318,7 @@ function bloques(){ document.body.classList.add("arc"); markMode("arc-blq"); cur
   function stop(){ over = true; cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey); }
   function end(){ if(over) return; stop(); fall.style.display = "none";
     const rec = pts > (state.arc.best.blq || 0); if(rec && state.arc.best.blq) state.arc.beats = (state.arc.beats||0) + 1; if(rec){ state.arc.best.blq = pts; save(); }
-    setTimeout(()=>finish(bloques, earned, sticker, 0, arcade, rec ? `🏆 ${AR.newBest} ${pts}` : `🏆 ${pts} · ${AR.best}: ${state.arc.best.blq}`), 1300); }
+    setTimeout(()=>finish(bloques, earned, sticker, 0, arcade, rec ? `${UI("trophy","🏆")} ${AR.newBest} ${pts}` : `${UI("trophy","🏆")} ${pts} · ${AR.best}: ${state.arc.best.blq}`), 1300); }
   const startBtn = document.getElementById("smsg");
   startBtn.onclick = ()=>{ startBtn.style.display = "none"; startBtn.onclick = null; started = true; next(); };
   const sb = document.getElementById("ssay"); if(sb) sb.onclick = ()=>{ if(cur) say(cur.w); sb.blur(); };
