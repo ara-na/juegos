@@ -38,6 +38,8 @@
   .chk.on{background:var(--green);color:#fff}
   .topic.cat{display:inline-flex;align-items:center;gap:6px}
   .catico{width:34px;height:34px;margin:-6px 0 -6px -8px}
+  .vtico{width:1.7em;height:1.7em;vertical-align:middle;margin:-.35em .2em -.3em 0}
+  .act .ico img{width:64px;height:64px;display:block}
   #print{display:none}
   @media print{
     body{background:#fff!important} .wrap{display:none!important} #print{display:block;font-family:'Nunito',sans-serif;color:#000}
@@ -82,6 +84,7 @@ const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 let picks=null, cat=null;
 const CATIMG={animals:"naturaleza",animales:"naturaleza",film:"cine",minds:"mente",science:"ciencia",math:"acertijos",fun:"risa",canciones:"musica",historias:"historias",palabras:"palabras",gente:"gente",cultura:"cultura"};
 const catLabel=(k,n)=>CATIMG[k]?`<img class="catico" src="../img/fresca/videos/${CATIMG[k]}.webp" alt="">${esc(n.replace(/^\S+\s/,""))}`:esc(n);
+const VT=n=>`<img class="vtico" src="../img/fresca/videoteca/${n}.webp" alt="">`, STARI=`<img class="vtico" src="../img/fresca/ui/estrella.webp" alt="">`;
 const BACKICO='<img class="ui" src="../img/fresca/ui/volver.webp" alt="">';
 const BACK=()=>FR?`<div class="fr-top"><a class="fr-btn fr-btn--back" href="#" id="back">${BACKICO} Videos</a></div>`:`<a class="home" href="#" id="back">⬅ Videos</a>`;
 
@@ -102,15 +105,15 @@ function home(){
     <div class="stars">🎬 <span>${n}</span></div></header>
   <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">`}${allSeen?`Wow, you watched them all! 🏆 Ask your teacher for new videos.<span class="sv">Du har sett alla! Fråga din lärare efter nya videor.</span>`:`Pick one video. Watch it, then think!<span class="sv">Välj en video. Titta och tänk sen!</span>`}</div>${FR?"</div>":""}</div>
   ${WLANG==="es"&&VIDEOS.some(v=>v.edad)?`<div class="cats" style="justify-content:center;margin-bottom:10px">${[["jr","🧒 11–13"],["sr","🧑 14–16"],["","🌍 "+(WUI==="en"?"All":"Alla")]].map(([k,n])=>`<button class="topic ${(EDAD||"")===k?"on":""}" data-e="${k}">${n}</button>`).join("")}</div>`:""}
-  <div class="panel"><p class="label">⭐ Today's picks <span class="sv">Dagens förslag</span></p>
+  <div class="panel"><p class="label">${STARI}Today's picks <span class="sv">Dagens förslag</span></p>
     <div class="vgrid">${picks.map(id=>card(V(id))).join("")}</div>
-    <div class="opts" style="justify-content:flex-start;margin-top:12px"><button class="next" id="other" style="background:var(--cyan)">🔀 Other 3 / Tre andra</button></div></div>
-  <div class="panel"><p class="label">📚 All videos <span class="sv">Alla videor</span></p>
+    <div class="opts" style="justify-content:flex-start;margin-top:12px"><button class="next" id="other" style="background:var(--cyan)">${VT("otros")}Other 3 / Tre andra</button></div></div>
+  <div class="panel"><p class="label">${VT("todos")}All videos <span class="sv">Alla videor</span></p>
     <div class="cats">${Object.entries(CATS).filter(([k])=>LIVE().some(v=>v.cat===k)).map(([k,n])=>`<button class="topic cat ${k===cat?"on":""}" data-c="${k}">${catLabel(k,n)}</button>`).join("")}</div>
     ${cat?`<div class="vgrid">${LIVE().filter(v=>v.cat===cat).map(card).join("")}</div>`:`<p class="note">Choose a group. / Välj en grupp.</p>`}</div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
-    <button class="act" id="rec" style="background:var(--pink)"><span class="ico">🙋</span><span>Recommend me a video<span class="sv">Tipsa mig om en video</span></span></button>
-    <button class="act" id="tch" style="background:var(--lime)"><span class="ico">📒</span><span>For my teacher<span class="sv">Till min lärare</span></span></button>
+    <button class="act" id="rec" style="background:var(--pink)"><span class="ico"><img src="../img/fresca/videoteca/recomendar.webp" alt=""></span><span>Recommend me a video<span class="sv">Tipsa mig om en video</span></span></button>
+    <button class="act" id="tch" style="background:var(--lime)"><span class="ico"><img src="../img/fresca/videoteca/profe.webp" alt=""></span><span>For my teacher<span class="sv">Till min lärare</span></span></button>
   </div>`;
   app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>before(b.dataset.v));
   app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ cat=cat===b.dataset.c?null:b.dataset.c; home(); });
@@ -127,7 +130,7 @@ function before(id){
   app.innerHTML=`${BACK()}${steps(0)}
   <div class="panel"><p class="label">🎬 ${esc(v.t)} <span class="sv">${esc(v.ch)}${v.min?" · "+v.min:""}</span></p>
     <img src="${thumb(id)}" alt="" style="width:100%;max-width:520px;border:var(--bd);border-radius:16px;display:block;margin:0 auto 8px">
-    ${v.teacher?`<p class="note">🙋 Watch this one together with your teacher. / Titta på den här tillsammans med din lärare.</p>`:""}
+    ${v.teacher?`<p class="note">${VT("profe")}Watch this one together with your teacher. / Titta på den här tillsammans med din lärare.</p>`:""}
     <div class="q">🤔 ${v.pre[0]}<span class="sv">${q2(v.pre)}</span>
       <textarea id="guess" rows="2" placeholder="${WLANG==="es"?"Mi idea… (español, svenska, English)":"My guess… (English or svenska)"}"></textarea></div>
     <p class="note">You can also just think, or tell your teacher. / Du kan också bara tänka, eller berätta för din lärare.</p>
@@ -162,8 +165,8 @@ function think(){
     ${v.think.map((q,i)=>`<div class="q">${i+1}. ${q[0]}<span class="sv">${q2(q)}</span>
       <textarea data-a="${i}" rows="2" placeholder="…">${esc(cur.ans[i])}</textarea>
       <button class="told ${cur.told[i]?"on":""}" data-t="${i}">💬 I told my teacher / Jag berättade</button></div>`).join("")}
-    <div class="q">📝 One new word I heard <span class="sv">Ett nytt ord jag hörde</span><input type="text" id="word" value="${esc(cur.word)}"></div>
-    <div class="q">⭐ Did you like it? <span class="sv">Gillade du den?</span>
+    <div class="q">${VT("palabra")}One new word I heard <span class="sv">Ett nytt ord jag hörde</span><input type="text" id="word" value="${esc(cur.word)}"></div>
+    <div class="q">${STARI}Did you like it? <span class="sv">Gillade du den?</span>
       <div class="rate">${[1,2,3].map(n=>`<button data-s="${n}" class="${cur.stars===n?"on":""}">${["😐","🙂","🤩"][n-1]}</button>`).join("")}</div></div>
     <div class="opts"><button class="next" id="fin" style="background:var(--pink);color:#fff">✔ Done / Klar</button></div></div>`;
   const keep=()=>{ app.querySelectorAll("[data-a]").forEach(t=>cur.ans[+t.dataset.a]=t.value.trim()); cur.word=document.getElementById("word").value.trim(); };
@@ -217,7 +220,7 @@ function copyText(ids,btn){
 }
 function recommend(){
   app.innerHTML=`${BACK()}
-  <div class="panel"><p class="label">🙋 Recommend me a video <span class="sv">Tipsa mig om en video</span></p>
+  <div class="panel"><p class="label">${VT("recomendar")}Recommend me a video <span class="sv">Tipsa mig om en video</span></p>
     <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">What do you like to watch? Tell me! Maybe I will put it here.<span class="sv">Vad gillar du att titta på? Berätta! Kanske lägger jag in den här.</span></div></div>
     <input type="text" id="rt" placeholder="Title, channel or link / Titel, kanal eller länk">
     <textarea id="rw" rows="2" placeholder="Why is it good? (optional) / Varför är den bra? (frivilligt)"></textarea>
@@ -231,7 +234,7 @@ function teacher(){
   const ids=Object.keys(S.log).filter(id=>V(id));
   const days=[...new Set(ids.map(id=>S.log[id].d))].sort().reverse();
   app.innerHTML=`${BACK()}
-  <div class="panel"><p class="label">📒 For my teacher <span class="sv">Till min lärare · ${ids.length} 🎬</span></p>
+  <div class="panel"><p class="label">${VT("profe")}For my teacher <span class="sv">Till min lärare · ${ids.length} 🎬</span></p>
     ${days.length?days.map(d=>{ const di=ids.filter(id=>S.log[id].d===d); return `<div class="day"><p class="label">📅 ${d} <span class="sv">${di.length} video${di.length>1?"s":""}</span></p>
       <div class="opts" style="justify-content:flex-start"><button class="next" data-pa="${d}" style="background:#fff;font-size:15px">🖨 With answers</button><button class="next" data-pb="${d}" style="background:#fff;font-size:15px">✏️ To write by hand</button><button class="next" data-cp="${d}" style="background:#fff;font-size:15px">📋 Copy</button></div>
       ${di.map(id=>{ const v=V(id), l=S.log[id]; return `<div class="q" style="font-size:17px">🎬 ${esc(v.t)} <span class="sv">${esc(v.ch)} · ${FACES[l.stars||0]} ${l.word?"· 📝 "+esc(l.word):""}</span>
@@ -239,7 +242,7 @@ function teacher(){
         ${v.think.map((q,i)=>(l.ans[i]||l.told[i])?`<div class="row2"><span>${i+1}. ${q[0]}</span><b>${l.told[i]?"💬 ":""}${esc(l.ans[i])}</b></div>`:"").join("")}
         <button class="chk ${l.chk?"on":""}" data-k="${id}">${l.chk?"✔ Checked in Logbook · "+l.chk:"☐ Teacher: checked in Logbook"}</button></div>`; }).join("")}</div>`; }).join("")
       :`<p class="note">No videos yet. / Inga videor än.</p>`}
-    ${S.recs.length?`<p class="label" style="margin-top:14px">🙋 Tips <span class="sv">Tips från mig</span></p>${S.recs.map(r=>`<div class="row2"><b>${esc(r.t)}</b><span>${esc(r.w)}</span></div>`).join("")}`:""}
+    ${S.recs.length?`<p class="label" style="margin-top:14px">${VT("recomendar")}Tips <span class="sv">Tips från mig</span></p>${S.recs.map(r=>`<div class="row2"><b>${esc(r.t)}</b><span>${esc(r.w)}</span></div>`).join("")}`:""}
     <p class="note" style="margin-top:10px">🔒 Saved only on this computer. / Sparas bara på den här datorn.</p></div>`;
   const of=d=>ids.filter(id=>S.log[id].d===d);
   document.getElementById("back").onclick=e=>{e.preventDefault();home();};
