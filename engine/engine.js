@@ -157,7 +157,7 @@ const isPro=()=>{ try{ return !!localStorage.getItem("aJugar-pro"); }catch(e){ r
 /* puerta secreta: 5 clics en la mascota de la portada */
 let proClicks=0, proTimer=null;
 function proDoor(){ const f=app.querySelector(".fresca-row .fresca"); if(!f) return; f.style.cursor="pointer";
-  f.onclick=()=>{ proClicks++; f.animate([{transform:"rotate(0)"},{transform:"rotate(-12deg)"},{transform:"rotate(0)"}],{duration:250}); clearTimeout(proTimer); proTimer=setTimeout(()=>proClicks=0,2500); if(proClicks>=5) location.href="../pro/"; }; }
+  f.onclick=()=>{ proClicks++; f.animate([{transform:"rotate(0)"},{transform:"rotate(-12deg)"},{transform:"rotate(0)"}],{duration:250}); clearTimeout(proTimer); proTimer=setTimeout(()=>proClicks=0,2500); if(proClicks>=5) location.href="../pro/?lang="+L; }; }
 try{ console.log("%c¿Hacker? 🕵️","font:bold 20px monospace;color:#39ff88;background:#141414;padding:4px 8px","\nHay una puerta secreta en esta página. Busca a la mascota y haz clic cinco veces.\n(Det finns en hemlig dörr. Klicka fem gånger på maskoten.)"); }catch(e){}
 function titleInfo(){ let t=TITLES[0], nx=null; TITLES.forEach((x,i)=>{ if(state.stars>=x[0]){ t=x; nx=TITLES[i+1]||null; } }); return {name: state.ach.oro ? "Leyenda" : (isPro()? "🕶️ PRO · "+t[1] : t[1]), next: nx}; }
 /* doradas legendarias: premian constancia, superación y coleccionar (no tiempo ni suerte) */

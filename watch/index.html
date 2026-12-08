@@ -62,7 +62,7 @@
 <body>
 <div class="wrap" id="app"></div>
 <div id="print"></div>
-<script>window.WQ=new URLSearchParams(location.search); window.WLANG=WQ.get("lang")==="es"?"es":"en"; window.WUI=WQ.get("ui")==="en"?"en":"sv"; window.FR=true; if(FR){ document.body.classList.add("fr"); document.getElementById("app").className="wrap fr-wrap"; }</script>
+<script>window.WQ=new URLSearchParams(location.search); window.WLANG=WQ.get("lang")==="es"?"es":"en"; window.WUI=WLANG==="en"?"sv":(WQ.get("ui")==="en"?"en":WQ.get("ui")==="sv"?"sv":"both"); window.FR=true; if(FR){ document.body.classList.add("fr"); document.getElementById("app").className="wrap fr-wrap"; }</script>
 <script src="videos.js"></script>
 <script>if(WLANG==="es") document.write('<script src="videos-es.js"><\/script>');</script>
 <script>
@@ -72,7 +72,8 @@ const LIVE=()=>VIDEOS.filter(v=>!v.hidden && (!EDAD || !v.edad || v.edad===EDAD)
 const isNew=v=>v.added && (Date.now()-new Date(v.added).getTime()) < 14*864e5;
 const KEY=WLANG==="es"?"aJugar-watch-es":"aJugar-watch";
 const E = (en, es) => WLANG==="es" ? es : en;
-const q2 = q => (q.length>2 && WUI==="en") ? q[2] : q[1];
+const SV = (sv, en) => WUI==="sv" ? sv : WUI==="en" ? en : sv+" · "+en;
+const q2 = q => q.length>2 ? SV(q[1], q[2]) : q[1];
 let S={log:{},recs:[]};
 try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) S=Object.assign(S,s); }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
@@ -104,17 +105,17 @@ function home(){
   <div class="fr-header fresca-row"><img class="fr-header__guide fresca" src="../img/pj/pera.webp" alt="Pera"><div><h1 class="fr-rotulo">${WLANG==="es"?"Mira y piensa":"Watch & think"}</h1><div class="fr-bubble bubble" style="margin-top:12px">`:`${WLANG==="es"?`<a class="home" href="../index.html">¡A jugar!</a>`:`<a class="home" href="../english-basics/">English Fun</a>`}
   <header><h1 class="outline">${WLANG==="es"?`<span class="w3">Mira</span> <span class="w1">y piensa</span>`:`<span class="w3">Watch</span> <span class="w1">& think</span>`}</h1>
     <div class="stars"><img class="ui" src="../img/fresca/secciones/mira.webp" alt=""> <span>${n}</span></div></header>
-  <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">`}${allSeen?`${E("Wow, you watched them all! Ask your teacher for new videos.","¡Has visto todos los vídeos! Pide vídeos nuevos a tu profe.")}<span class="sv">Du har sett alla! Fråga din lärare efter nya videor.</span>`:`${E("Pick one video. Watch it, then think!","Elige un vídeo. ¡Míralo y luego piensa!")}<span class="sv">Välj en video. Titta och tänk sen!</span>`}</div>${FR?"</div>":""}</div>
-  ${WLANG==="es"&&VIDEOS.some(v=>v.edad)?`<div class="cats" style="justify-content:center;margin-bottom:10px">${[["jr","11–13"],["sr","14–16"],["",""+(WUI==="en"?"All":"Alla")]].map(([k,n])=>`<button class="topic ${(EDAD||"")===k?"on":""}" data-e="${k}">${n}</button>`).join("")}</div>`:""}
-  <div class="panel"><p class="label">${STARI}${E("Today's picks","Para hoy")} <span class="sv">Dagens förslag</span></p>
+  <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">`}${allSeen?`${E("Wow, you watched them all! Ask your teacher for new videos.","¡Has visto todos los vídeos! Pide vídeos nuevos a tu profe.")}<span class="sv">${SV("Du har sett alla! Fråga din lärare efter nya videor.","You have watched them all! Ask your teacher for new videos.")}</span>`:`${E("Pick one video. Watch it, then think!","Elige un vídeo. ¡Míralo y luego piensa!")}<span class="sv">${SV("Välj en video. Titta och tänk sen!","Pick one video. Watch it, then think!")}</span>`}</div>${FR?"</div>":""}</div>
+  ${WLANG==="es"&&VIDEOS.some(v=>v.edad)?`<div class="cats" style="justify-content:center;margin-bottom:10px">${[["jr","11–13"],["sr","14–16"],["",WUI==="en"?"All":WUI==="sv"?"Alla":"Alla · All"]].map(([k,n])=>`<button class="topic ${(EDAD||"")===k?"on":""}" data-e="${k}">${n}</button>`).join("")}</div>`:""}
+  <div class="panel"><p class="label">${STARI}${E("Today's picks","Para hoy")} <span class="sv">${SV("Dagens förslag","Today's picks")}</span></p>
     <div class="vgrid">${picks.map(id=>card(V(id))).join("")}</div>
-    <div class="opts" style="justify-content:flex-start;margin-top:12px"><button class="next" id="other" style="background:var(--cyan)">${VT("otros")}${E("Other 3","Otros 3")} / Tre andra</button></div></div>
-  <div class="panel"><p class="label">${VT("todos")}${E("All videos","Todos los vídeos")} <span class="sv">Alla videor</span></p>
+    <div class="opts" style="justify-content:flex-start;margin-top:12px"><button class="next" id="other" style="background:var(--cyan)">${VT("otros")}${E("Other 3","Otros 3")} / ${SV("Tre andra","Other 3")}</button></div></div>
+  <div class="panel"><p class="label">${VT("todos")}${E("All videos","Todos los vídeos")} <span class="sv">${SV("Alla videor","All videos")}</span></p>
     <div class="cats">${Object.entries(CATS).filter(([k])=>LIVE().some(v=>v.cat===k)).map(([k,n])=>`<button class="topic cat ${k===cat?"on":""}" data-c="${k}">${catLabel(k,n)}</button>`).join("")}</div>
-    ${cat?`<div class="vgrid">${LIVE().filter(v=>v.cat===cat).map(card).join("")}</div>`:`<p class="note">${E("Choose a group.","Elige un grupo.")} / Välj en grupp.</p>`}</div>
+    ${cat?`<div class="vgrid">${LIVE().filter(v=>v.cat===cat).map(card).join("")}</div>`:`<p class="note">${E("Choose a group.","Elige un grupo.")} / ${SV("Välj en grupp.","Choose a group.")}</p>`}</div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
-    <button class="act" id="rec" style="background:var(--pink)"><span class="ico"><img src="../img/fresca/videoteca/recomendar.webp" alt=""></span><span>${E("Recommend me a video","Recomiéndame un vídeo")}<span class="sv">Tipsa mig om en video</span></span></button>
-    <button class="act" id="tch" style="background:var(--lime)"><span class="ico"><img src="../img/fresca/videoteca/profe.webp" alt=""></span><span>${E("For my teacher","Para mi profe")}<span class="sv">Till min lärare</span></span></button>
+    <button class="act" id="rec" style="background:var(--pink)"><span class="ico"><img src="../img/fresca/videoteca/recomendar.webp" alt=""></span><span>${E("Recommend me a video","Recomiéndame un vídeo")}<span class="sv">${SV("Tipsa mig om en video","Recommend me a video")}</span></span></button>
+    <button class="act" id="tch" style="background:var(--lime)"><span class="ico"><img src="../img/fresca/videoteca/profe.webp" alt=""></span><span>${E("For my teacher","Para mi profe")}<span class="sv">${SV("Till min lärare","For my teacher")}</span></span></button>
   </div>`;
   app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>before(b.dataset.v));
   app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ cat=cat===b.dataset.c?null:b.dataset.c; home(); });
@@ -131,11 +132,11 @@ function before(id){
   app.innerHTML=`${BACK()}${steps(0)}
   <div class="panel"><p class="label">${esc(v.t)} <span class="sv">${esc(v.ch)}${v.min?" · "+v.min:""}</span></p>
     <img src="${thumb(id)}" alt="" style="width:100%;max-width:520px;border:var(--bd);border-radius:16px;display:block;margin:0 auto 8px">
-    ${v.teacher?`<p class="note">${VT("profe")}${E("Watch this one together with your teacher.","Mira este vídeo con tu profe.")} / Titta på den här tillsammans med din lärare.</p>`:""}
+    ${v.teacher?`<p class="note">${VT("profe")}${E("Watch this one together with your teacher.","Mira este vídeo con tu profe.")} / ${SV("Titta på den här tillsammans med din lärare.","Watch this one together with your teacher.")}</p>`:""}
     <div class="q">${v.pre[0]}<span class="sv">${q2(v.pre)}</span>
       <textarea id="guess" rows="2" placeholder="${WLANG==="es"?"Mi idea… (español, svenska, English)":"My guess… (English or svenska)"}"></textarea></div>
-    <p class="note">${E("You can also just think, or tell your teacher.","También puedes solo pensar o contárselo a tu profe.")} / Du kan också bara tänka, eller berätta för din lärare.</p>
-    <div class="opts"><button class="next" id="go" style="background:var(--pink);color:#fff">▶ ${E("Watch","Mirar")} / Titta</button></div></div>`;
+    <p class="note">${E("You can also just think, or tell your teacher.","También puedes solo pensar o contárselo a tu profe.")} / ${SV("Du kan också bara tänka, eller berätta för din lärare.","You can also just think, or tell your teacher.")}</p>
+    <div class="opts"><button class="next" id="go" style="background:var(--pink);color:#fff">▶ ${E("Watch","Mirar")} / ${SV("Titta","Watch")}</button></div></div>`;
   document.getElementById("back").onclick=e=>{e.preventDefault();home();};
   document.getElementById("go").onclick=()=>{ cur.guess=document.getElementById("guess").value.trim(); watch(); };
   scrollTo(0,0);
@@ -145,13 +146,13 @@ function watch(){
   const src=()=>`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&cc_lang_pref=${WLANG}&hl=${WLANG}${cur.cc?"&cc_load_policy=1":""}`;
   app.innerHTML=`${BACK()}${steps(1)}
   <div class="panel"><p class="label">${esc(v.t)}</p>
-    ${v.noembed?`<a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" class="player" style="display:block;text-decoration:none"><img src="${thumb(v.id)}" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.75"><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:900;font-size:24px;text-shadow:0 2px 6px #000">▶ YouTube<span style="font-size:15px">Den här videon öppnas på YouTube · ${E("This video opens on YouTube","Este vídeo se abre en YouTube")}</span></span></a>`
+    ${v.noembed?`<a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" class="player" style="display:block;text-decoration:none"><img src="${thumb(v.id)}" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.75"><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:900;font-size:24px;text-shadow:0 2px 6px #000">▶ YouTube<span style="font-size:15px">${WLANG==="es"?"Este vídeo se abre en YouTube · "+SV("Den här videon öppnas på YouTube","This video opens on YouTube"):"This video opens on YouTube · Den här videon öppnas på YouTube"}</span></span></a>`
       :`<div class="player"><iframe id="yt" src="${src()}" title="${esc(v.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`}
-    ${v.long?`<p class="note">⏸ ${E("This video is long. Watch half, take a break, then watch the rest.","Este vídeo es largo. Mira la mitad, descansa y luego mira el resto.")} / Lång video: titta på halva, ta en paus, titta sen klart.</p>`:""}
+    ${v.long?`<p class="note">⏸ ${E("This video is long. Watch half, take a break, then watch the rest.","Este vídeo es largo. Mira la mitad, descansa y luego mira el resto.")} / ${SV("Lång video: titta på halva, ta en paus, titta sen klart.","Long video: watch half, take a break, then finish it.")}</p>`:""}
     <div class="opts" style="margin-top:10px">
       ${v.noembed?"":`<button class="next" id="cc" style="background:#fff">${E("Subtitles","Subtítulos")} ${cur.cc?E("ON","SÍ"):E("OFF","NO")}</button>`}
       <a class="next" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" style="background:#fff;text-decoration:none;color:var(--ink)">↗ YouTube</a>
-      <button class="next" id="done" style="background:var(--lime)">${E("I watched it","¡Ya lo he visto!")} / Klar</button></div></div>`;
+      <button class="next" id="done" style="background:var(--lime)">${E("I watched it","¡Ya lo he visto!")} / ${SV("Klar","Done")}</button></div></div>`;
   document.getElementById("back").onclick=e=>{e.preventDefault();home();};
   { const ccb=document.getElementById("cc"); if(ccb) ccb.onclick=()=>{ cur.cc=!cur.cc; watch(); }; }
   document.getElementById("done").onclick=think;
@@ -160,16 +161,16 @@ function watch(){
 function think(){
   const v=V(cur.id);
   app.innerHTML=`${BACK()}${steps(2)}
-  <div class="panel"><p class="label">${E("Think","Piensa")} <span class="sv">Tänk</span></p>
-    <p class="note">${WLANG==="es"?"Responde en español si puedes – o en sueco o inglés. Escribe o habla. ¡No hay respuestas incorrectas! / Svara på spanska om du kan – annars svenska eller engelska. Det finns inga fel svar.":"Answer in English or Swedish, write or talk — you choose. There are no wrong answers. / Svara på engelska eller svenska, skriv eller prata – du väljer. Det finns inga fel svar."}</p>
-    ${cur.guess?`<div class="q" style="background:#fff8d6">${E("Your guess:","Tu idea:")} <span style="font-weight:800">${esc(cur.guess)}</span><span class="sv">${E("Hade du rätt? / Were you right?","Hade du rätt? / ¿Tenías razón?")}</span></div>`:""}
+  <div class="panel"><p class="label">${E("Think","Piensa")} <span class="sv">${SV("Tänk","Think")}</span></p>
+    <p class="note">${WLANG==="es"?"Responde en español si puedes – o en sueco o inglés. Escribe o habla. ¡No hay respuestas incorrectas! / "+SV("Svara på spanska om du kan – annars svenska eller engelska. Det finns inga fel svar.","Answer in Spanish if you can – or in Swedish or English. There are no wrong answers."):"Answer in English or Swedish, write or talk — you choose. There are no wrong answers. / Svara på engelska eller svenska, skriv eller prata – du väljer. Det finns inga fel svar."}</p>
+    ${cur.guess?`<div class="q" style="background:#fff8d6">${E("Your guess:","Tu idea:")} <span style="font-weight:800">${esc(cur.guess)}</span><span class="sv">${E("Hade du rätt? / Were you right?","¿Tenías razón? / "+SV("Hade du rätt?","Were you right?"))}</span></div>`:""}
     ${v.think.map((q,i)=>`<div class="q">${i+1}. ${q[0]}<span class="sv">${q2(q)}</span>
       <textarea data-a="${i}" rows="2" placeholder="…">${esc(cur.ans[i])}</textarea>
-      <button class="told ${cur.told[i]?"on":""}" data-t="${i}">${E("I told my teacher","Se lo he dicho a mi profe")} / Jag berättade</button></div>`).join("")}
-    <div class="q">${VT("palabra")}${E("One new word I heard","Una palabra nueva que he oído")} <span class="sv">Ett nytt ord jag hörde</span><input type="text" id="word" value="${esc(cur.word)}"></div>
-    <div class="q">${STARI}${E("Did you like it?","¿Te ha gustado?")} <span class="sv">Gillade du den?</span>
+      <button class="told ${cur.told[i]?"on":""}" data-t="${i}">${E("I told my teacher","Se lo he dicho a mi profe")} / ${SV("Jag berättade","I told my teacher")}</button></div>`).join("")}
+    <div class="q">${VT("palabra")}${E("One new word I heard","Una palabra nueva que he oído")} <span class="sv">${SV("Ett nytt ord jag hörde","One new word I heard")}</span><input type="text" id="word" value="${esc(cur.word)}"></div>
+    <div class="q">${STARI}${E("Did you like it?","¿Te ha gustado?")} <span class="sv">${SV("Gillade du den?","Did you like it?")}</span>
       <div class="rate">${[1,2,3].map(n=>`<button data-s="${n}" class="${cur.stars===n?"on":""}">${["😐","🙂","🤩"][n-1]}</button>`).join("")}</div></div>
-    <div class="opts"><button class="next" id="fin" style="background:var(--pink);color:#fff">${E("Done","¡Listo!")} / Klar</button></div></div>`;
+    <div class="opts"><button class="next" id="fin" style="background:var(--pink);color:#fff">${E("Done","¡Listo!")} / ${SV("Klar","Done")}</button></div></div>`;
   const keep=()=>{ app.querySelectorAll("[data-a]").forEach(t=>cur.ans[+t.dataset.a]=t.value.trim()); cur.word=document.getElementById("word").value.trim(); };
   document.getElementById("back").onclick=e=>{e.preventDefault();home();};
   app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ keep(); cur.told[+b.dataset.t]=!cur.told[+b.dataset.t]; b.classList.toggle("on"); });
@@ -180,13 +181,13 @@ function think(){
 function finished(){
   const n=Object.keys(S.log).length, id=cur.id, has=S.log[id].ans.some(a=>a);
   app.innerHTML=`<div class="stage end" style="background:var(--lime)">${FR?`<img src="../img/fresca/secciones/mira.webp" alt="" style="width:120px">`:`<div style="font-size:90px"></div>`}
-    <h2 class="outline" style="color:#fff">${E("Well done!","¡Muy bien!")}</h2><div style="font-weight:900;font-size:20px">${WLANG==="es"?`Has visto ${n} vídeo${n===1?"":"s"}. · Bra jobbat!`:`Bra jobbat! You have watched ${n} video${n===1?"":"s"}.`}</div>
-    <div style="font-weight:900;font-size:18px;margin-top:8px">${E("Put it in your Logbook!","¡Apúntalo en tu cuaderno!")} · Lägg in det i din loggbok!</div>
+    <h2 class="outline" style="color:#fff">${E("Well done!","¡Muy bien!")}</h2><div style="font-weight:900;font-size:20px">${WLANG==="es"?`Has visto ${n} vídeo${n===1?"":"s"}. · ${SV("Bra jobbat!","Well done!")}`:`Bra jobbat! You have watched ${n} video${n===1?"":"s"}.`}</div>
+    <div style="font-weight:900;font-size:18px;margin-top:8px">${E("Put it in your Logbook!","¡Apúntalo en tu cuaderno!")} · ${SV("Lägg in det i din loggbok!","Put it in your Logbook!")}</div>
     <div class="opts" style="margin-top:10px">
-      ${has?`<button class="next" id="pA" style="background:#fff">${E("With my answers","Con mis respuestas")} / Med mina svar</button>`:""}
-      <button class="next" id="pB" style="background:#fff">${E("Write by hand","Escribir a mano")} / Skriv för hand</button>
-      <button class="next" id="cp" style="background:#fff">${E("Copy","Copiar")} / Kopiera</button></div>
-    <div class="opts" style="margin-top:10px"><button class="next" id="more" style="background:var(--pink);color:#fff">${E("Another video","Otro vídeo")} / En till</button>
+      ${has?`<button class="next" id="pA" style="background:#fff">${E("With my answers","Con mis respuestas")} / ${SV("Med mina svar","With my answers")}</button>`:""}
+      <button class="next" id="pB" style="background:#fff">${E("Write by hand","Escribir a mano")} / ${SV("Skriv för hand","Write by hand")}</button>
+      <button class="next" id="cp" style="background:#fff">${E("Copy","Copiar")} / ${SV("Kopiera","Copy")}</button></div>
+    <div class="opts" style="margin-top:10px"><button class="next" id="more" style="background:var(--pink);color:#fff">${E("Another video","Otro vídeo")} / ${SV("En till","Another video")}</button>
     <a class="next" href="${WLANG==="es"?"../index.html":"../english-basics/"}" style="background:var(--yellow);text-decoration:none;color:var(--ink)">${WLANG==="es"?"¡A jugar!":"English Fun"}</a></div></div>`;
   picks=null;
   if(has) document.getElementById("pA").onclick=()=>printSheet([id],true);
@@ -215,19 +216,19 @@ function sheetText(ids){
       `New word: ${l.word||""}`, `I liked it: ${FACES[l.stars||0]}`].join("\n"); }).join("\n\n");
 }
 function copyText(ids,btn){
-  const t=sheetText(ids), ok=()=>{ if(btn){ const o=btn.textContent; btn.textContent=E("Copied","Copiado")+" / Kopierat"; setTimeout(()=>btn.textContent=o,1500);} };
+  const t=sheetText(ids), ok=()=>{ if(btn){ const o=btn.textContent; btn.textContent=E("Copied","Copiado")+" / "+SV("Kopierat","Copied"); setTimeout(()=>btn.textContent=o,1500);} };
   try{ navigator.clipboard.writeText(t).then(ok,()=>fallback()); }catch(e){ fallback(); }
   function fallback(){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} a.remove(); ok(); }
 }
 function recommend(){
   app.innerHTML=`${BACK()}
-  <div class="panel"><p class="label">${VT("recomendar")}${E("Recommend me a video","Recomiéndame un vídeo")} <span class="sv">Tipsa mig om en video</span></p>
-    <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">${E("What do you like to watch? Tell me! Maybe I will put it here.","¿Qué te gusta ver? ¡Cuéntamelo! A lo mejor lo pongo aquí.")}<span class="sv">Vad gillar du att titta på? Berätta! Kanske lägger jag in den här.</span></div></div>
-    <input type="text" id="rt" placeholder="${E("Title, channel or link","Título, canal o enlace")} / Titel, kanal eller länk">
-    <textarea id="rw" rows="2" placeholder="${E("Why is it good? (optional)","¿Por qué está bien? (opcional)")} / Varför är den bra? (frivilligt)"></textarea>
-    <div class="opts"><button class="next" id="rs" style="background:var(--pink);color:#fff">${E("Save","Guardar")} / Spara</button></div>
-    ${S.recs.length?`<p class="label" style="margin-top:14px">${E("My tips","Mis ideas")} <span class="sv">Mina tips</span></p>${S.recs.map(r=>`<div class="row2"><b>${esc(r.t)}</b><span>${esc(r.w)}</span></div>`).join("")}`:""}
-    <p class="note" style="margin-top:10px">${E("Saved only on this computer. Show it to your teacher.","Se guarda solo en este ordenador. Enséñaselo a tu profe.")} / Sparas bara på den här datorn.</p></div>`;
+  <div class="panel"><p class="label">${VT("recomendar")}${E("Recommend me a video","Recomiéndame un vídeo")} <span class="sv">${SV("Tipsa mig om en video","Recommend me a video")}</span></p>
+    <div class="fresca-row"><img class="fresca" src="../img/pj/pera.webp" alt="Pera"><div class="bubble">${E("What do you like to watch? Tell me! Maybe I will put it here.","¿Qué te gusta ver? ¡Cuéntamelo! A lo mejor lo pongo aquí.")}<span class="sv">${SV("Vad gillar du att titta på? Berätta! Kanske lägger jag in den här.","What do you like to watch? Tell me! Maybe I will put it here.")}</span></div></div>
+    <input type="text" id="rt" placeholder="${E("Title, channel or link","Título, canal o enlace")} / ${SV("Titel, kanal eller länk","Title, channel or link")}">
+    <textarea id="rw" rows="2" placeholder="${E("Why is it good? (optional)","¿Por qué está bien? (opcional)")} / ${SV("Varför är den bra? (frivilligt)","Why is it good? (optional)")}"></textarea>
+    <div class="opts"><button class="next" id="rs" style="background:var(--pink);color:#fff">${E("Save","Guardar")} / ${SV("Spara","Save")}</button></div>
+    ${S.recs.length?`<p class="label" style="margin-top:14px">${E("My tips","Mis ideas")} <span class="sv">${SV("Mina tips","My tips")}</span></p>${S.recs.map(r=>`<div class="row2"><b>${esc(r.t)}</b><span>${esc(r.w)}</span></div>`).join("")}`:""}
+    <p class="note" style="margin-top:10px">${E("Saved only on this computer. Show it to your teacher.","Se guarda solo en este ordenador. Enséñaselo a tu profe.")} / ${SV("Sparas bara på den här datorn.","Saved only on this computer.")}</p></div>`;
   document.getElementById("back").onclick=e=>{e.preventDefault();home();};
   document.getElementById("rs").onclick=()=>{ const t=document.getElementById("rt").value.trim(); if(!t) return; S.recs.push({t,w:document.getElementById("rw").value.trim(),d:today()}); save(); recommend(); };
 }
@@ -235,16 +236,16 @@ function teacher(){
   const ids=Object.keys(S.log).filter(id=>V(id));
   const days=[...new Set(ids.map(id=>S.log[id].d))].sort().reverse();
   app.innerHTML=`${BACK()}
-  <div class="panel"><p class="label">${VT("profe")}${E("For my teacher","Para mi profe")} <span class="sv">Till min lärare · ${ids.length}</span></p>
+  <div class="panel"><p class="label">${VT("profe")}${E("For my teacher","Para mi profe")} <span class="sv">${SV("Till min lärare","For my teacher")} · ${ids.length}</span></p>
     ${days.length?days.map(d=>{ const di=ids.filter(id=>S.log[id].d===d); return `<div class="day"><p class="label">${d} <span class="sv">${di.length} ${E("video","vídeo")}${di.length>1?"s":""}</span></p>
       <div class="opts" style="justify-content:flex-start"><button class="next" data-pa="${d}" style="background:#fff;font-size:15px">${E("With answers","Con respuestas")}</button><button class="next" data-pb="${d}" style="background:#fff;font-size:15px">${E("To write by hand","Para escribir a mano")}</button><button class="next" data-cp="${d}" style="background:#fff;font-size:15px">${E("Copy","Copiar")}</button></div>
       ${di.map(id=>{ const v=V(id), l=S.log[id]; return `<div class="q" style="font-size:17px">${esc(v.t)} <span class="sv">${esc(v.ch)} · ${FACES[l.stars||0]} ${l.word?"· "+esc(l.word):""}</span>
         ${l.guess?`<div class="note">${esc(l.guess)}</div>`:""}
         ${v.think.map((q,i)=>(l.ans[i]||l.told[i])?`<div class="row2"><span>${i+1}. ${q[0]}</span><b>${l.told[i]?"":""}${esc(l.ans[i])}</b></div>`:"").join("")}
         <button class="chk ${l.chk?"on":""}" data-k="${id}">${l.chk?E("Checked in Logbook · ","Revisado en el cuaderno · ")+l.chk:E("Teacher: checked in Logbook","Profe: revisado en el cuaderno")}</button></div>`; }).join("")}</div>`; }).join("")
-      :`<p class="note">${E("No videos yet.","Todavía no hay vídeos.")} / Inga videor än.</p>`}
-    ${S.recs.length?`<p class="label" style="margin-top:14px">${VT("recomendar")}${E("Tips","Ideas")} <span class="sv">Tips från mig</span></p>${S.recs.map(r=>`<div class="row2"><b>${esc(r.t)}</b><span>${esc(r.w)}</span></div>`).join("")}`:""}
-    <p class="note" style="margin-top:10px">${E("Saved only on this computer.","Se guarda solo en este ordenador.")} / Sparas bara på den här datorn.</p></div>`;
+      :`<p class="note">${E("No videos yet.","Todavía no hay vídeos.")} / ${SV("Inga videor än.","No videos yet.")}</p>`}
+    ${S.recs.length?`<p class="label" style="margin-top:14px">${VT("recomendar")}${E("Tips","Ideas")} <span class="sv">${SV("Tips från mig","My tips")}</span></p>${S.recs.map(r=>`<div class="row2"><b>${esc(r.t)}</b><span>${esc(r.w)}</span></div>`).join("")}`:""}
+    <p class="note" style="margin-top:10px">${E("Saved only on this computer.","Se guarda solo en este ordenador.")} / ${SV("Sparas bara på den här datorn.","Saved only on this computer.")}</p></div>`;
   const of=d=>ids.filter(id=>S.log[id].d===d);
   document.getElementById("back").onclick=e=>{e.preventDefault();home();};
   app.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>printSheet(of(b.dataset.pa),true));

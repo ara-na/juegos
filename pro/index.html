@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" href="../img/fresca/ui/icono_180.png">
 </head>
 <body class="fr amb-noche">
-<main class="fr-wrap"><div class="fr-top"><a class="fr-btn fr-btn--back" href="javascript:history.back()"><img class="ui" src="../img/fresca/ui/volver.webp" alt=""> Volver / Tillbaka</a></div><div class="fr-term" id="app"></div></main>
+<main class="fr-wrap"><div class="fr-top"><a class="fr-btn fr-btn--back" href="javascript:history.back()"><img class="ui" src="../img/fresca/ui/volver.webp" alt=""> Volver</a></div><div class="fr-term" id="app"></div></main>
 <div class="dip" id="dip"></div>
 <script>
 /* Las respuestas se comprueban por su huella SHA-256: mirar el código no las revela. */
@@ -44,19 +44,21 @@ const H={
   2:["5d1a2652d7e3fb48ec8ce126","755c02f5829020df2ff1cdef"],
   3:["7d45d380d851d662e61e2957","fd628fadf8430e1e1fe39408"],
   4:["f54f2c08ace7c2a19f4e1bb2"]};
+const PL=new URLSearchParams(location.search).get("lang");
+const X=(sv,en)=>PL==="sv"?sv:PL==="en"?en:sv+" · "+en;
 const STEPS=[
  {t:"Pista 1 · El animal",
   q:"Tengo cuatro patas y una cola. No soy un gato. Digo «¡guau, guau!». Soy el mejor amigo de las personas. ¿Qué animal soy?",
-  h:"Ett djur som skäller. 🐕 Skriv ordet på spanska."},
+  h:X("Ett djur som skäller. Skriv ordet på spanska.","An animal that barks. Write the word in Spanish.")},
  {t:"Pista 2 · Lee con atención",
   q:"Sofía tiene una bici nueva. No es azul, no es verde y no es negra. Es del mismo color que un tomate y que una fresa. ¿De qué color es la bici?",
-  h:"Läs texten igen: vilken färg har en tomat? 🍅 Svara med en färg på spanska."},
+  h:X("Läs texten igen: vilken färg har en tomat? Svara med en färg på spanska.","Read the text again: what colour is a tomato? Answer with a colour in Spanish.")},
  {t:"Pista 3 · Los números",
   q:"Tengo veinte caramelos. Me como nueve. ¿Cuántos caramelos tengo ahora? Escribe el número en español, con letras.",
-  h:"20 − 9 = ? Skriv talet med bokstäver på spanska (diez, once, doce…)."},
+  h:X("20 − 9 = ? Skriv talet med bokstäver på spanska (diez, once, doce…).","20 − 9 = ? Write the number in letters in Spanish (diez, once, doce…).")},
  {t:"Pista 4 · La contraseña",
   q:"Mira tus tres respuestas. Une la primera letra de cada una, en orden. Esa es la contraseña final.",
-  h:"Ta första bokstaven i svar 1, 2 och 3."}];
+  h:X("Ta första bokstaven i svar 1, 2 och 3.","Take the first letter of answers 1, 2 and 3.")}];
 const KEY="aJugar-pro";
 let S={step:0,ans:[],done:false,nick:""};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY+"-mision")||"{}"));}catch(e){}
@@ -74,9 +76,9 @@ function render(){
     app.innerHTML=`${head("conexión segura establecida · agente: desconocido")}
     <p>Has encontrado la puerta secreta. Muy pocas personas llegan hasta aquí.</p>
     <p>Para conseguir la pegatina <b>PRO</b> tienes que resolver cuatro pistas. Todas están en español.</p>
-    <p class="dim">// Lös fyra ledtrådar på spanska för att få det hemliga klistermärket PRO.</p>
-    <p class="dim">// Tips: svaren finns inte i koden. Det snabbaste sättet är spanskan.</p>
-    <div class="row"><button class="fr-btn fr-btn--main" id="go">Empezar / Starta</button></div>`;
+    <p class="dim">// ${X("Lös fyra ledtrådar på spanska för att få det hemliga klistermärket PRO.","Solve four clues in Spanish to get the secret PRO sticker.")}</p>
+    <p class="dim">// ${X("Tips: svaren finns inte i koden. Det snabbaste sättet är spanskan.","Tip: the answers are not in the code. The fastest way is Spanish.")}</p>
+    <div class="row"><button class="fr-btn fr-btn--main" id="go">Empezar / ${X("Starta","Start")}</button></div>`;
     document.getElementById("go").onclick=()=>{S.started=true;save();render();};
     return;
   }
@@ -84,7 +86,7 @@ function render(){
   app.innerHTML=`${head(`pista ${S.step+1} de ${STEPS.length} · ${esc(st.t)}`)}
    ${S.ans.map((a,i)=>`<p class="dim found">// ${i+1}: ${esc(a)} ✓</p>`).join("")}
    <p>${esc(st.q)}</p>
-   <p>&gt; <input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Respuesta" placeholder="tu respuesta / ditt svar">${cursor}</p>
+   <p>&gt; <input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Respuesta" placeholder="tu respuesta / ${X("ditt svar","your answer")}">${cursor}</p>
    <div class="row"><button class="fr-btn fr-btn--main" id="chk">Comprobar</button><button class="fr-btn" id="hn"><img class="ui" src="../img/fresca/ui/pista.webp" alt=""> Pista</button></div>
    <div class="msg" id="m"></div>`;
   const inp=document.getElementById("a"), m=document.getElementById("m");
@@ -93,11 +95,11 @@ function render(){
     const v=norm(inp.value); if(!v) return;
     const h=await hash(v);
     if(H[S.step+1].includes(h)){
-      m.className="msg good"; m.textContent="> ¡Correcto! / Rätt!";
+      m.className="msg good"; m.textContent="> ¡Correcto! / "+X("Rätt!","Right!");
       S.ans.push(inp.value.trim()); S.step++;
       if(S.step>=STEPS.length) S.done=true;
       save(); setTimeout(render,700);
-    } else { m.className="msg bad"; m.textContent="> No es correcto. Inténtalo otra vez. / Försök igen."; inp.select(); }
+    } else { m.className="msg bad"; m.textContent="> No es correcto. Inténtalo otra vez. / "+X("Försök igen.","Try again."); inp.select(); }
   };
   document.getElementById("chk").onclick=check;
   inp.onkeydown=e=>{if(e.key==="Enter")check();};
@@ -107,21 +109,21 @@ function win(){
   app.innerHTML=`${head("ACCESO CONCEDIDO",true)}
    ${S.ans.map((a,i)=>`<p class="dim found">// ${i+1}: ${esc(a)} ✓</p>`).join("")}
    <p class="center" style="margin-top:var(--sp-4)"><b>¡Enhorabuena! Eres PRO.</b></p>
-   <p class="dim center">// Grattis! Du är PRO. Klistermärket finns nu i ditt album.</p>
+   <p class="dim center">// ${X("Grattis! Du är PRO. Klistermärket finns nu i ditt album.","Congratulations! You are PRO. The sticker is now in your album.")}</p>
    <p>Escribe tu nombre de jugador para el diploma (se queda solo en este ordenador):</p>
    <p>&gt; <input id="nk" maxlength="24" value="${esc(S.nick)}" aria-label="Nombre de jugador" placeholder="nombre de jugador">${cursor}</p>
    <div class="row"><button class="fr-btn fr-btn--main" id="pr">Imprimir diploma</button></div>
    <p style="margin-top:var(--sp-5)"><b>&gt; Último reto:</b> escribe un email a tu profe <b>en español</b> y cuéntale cómo has resuelto la misión. Tres frases son suficientes. Por ejemplo:</p>
    <p>«Hola. Soy PRO. La pista más difícil fue la número… porque… Mi juego favorito de la web es…»</p>
-   <p class="dim">// Sista utmaningen: skriv ett mejl på spanska till din lärare och berätta hur du löste uppdraget.</p>
-   <p class="dim">// Avslöja inte svaren för någon. Låt de andra hitta dörren själva!</p>`;
+   <p class="dim">// ${X("Sista utmaningen: skriv ett mejl på spanska till din lärare och berätta hur du löste uppdraget.","Last challenge: write an email in Spanish to your teacher and tell them how you solved the mission.")}</p>
+   <p class="dim">// ${X("Avslöja inte svaren för någon. Låt de andra hitta dörren själva!","Don't tell anyone the answers. Let the others find the door themselves!")}</p>`;
   const nk=document.getElementById("nk");
   nk.oninput=()=>{S.nick=nk.value;save();};
   document.getElementById("pr").onclick=()=>{
     document.getElementById("dip").innerHTML=`${badge()}<h2>¡Misión PRO cumplida!</h2>
      <p><b style="font-size:22pt">${esc(S.nick||"Jugador/a secreto/a")}</b></p>
      <p>ha encontrado la puerta secreta y ha resuelto la misión en español.</p>
-     <p>har hittat den hemliga dörren och löst uppdraget på spanska.</p>
+     <p>${X("har hittat den hemliga dörren och löst uppdraget på spanska.","has found the secret door and solved the mission in Spanish.")}</p>
      <p style="margin-top:8mm">¡A jugar! · ${new Date().toLocaleDateString("es-ES")} · Firma de la profe: _______________</p>`;
     print();
   };
