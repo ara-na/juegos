@@ -80,7 +80,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 const V=id=>VIDEOS.find(v=>v.id===id);
 const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 let picks=null, cat=null;
-const CATIMG={animals:"naturaleza",animales:"naturaleza",film:"cine",minds:"mente",science:"ciencia",math:"acertijos",fun:"risa",canciones:"musica"};
+const CATIMG={animals:"naturaleza",animales:"naturaleza",film:"cine",minds:"mente",science:"ciencia",math:"acertijos",fun:"risa",canciones:"musica",historias:"historias",palabras:"palabras",gente:"gente",cultura:"cultura"};
 const catLabel=(k,n)=>CATIMG[k]?`<img class="catico" src="../img/fresca/videos/${CATIMG[k]}.webp" alt="">${esc(n.replace(/^\S+\s/,""))}`:esc(n);
 const BACKICO='<img class="ui" src="../img/fresca/ui/volver.webp" alt="">';
 const BACK=()=>FR?`<div class="fr-top"><a class="fr-btn fr-btn--back" href="#" id="back">${BACKICO} Videos</a></div>`:`<a class="home" href="#" id="back">⬅ Videos</a>`;
