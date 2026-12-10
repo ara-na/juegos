@@ -17,7 +17,7 @@
   .fr-school small{display:block;font:800 var(--fs-small)/1.3 var(--font-body);color:var(--soft);margin-top:2px}
   .fr-door .fr-card__ico{height:64px}.fr-door .fr-card__ico img{height:64px}
   .fr-door .fr-card__title{font-size:26px}
-  @media (min-width:560px){ .fr-grid.doors{grid-template-columns:repeat(3,1fr)} }
+  @media (min-width:560px){ .fr-grid.doors{grid-template-columns:repeat(4,1fr)} }
   .fr-sec{cursor:default}
   .fr-sec:hover{transform:none}
   .fr-sec .fr-card__ico{height:72px}.fr-sec .fr-card__ico img{height:72px}
@@ -25,7 +25,7 @@
   .fr-sec .fr-chips{margin-top:var(--sp-3)}
   .fr-sec .fr-chip{min-height:var(--tap);text-decoration:none}
   .fr-sec .fr-chip:hover{background:var(--lime)}
-  .fr-livejoin{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap;background:var(--cyan);margin:0 0 var(--sp-2)}
+  .fr-livejoin{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap;background:var(--cyan);margin:var(--sp-5) 0 0}
   .fr-livejoin img{width:64px;height:64px}
   .fr-livejoin__txt{flex:1 1 260px}
   .fr-livejoin h2{font:900 var(--fs-h2)/1.1 var(--font-body);margin:0}
@@ -49,8 +49,19 @@
     <img class="logo" src="img/fresca/marca/logo_ajugar.webp" alt="¡A jugar!">
     <img class="guide" src="img/fresca/personajes/fresca_saluda.webp" alt="Fresca">
   </div>
-  <h1 class="fr-home-h1">Juegos y retos para practicar español, en clase y en casa</h1>
-  <p class="fr-muted fr-home-sub">Spel och utmaningar för att öva spanska · Games and challenges to practise Spanish</p>
+  <h1 class="fr-home-h1">Juegos y retos para practicar idiomas, en clase y en casa</h1>
+  <p class="fr-muted fr-home-sub">Spel och utmaningar för att öva språk · Games and challenges to practise languages</p>
+
+  <h2 class="fr-school">Elige tu grupo<small>Välj din grupp · Choose your group</small></h2>
+  <div class="fr-grid doors">
+    <a class="fr-card fr-door" href="ak6/"><span class="fr-card__ico"><img src="img/pj/banana_icon.webp" alt=""></span><span class="fr-card__title">Åk 6</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
+    <a class="fr-card fr-door" href="ak7/"><span class="fr-card__ico"><img src="img/pj/arandano_icon.webp" alt=""></span><span class="fr-card__title">Åk 7</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
+    <a class="fr-card fr-door" href="ak8/"><span class="fr-card__ico"><img src="img/pj/durian_icon.webp" alt=""></span><span class="fr-card__title">Åk 8</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
+    <a class="fr-card fr-door" href="ak9/"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">Åk 9</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
+    <a class="fr-card fr-door" href="myp12/"><span class="fr-card__ico"><img src="img/pj/manzana_icon.webp" alt=""></span><span class="fr-card__title">MYP 1-2</span><span class="fr-card__sub">Spanish · Units 1–3</span></a>
+    <a class="fr-card fr-door" href="myp34/"><span class="fr-card__ico"><img src="img/pj/pina_icon.webp" alt=""></span><span class="fr-card__title">MYP 3-4</span><span class="fr-card__sub">Spanish · Units 1–2</span></a>
+    <a class="fr-card fr-door" href="english-basics/"><span class="fr-card__ico"><img src="img/pj/pera_icon.webp" alt=""></span><span class="fr-card__title">Studion</span><span class="fr-card__sub">English basics · Engelska</span></a>
+  </div>
 
   <form class="fr-panel fr-livejoin" action="live/" method="get">
     <img src="img/pj/coco_icon.webp" alt="">
@@ -63,16 +74,6 @@
       <button class="fr-btn fr-btn--main" type="submit">¡Entrar!</button>
     </div>
   </form>
-
-  <h2 class="fr-school">Elige tu grupo<small>Välj din grupp · Choose your group</small></h2>
-  <div class="fr-grid doors">
-    <a class="fr-card fr-door" href="ak6/"><span class="fr-card__ico"><img src="img/pj/banana_icon.webp" alt=""></span><span class="fr-card__title">Åk 6</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
-    <a class="fr-card fr-door" href="ak7/"><span class="fr-card__ico"><img src="img/pj/arandano_icon.webp" alt=""></span><span class="fr-card__title">Åk 7</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
-    <a class="fr-card fr-door" href="ak8/"><span class="fr-card__ico"><img src="img/pj/durian_icon.webp" alt=""></span><span class="fr-card__title">Åk 8</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
-    <a class="fr-card fr-door" href="ak9/"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">Åk 9</span><span class="fr-card__sub">Spanska · Kap 1–2</span></a>
-    <a class="fr-card fr-door" href="myp12/"><span class="fr-card__ico"><img src="img/pj/manzana_icon.webp" alt=""></span><span class="fr-card__title">MYP 1-2</span><span class="fr-card__sub">Spanish · Units 1–3</span></a>
-    <a class="fr-card fr-door" href="myp34/"><span class="fr-card__ico"><img src="img/pj/pina_icon.webp" alt=""></span><span class="fr-card__title">MYP 3-4</span><span class="fr-card__sub">Spanish · Units 1–2</span></a>
-  </div>
 
   <h2 class="fr-school">Secciones<small>Avdelningar · Sections</small></h2>
   <div class="fr-grid">
@@ -106,11 +107,6 @@
   <div class="fr-grid">
     <a class="fr-card fr-door" href="reto/"><span class="fr-card__ico"><img src="img/fresca/secciones/reto.webp" alt=""></span><span class="fr-card__title">¡Reto de clase!</span><span class="fr-card__sub">En el proyector: la clase contra Fresca · Projektor · Projector</span></a>
     <a class="fr-card fr-door" href="live/host.html"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">¡En directo!</span><span class="fr-card__sub">Crea una partida: cada alumno juega en su equipo · Skapa ett spel · Create a game</span></a>
-  </div>
-
-  <h2 class="fr-school">Studion</h2>
-  <div class="fr-grid">
-    <a class="fr-card fr-door" href="english-basics/"><span class="fr-card__ico"><img src="img/pj/pera_icon.webp" alt=""></span><span class="fr-card__title">English</span><span class="fr-card__sub">English basics · Engelska</span></a>
   </div>
 
   <h2 class="fr-school">Concurso de pegatinas</h2>
