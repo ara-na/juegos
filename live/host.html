@@ -32,11 +32,11 @@ const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floo
 const JOIN = "ara-na.github.io/juegos/live";
 const TX = {
  sv:{ title:"Live-quiz", cls:"1. Välj klass", unit:"2. Välj tema", count:"3. Antal frågor", secs:"4. Sekunder per fråga", opts:"5. Svarsalternativ", easy:"lätt", create:"Skapa spel",
-      join:"Gå till", code:"och skriv koden", players:"spelare", start:"Starta! ▶", waiting:"Väntar på spelare…", answered:"har svarat",
+      join:"Gå till", code:"och skriv koden i rutan ¡En directo!", players:"spelare", start:"Starta! ▶", waiting:"Väntar på spelare…", answered:"har svarat",
       next:"Nästa", reveal:"Visa svaret", top:"Topplista", podium:"Prispallen", close:"Avsluta och radera spelet", closed:"Spelet är raderat. ¡Chao pescao!",
       q:"Fråga", of:"av", again:"Nytt spel", note:"Spelet raderas automatiskt när du stänger den här fliken.", kick:"Klicka på en spelare för att ta bort den." },
  en:{ title:"Live quiz", cls:"1. Choose a class", unit:"2. Choose a unit", count:"3. Number of questions", secs:"4. Seconds per question", opts:"5. Answer options", easy:"easy", create:"Create game",
-      join:"Go to", code:"and enter the code", players:"players", start:"Start! ▶", waiting:"Waiting for players…", answered:"have answered",
+      join:"Go to", code:"and type the code in the ¡En directo! box", players:"players", start:"Start! ▶", waiting:"Waiting for players…", answered:"have answered",
       next:"Next", reveal:"Show answer", top:"Leaderboard", podium:"Podium", close:"End and delete the game", closed:"The game has been deleted. ¡Chao pescao!",
       q:"Question", of:"of", again:"New game", note:"The game is deleted automatically when you close this tab.", kick:"Click a player to remove them." }
 };
@@ -114,7 +114,7 @@ function lobby(){
   const t=T(), list=Object.entries(players);
   let qr=""; try{ const q=qrcode(0,"M"); q.addData("https://"+JOIN+"/?c="+code); q.make(); qr=q.createSvgTag({cellSize:6,margin:2}); }catch(e){}
   app.innerHTML = `<div class="lobby">
-    <div class="joinbox panel"><div class="sub">${t.join}</div><div class="url">${JOIN}</div><div class="sub">${t.code}</div><div class="code">${code.slice(0,2)} ${code.slice(2)}</div></div>
+    <div class="joinbox panel"><div class="sub">${t.join}</div><div class="url">ara-na.github.io/juegos</div><div class="sub">${t.code}</div><div class="code">${code.slice(0,2)} ${code.slice(2)}</div></div>
     <div class="qr panel">${qr}</div></div>
     <div class="panel"><p class="label">${list.length} ${t.players} <span class="sub">${list.length?t.kick:t.waiting}</span></p>
      <div class="plist">${list.map(([id,p])=>`<button class="pl" data-id="${id}"><img src="${IMG}pj/${p.av}_icon.webp" alt=""><span>${esc(p.name)}</span></button>`).join("")}</div></div>

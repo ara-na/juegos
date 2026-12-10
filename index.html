@@ -25,14 +25,21 @@
   .fr-sec .fr-chips{margin-top:var(--sp-3)}
   .fr-sec .fr-chip{min-height:var(--tap);text-decoration:none}
   .fr-sec .fr-chip:hover{background:var(--lime)}
-  .fr-join{margin:var(--sp-3) 0 0;font-weight:800}
-  .fr-join a{color:inherit}
+  .fr-livejoin{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap;background:var(--cyan);margin:0 0 var(--sp-2)}
+  .fr-livejoin img{width:64px;height:64px}
+  .fr-livejoin__txt{flex:1 1 260px}
+  .fr-livejoin h2{font:900 var(--fs-h2)/1.1 var(--font-body);margin:0}
+  .fr-livejoin p{margin:var(--sp-1) 0 0;font-weight:800}
+  .fr-livejoin__go{display:flex;gap:var(--sp-2);flex:1 1 280px;min-width:0;max-width:100%}
+  .fr-livejoin button{flex:none}
+  .fr-livejoin input::placeholder{color:var(--grey-300);letter-spacing:.3em}
+  .fr-livejoin input{flex:1 1 0;width:100%;min-width:0;min-height:52px;border:var(--bd);border-radius:var(--r-pill);padding:0 var(--sp-4);font:900 28px/1 var(--font-body);letter-spacing:.12em;text-align:center;background:var(--white);color:var(--ink)}
   .fr-stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-4);margin:var(--sp-4) 0}
   .fr-stk{text-align:center}
   .fr-stk img{width:100%;max-width:170px;aspect-ratio:1;object-fit:contain}
   .fr-stk b{display:block;font:900 var(--fs-text)/1.2 var(--font-body);margin-top:var(--sp-1)}
   .fr-stk small{display:block;color:var(--soft);font-weight:800}
-  @media (max-width:559px){ .fr-wrap > .fr-grid.doors{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr-door{padding:var(--sp-3)} .fr-door .fr-card__ico,.fr-door .fr-card__ico img{height:48px} .fr-home-hero{gap:var(--sp-3)} .fr-home-hero .logo{width:62%} .fr-home-hero .guide{width:80px} .fr-stickers{grid-template-columns:repeat(2,1fr)} .fr-door .fr-card__title{font-size:19px} }
+  @media (max-width:559px){ .fr-wrap > .fr-grid.doors{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr-door{padding:var(--sp-3)} .fr-door .fr-card__ico,.fr-door .fr-card__ico img{height:48px} .fr-home-hero{gap:var(--sp-3)} .fr-home-hero .logo{width:62%} .fr-home-hero .guide{width:80px} .fr-stickers{grid-template-columns:repeat(2,1fr)} .fr-door .fr-card__title{font-size:19px} .fr-livejoin{gap:var(--sp-3)} .fr-livejoin img{width:48px;height:48px} .fr-livejoin__txt{flex:1 1 0} .fr-livejoin__go{flex:1 1 100%} .fr-livejoin button{padding:0 var(--sp-4)} .fr-livejoin input{font-size:24px} }
 </style>
 <link rel="apple-touch-icon" href="img/fresca/ui/icono_180.png">
 </head>
@@ -44,6 +51,18 @@
   </div>
   <h1 class="fr-home-h1">Juegos y retos para practicar español, en clase y en casa</h1>
   <p class="fr-muted fr-home-sub">Spel och utmaningar för att öva spanska · Games and challenges to practise Spanish</p>
+
+  <form class="fr-panel fr-livejoin" action="live/" method="get">
+    <img src="img/pj/coco_icon.webp" alt="">
+    <div class="fr-livejoin__txt">
+      <h2>¡En directo!</h2>
+      <p>¿Tienes un código? Escríbelo aquí · Har du en kod? Skriv den här · Got a code? Type it here</p>
+    </div>
+    <div class="fr-livejoin__go">
+      <input name="c" inputmode="numeric" pattern="[0-9 ]*" maxlength="6" autocomplete="off" placeholder="• • • • •" aria-label="Código · Kod · Code" required>
+      <button class="fr-btn fr-btn--main" type="submit">¡Entrar!</button>
+    </div>
+  </form>
 
   <h2 class="fr-school">Elige tu grupo<small>Välj din grupp · Choose your group</small></h2>
   <div class="fr-grid doors">
@@ -88,7 +107,6 @@
     <a class="fr-card fr-door" href="reto/"><span class="fr-card__ico"><img src="img/fresca/secciones/reto.webp" alt=""></span><span class="fr-card__title">¡Reto de clase!</span><span class="fr-card__sub">En el proyector: la clase contra Fresca · Projektor · Projector</span></a>
     <a class="fr-card fr-door" href="live/host.html"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">¡En directo!</span><span class="fr-card__sub">Crea una partida: cada alumno juega en su equipo · Skapa ett spel · Create a game</span></a>
   </div>
-  <p class="fr-join">Alumnos: <a href="live/">entra con el código de la partida</a> · Elever: skriv koden · Students: enter the code</p>
 
   <h2 class="fr-school">Studion</h2>
   <div class="fr-grid">

@@ -36,7 +36,7 @@ function nick(){ me.name = `${PJ[me.av]} ${rnd(ADJ)} ${Math.floor(Math.random()*
 const head = () => `<div class="me-head"><img src="${IMG}pj/${me.av}_icon.webp" alt="">${esc(me.name)}${score?` · <img class="ui" src="../img/fresca/ui/estrella.webp" alt="" style="width:1.2em;height:1.2em;vertical-align:middle"> ${score.s}`:""}</div>`;
 
 function askCode(msg){
-  const pre = new URLSearchParams(location.search).get("c") || "";
+  const pre = (new URLSearchParams(location.search).get("c") || "").replace(/\D/g,"").slice(0,5);
   app.innerHTML = `<header style="justify-content:center"><h1 class="outline" style="text-align:center"><span class="w1">¡En</span> <span class="w3">directo!</span></h1></header>
    <div class="board"><img class="fresca" src="${IMG}pj/fresca.webp" alt="" style="width:110px"><p style="font-weight:900;font-size:20px">${TX.sv.code}<br><span class="sub">${TX.en.code}</span></p>
    <input class="codein" id="c" inputmode="numeric" maxlength="5" value="${esc(pre)}" autocomplete="off"><div class="ctrl"><button class="go" id="go">${TX.sv.enter}</button></div>
@@ -103,6 +103,7 @@ function render(){
   }
 }
 askCode();
+{ const pc=(new URLSearchParams(location.search).get("c")||"").replace(/\D/g,""); if(pc.length===5) enter(pc).catch(e=>askCode(""+e.message)); }
 </script>
 </body>
 </html>
