@@ -16,6 +16,24 @@ window.UNITS = window.UNITS || {};
 (function(){
 const G = window.GROUP;
 const L = G.lang || "en";
+const T2 = ({
+  en:{ links:"Copiar enlace · Copy link", linksTitle:"Links for the class", linksNote:"Paste a link in Classroom or Haldor: students open exactly this topic or game.",
+       thisTopic:"Menú del tema · Topic menu", copy:"Copiar · Copy", copied:"¡Copiado! · Copied!", close:"Cerrar · Close",
+       move:"Cambiar de ordenador · Change computer", moveTitle:"Take your progress with you",
+       moveSave:"1. On this computer: save your progress", moveSaveNote:"Copy the code and keep it somewhere safe (an e-mail to yourself, a document), or download the file.",
+       moveCopy:"Copiar código · Copy code", moveFile:"Descargar archivo · Download file",
+       moveLoad:"2. On the new computer: load your progress", moveLoadNote:"Paste the code here or choose the file. The progress on this computer will be replaced.",
+       moveBtn:"Cargar progreso · Load progress", movePick:"Elegir archivo · Choose file", moveOk:"¡Listo! Your progress is loaded.", moveBad:"That code does not work. Copy it again, all of it.",
+       moveAsk:"This replaces the progress saved on this computer. Continue?" },
+  sv:{ links:"Copiar enlace · Kopiera länk", linksTitle:"Länkar till klassen", linksNote:"Klistra in en länk i Haldor eller Classroom: eleverna öppnar precis det här området eller spelet.",
+       thisTopic:"Menú del tema · Områdets meny", copy:"Copiar · Kopiera", copied:"¡Copiado! · Kopierat!", close:"Cerrar · Stäng",
+       move:"Cambiar de ordenador · Byta dator", moveTitle:"Ta med dig dina framsteg",
+       moveSave:"1. På den här datorn: spara dina framsteg", moveSaveNote:"Kopiera koden och spara den på ett säkert ställe (ett mejl till dig själv, ett dokument), eller ladda ner filen.",
+       moveCopy:"Copiar código · Kopiera kod", moveFile:"Descargar archivo · Ladda ner fil",
+       moveLoad:"2. På den nya datorn: läs in dina framsteg", moveLoadNote:"Klistra in koden här eller välj filen. Framstegen på den här datorn ersätts.",
+       moveBtn:"Cargar progreso · Läs in", movePick:"Elegir archivo · Välj fil", moveOk:"¡Listo! Dina framsteg är inlästa.", moveBad:"Koden fungerar inte. Kopiera den igen, hela.",
+       moveAsk:"Det här ersätter framstegen på den här datorn. Fortsätta?" }
+})[G.lang === "sv" ? "sv" : "en"];
 const S = {
   en:{ practice:"Spanish practice", chooseUnit:"Choose a unit", now:"NOW", units:"Units", back:"Menu",
        chooseTopic:"1. Choose a topic", chooseGame:"2. Choose a game",
@@ -318,7 +336,8 @@ function homeFr(){
     <a class="fr-card fr-card--wide" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}"><span class="fr-card__ico">${ico("mira","🎬")}</span><span><span class="fr-card__title">Mira y piensa</span><br><span class="fr-card__sub">${L==="sv"?"Korta videor på spanska med frågor":"Short videos in Spanish with questions"}</span></span></a>
     <div class="fr-card fr-card--wide" id="toAlbum" role="button" tabindex="0"><span class="fr-card__ico">${ico("album","📒")}</span><span><span class="fr-card__title">${S.album}</span><br><span class="fr-card__sub">${esc(ti.name)} · ${ALB.albumCount()}/${STICKERS.length} · ${COLS().length?`${L==="sv"?"samlingar":"collections"} ${nCol}/${tCol}`:""}</span>${COLS().some(isNewCol)?`<br><span class="fr-card__kicker">${S.colNew}: ${COLS().filter(isNewCol).map(c=>esc(tr(c.nombre)||c.nombre.es)).join(" · ")}</span>`:""}</span><span class="fr-btn fr-btn--main fr-card__cta">${S.seeAlbum.replace(/\s*\S*$/u, m=>/[a-zåäö]/i.test(m)?m:"")}</span></div>
   </div>
-  <p class="fr-muted" style="margin-top:var(--sp-6);text-align:center">Fresca: diseño original de Elliot · ${S.footer}</p>`;
+  <p style="margin-top:var(--sp-5);text-align:center"><a class="fr-btn" href="#mover">${T2.move}</a></p>
+  <p class="fr-muted" style="margin-top:var(--sp-4);text-align:center">Fresca: diseño original de Elliot · ${S.footer}</p>`;
   app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{ location.hash = b.dataset.u; });
   const ta = document.getElementById("toAlbum"); ta.onclick = ()=>{ location.hash = "album"; }; ta.onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); ta.onclick(); } };
   proDoor();
@@ -352,6 +371,7 @@ function unitMenu(){ document.body.classList.remove("arc"); if(G.fase2) return u
 function backBtn(id, label){ const up = FA.ui||{}; return `<button class="fr-btn fr-btn--back" id="${id}">${up.back?`<img class="ui" src="${IMG+up.back}" alt="">`:"←"} ${esc(String(label).replace(/^[^\wÅÄÖåäö¡¿]+\s*/u,""))}</button>`; }
 const frStars = () => `<span class="fr-stars">${UI("star","⭐")}<span id="starCount">${state.stars}</span></span>`;
 function unitMenuFr(){ document.body.classList.add("fr");
+  if(location.hash !== "#"+U.id) history.replaceState(null,"","#"+U.id);
   const cur = state.topics[U.id] || Object.keys(U.topics)[0];
   const acts = ACTS.filter(a=>!a.need || (U[a.need] && U[a.need].length >= (a.min||1)));
   const gt = FA.gameTypes || {}, lab = G.labels && G.labels[U.id] ? G.labels[U.id] : "";
@@ -368,13 +388,90 @@ function unitMenuFr(){ document.body.classList.add("fr");
   </div>
   <div class="fr-panel"><h2 class="fr-h2">${S.chooseTopic}</h2>
     <div class="fr-chips">${Object.entries(U.topics).map(([k,v])=>`<button class="topic fr-chip" aria-pressed="${k===cur}" data-t="${k}">${esc(noEmo(tr(v.name)))}</button>`).join("")}</div>
-    <p class="fr-muted" style="margin:var(--sp-3) 0 0">${S.topicNote}</p></div>
+    <p class="fr-muted" style="margin:var(--sp-3) 0 0">${S.topicNote}</p>
+    <button class="fr-btn" id="copyLinks" style="margin-top:var(--sp-3)">${T2.links}</button>
+    <div id="linksBox" hidden></div></div>
   <div class="fr-panel" style="margin-top:var(--sp-4)"><h2 class="fr-h2">${S.chooseGame}</h2>
     <div class="fr-grid fr-grid--acts">${acts.map(a=>`<button class="act fr-card fr-act" data-a="${a.id}"><span class="fr-act__ico">${gt[a.id]?`<img src="${IMG+gt[a.id]}" alt="">`:`<span class="fr-prov" title="provisional">${a.ico}</span>`}</span><span class="fr-card__title">${S.g[a.id][0]}</span><span class="fr-card__sub">${S.g[a.id][1]}</span></button>`).join("")}</div></div>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
   app.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{ state.topics[U.id]=b.dataset.t; save(); unitMenu(); });
-  app.querySelectorAll(".act").forEach(b=>b.onclick=()=>GAMES[b.dataset.a]());
+  app.querySelectorAll(".act").forEach(b=>b.onclick=()=>{ fromMenu = true; location.hash = U.id+"/"+cur+"/"+b.dataset.a; });
+  document.getElementById("copyLinks").onclick = ()=>linksBox(cur, acts);
   proDoor();
+}
+
+/* ---------- links for the class (#unit/topic/game) ---------- */
+let fromMenu = false;
+function toMenu(){ if(fromMenu){ fromMenu = false; history.back(); } else unitMenu(); }
+function pageURL(h){ return location.origin + location.pathname + "#" + h; }
+function copyText(txt, btn){
+  const ok = ()=>{ const o = btn.textContent; btn.textContent = T2.copied; setTimeout(()=>btn.textContent = o, 1600); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, ()=>{ prompt("", txt); });
+  else prompt("", txt);
+}
+function linksBox(cur, acts){
+  const box = document.getElementById("linksBox");
+  if(!box.hidden){ box.hidden = true; return; }
+  const rows = [[T2.thisTopic, U.id+"/"+cur]].concat(acts.map(a=>[S.g[a.id][0], U.id+"/"+cur+"/"+a.id]));
+  box.innerHTML = `<div class="fr-panel" style="margin-top:var(--sp-3);background:var(--paper)">
+    <h3 class="fr-h2" style="font-size:20px">${T2.linksTitle}: ${esc(noEmo(tr(U.topics[cur].name)))}</h3>
+    <p class="fr-muted" style="margin:0 0 var(--sp-3)">${T2.linksNote}</p>
+    ${rows.map(([n,h])=>`<div style="display:flex;align-items:center;gap:var(--sp-3);padding:6px 0;border-top:1px solid var(--grey-200)">
+      <span style="flex:1;font-weight:800">${esc(n)}</span><button class="fr-btn" data-h="${h}" style="min-height:44px">${T2.copy}</button></div>`).join("")}
+    <button class="fr-btn" id="linksClose" style="margin-top:var(--sp-3)">${T2.close}</button></div>`;
+  box.hidden = false;
+  box.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>copyText(pageURL(b.dataset.h), b));
+  document.getElementById("linksClose").onclick = ()=>{ box.hidden = true; };
+}
+
+/* ---------- take your progress to another computer (#mover) ---------- */
+const MOVE_KEYS = k => /^aJugar(-|$)/.test(k);
+async function packProgress(){
+  const data = {}; for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(MOVE_KEYS(k)) data[k] = localStorage.getItem(k); }
+  const raw = new TextEncoder().encode(JSON.stringify({v:1, d:data}));
+  let bytes = raw, tag = "J";
+  if(window.CompressionStream){ try{ bytes = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); tag = "Z"; }catch(e){ bytes = raw; tag = "J"; } }
+  let bin = ""; bytes.forEach(b=>bin += String.fromCharCode(b));
+  return "AJ1" + tag + btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+async function unpackProgress(code){
+  code = String(code).replace(/\s+/g,"");
+  if(!/^AJ1[JZ]/.test(code)) throw 0;
+  const tag = code[3], b64 = code.slice(4).replace(/-/g,"+").replace(/_/g,"/");
+  const bin = atob(b64 + "===".slice((b64.length + 3) % 4)); let bytes = Uint8Array.from(bin, c=>c.charCodeAt(0));
+  if(tag === "Z") bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  const obj = JSON.parse(new TextDecoder().decode(bytes));
+  if(!obj || obj.v !== 1 || typeof obj.d !== "object") throw 0;
+  const keys = Object.keys(obj.d).filter(MOVE_KEYS); if(!keys.length) throw 0;
+  return Object.fromEntries(keys.map(k=>[k, String(obj.d[k])]));
+}
+async function moveScreen(){
+  document.body.classList.add("fr"); U = null;
+  app.innerHTML = `
+  <div class="fr-top">${backBtn("toUnits", S.units)}${frStars()}</div>
+  <div class="fr-header fresca-row"><img class="fr-header__guide fresca" src="${IMG}pj/${MASC}.webp" alt="${PJ[MASC]}">
+    <div><h1 class="fr-rotulo fr-rotulo--unit">${T2.moveTitle}</h1><p class="fr-header__sub">${esc(G.name)}</p></div></div>
+  <div class="fr-panel"><h2 class="fr-h2">${T2.moveSave}</h2><p class="fr-muted" style="margin:0 0 var(--sp-3)">${T2.moveSaveNote}</p>
+    <textarea id="mvOut" readonly rows="3" style="width:100%;font:14px/1.3 monospace;border:var(--bd);border-radius:12px;padding:10px;word-break:break-all"></textarea>
+    <div class="fr-chips" style="margin-top:var(--sp-3)"><button class="fr-btn fr-btn--main" id="mvCopy">${T2.moveCopy}</button><button class="fr-btn" id="mvFile">${T2.moveFile}</button></div></div>
+  <div class="fr-panel" style="margin-top:var(--sp-4)"><h2 class="fr-h2">${T2.moveLoad}</h2><p class="fr-muted" style="margin:0 0 var(--sp-3)">${T2.moveLoadNote}</p>
+    <textarea id="mvIn" rows="3" style="width:100%;font:14px/1.3 monospace;border:var(--bd);border-radius:12px;padding:10px;word-break:break-all"></textarea>
+    <div class="fr-chips" style="margin-top:var(--sp-3)"><button class="fr-btn fr-btn--main" id="mvLoad">${T2.moveBtn}</button>
+      <label class="fr-btn" style="cursor:pointer">${T2.movePick}<input type="file" id="mvPick" accept=".txt,text/plain" hidden></label></div>
+    <p id="mvMsg" class="fr-bubble" style="margin-top:var(--sp-3)" hidden></p></div>`;
+  document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
+  const out = document.getElementById("mvOut"), msg = document.getElementById("mvMsg");
+  out.value = await packProgress();
+  document.getElementById("mvCopy").onclick = e=>{ out.select(); copyText(out.value, e.currentTarget); };
+  document.getElementById("mvFile").onclick = ()=>{ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([out.value], {type:"text/plain"})); a.download = "a-jugar-progreso.txt"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); };
+  document.getElementById("mvPick").onchange = async e=>{ const f = e.target.files[0]; if(f) document.getElementById("mvIn").value = (await f.text()).trim(); };
+  document.getElementById("mvLoad").onclick = async ()=>{
+    let d; try{ d = await unpackProgress(document.getElementById("mvIn").value); }catch(err){ msg.textContent = T2.moveBad; msg.hidden = false; return; }
+    if(!confirm(T2.moveAsk)) return;
+    Object.entries(d).forEach(([k,v])=>{ try{ localStorage.setItem(k, v); }catch(e){} });
+    msg.textContent = T2.moveOk; msg.hidden = false;
+    setTimeout(()=>{ location.hash = ""; location.reload(); }, 1200);
+  };
 }
 
 /* ---------- shell ---------- */
@@ -387,12 +484,12 @@ function shell(id){ document.body.classList.remove("arc"); markMode(id); curGame
   <div class="topbar"><button class="back" id="back">${S.back}</button><div class="bar"><i style="width:0%"></i></div>${starsHTML()}</div>
   <div class="task outline">${S.g[id][0]}<span class="sub">${S.g[id][2]}</span></div>
   <div class="stage" id="stage"></div>`;
-  document.getElementById("back").onclick = ()=>{ try{speechSynthesis.cancel();}catch(e){} unitMenu(); };
+  document.getElementById("back").onclick = ()=>{ try{speechSynthesis.cancel();}catch(e){} toMenu(); };
   return document.getElementById("stage");
 }
 function setBar(d,t){ const i=app.querySelector(".bar i"); if(i) i.style.width = Math.round(d/t*100)+"%"; }
 function finish(again, earned, newSticker, total, menu, extra){
-  menu = menu || unitMenu;
+  menu = menu || toMenu;
   confetti();
   const perfect = total && earned>=total, newGold = perfect && !state.gold[U.id];
   if(total && curGame){ if(perfect && state.failKey === curGame){ state.comeback = true; state.failKey = null; } else if(!perfect) state.failKey = curGame; }
@@ -1330,10 +1427,16 @@ function bloques(){ document.body.classList.add("arc"); markMode("arc-blq"); cur
 /* ---------- routing: #unit-id opens a unit directly (good for QR codes) ---------- */
 function route(){
   document.body.classList.remove("fr","amb-noche");
-  const id = location.hash.slice(1);
+  const [id, tp, gm] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if(id==="mover"){ moveScreen(); window.scrollTo(0,0); return; }
   if(id==="album"){ U=null; album(); window.scrollTo(0,0); return; }
   if(id==="arcade"){ arcade(); window.scrollTo(0,0); return; }
-  if(id && window.UNITS[id] && G.units.includes(id)){ U = window.UNITS[id]; if(!U.topics[state.topics[U.id]]) state.topics[U.id] = Object.keys(U.topics)[0]; unitMenu(); }
+  if(id && window.UNITS[id] && G.units.includes(id)){ U = window.UNITS[id];
+    if(tp && U.topics[tp]){ state.topics[U.id] = tp; save(); }
+    if(!U.topics[state.topics[U.id]]) state.topics[U.id] = Object.keys(U.topics)[0];
+    const act = gm && ACTS.find(a=>a.id===gm && (!a.need || (U[a.need] && U[a.need].length >= (a.min||1))));
+    if(act && GAMES[gm]){ GAMES[gm](); window.scrollTo(0,0); return; }
+    unitMenu(); }
   else home();
   window.scrollTo(0,0);
 }
