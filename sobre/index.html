@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quién soy · Ara Urdambidelus · ¡A jugar!</title>
+<meta name="description" content="Ara Urdambidelus, profesora de español y diseñadora de experiencias de aprendizaje. La historia de ¡A jugar!">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/fresca/ui/icono_32.png">
+<link rel="stylesheet" href="../engine/base.css">
+<link rel="stylesheet" href="../engine/components.css">
+<style>
+  .ab-head{display:flex;align-items:center;gap:var(--sp-5);flex-wrap:wrap;margin:var(--sp-4) 0 var(--sp-5)}
+  .ab-photo{width:180px;height:180px;border-radius:50%;object-fit:cover;border:var(--bd);box-shadow:var(--sh);background:var(--yellow,#ffd84d)}
+  .ab-head h1{font:900 var(--fs-h1,40px)/1.1 var(--font-body);margin:0}
+  .ab-head p{margin:var(--sp-1) 0 0;font-weight:800}
+  .ab-tabs{display:flex;gap:var(--sp-2);margin:0 0 var(--sp-3)}
+  .ab-tabs button{min-height:var(--tap,44px);min-width:64px}
+  .ab-tabs button[aria-selected="true"]{background:var(--lime);}
+  .ab-text p{font-size:19px;line-height:1.6;margin:0 0 var(--sp-4)}
+  .ab-text p:first-child{font-size:22px;font-weight:800}
+  .ab-coffee{margin-top:var(--sp-2)}
+  @media (max-width:559px){ .ab-head{gap:var(--sp-3)} .ab-photo{width:120px;height:120px} .ab-head h1{font-size:30px} .ab-text p{font-size:17px} .ab-text p:first-child{font-size:19px} }
+</style>
+</head>
+<body class="fr">
+<main class="fr-wrap">
+  <div class="fr-top"><a class="fr-btn fr-btn--back" href="../index.html"><img class="ui" src="../img/fresca/ui/volver.webp" alt=""> ¡A jugar!</a></div>
+
+  <div class="ab-head">
+    <img class="ab-photo" src="../img/autora/ara.webp" alt="Ara Urdambidelus" width="180" height="180">
+    <div>
+      <h1 id="abTitle">Hola, soy Ara Urdambidelus</h1>
+      <p id="abSub">Profesora de español · Diseño de experiencias de aprendizaje</p>
+    </div>
+  </div>
+
+  <div class="ab-tabs" role="tablist" aria-label="Idioma · Språk · Language">
+    <button class="fr-btn" role="tab" data-l="es" aria-selected="true">ES</button>
+    <button class="fr-btn" role="tab" data-l="sv" aria-selected="false">SV</button>
+    <button class="fr-btn" role="tab" data-l="en" aria-selected="false">EN</button>
+  </div>
+
+  <article class="fr-panel ab-text" lang="es" data-l="es">
+    <p>¿Qué hacías de pequeña cuando nadie te decía qué hacer? Yo inventaba historias. Y en los años 80 descubrí que también podía construirlas: aprendí a programar con Logo y BASIC. Sin saberlo, ya hacía lo que hago hoy: imaginar algo y darle forma.</p>
+    <p>Desde entonces me muevo en las humanidades con un pie en la creatividad y otro en la tecnología. Pasé por el diseño gráfico y hoy enseño español en Suecia. ¿Mi estilo? Tecnología, creatividad y pedagogía, siempre con un toque de color.</p>
+    <p>Me apasiona enseñar, y sobre todo diseñar experiencias de aprendizaje que mis alumnos puedan recorrer de forma autónoma. Creo en el aprendizaje dialógico: más que dirigir, acompaño. Pregunto, escucho y ajustamos el camino juntos.</p>
+    <p>Así nació ¡A jugar!. Quería que mis alumnos practicaran español jugando, sin cuentas ni contraseñas. Diseñé, lo probé en clase, escuché lo que me decían y volví a diseñar. Hoy los alumnos me piden más juegos y actualizaciones, y Fresca, la guía de la web, es el diseño de uno de ellos. Eso es lo que más me gusta: que el proyecto también sea suyo.</p>
+    <p class="ab-coffee-txt">¡A jugar! es gratis y sin anuncios. Si te resulta útil en tus clases, puedes invitarme a un café.</p>
+  </article>
+
+  <article class="fr-panel ab-text" lang="sv" data-l="sv" hidden>
+    <p>Vad gjorde du som liten när ingen sa åt dig vad du skulle göra? Jag hittade på berättelser. Och på 80-talet upptäckte jag att jag också kunde bygga dem: jag lärde mig programmera i Logo och BASIC. Utan att veta om det gjorde jag redan det jag gör i dag: föreställer mig något och ger det form.</p>
+    <p>Sedan dess rör jag mig inom humaniora med ena foten i kreativiteten och den andra i tekniken. Jag har arbetat med grafisk design och i dag undervisar jag i spanska i Sverige. Min stil? Teknik, kreativitet och pedagogik, alltid med en färgklick.</p>
+    <p>Jag brinner för att undervisa, och framför allt för att designa lärupplevelser som mina elever kan utforska på egen hand. Jag tror på dialogiskt lärande: i stället för att styra går jag bredvid. Jag frågar, lyssnar och tillsammans justerar vi vägen.</p>
+    <p>Så föddes ¡A jugar!. Jag ville att mina elever skulle öva spanska genom att spela, utan konton och lösenord. Jag designade, testade i klassrummet, lyssnade på vad eleverna sa och designade om. I dag ber eleverna om fler spel och uppdateringar, och Fresca, webbens guide, är designad av en av dem. Det är det jag tycker allra bäst om: att projektet också är deras.</p>
+    <p class="ab-coffee-txt">¡A jugar! är gratis och reklamfri. Om du har nytta av den i din undervisning kan du bjuda mig på en kaffe.</p>
+  </article>
+
+  <article class="fr-panel ab-text" lang="en" data-l="en" hidden>
+    <p>What did you do as a child when nobody was telling you what to do? I made up stories. And in the 1980s I discovered I could build them too: I learned to program in Logo and BASIC. Without knowing it, I was already doing what I do today: imagining something and giving it shape.</p>
+    <p>Since then I have moved through the humanities with one foot in creativity and the other in technology. I worked in graphic design, and today I teach Spanish in Sweden. My style? Technology, creativity and pedagogy, always with a splash of colour.</p>
+    <p>I love teaching, and above all designing learning experiences that my students can explore on their own. I believe in dialogic learning: rather than directing, I walk alongside. I ask, I listen, and together we adjust the path.</p>
+    <p>That is how ¡A jugar! was born. I wanted my students to practise Spanish by playing, with no accounts and no passwords. I designed, tested it in class, listened to what they said and designed again. Today students ask me for more games and updates, and Fresca, the site's guide, was designed by one of them. That is what I love most: the project is theirs too.</p>
+    <p class="ab-coffee-txt">¡A jugar! is free and ad-free. If it helps you in your classes, you can buy me a coffee.</p>
+  </article>
+
+  <p class="ab-coffee" id="abCoffee" hidden><a class="fr-btn fr-btn--main" id="abKofi" href="#" target="_blank" rel="noopener">Invítame a un café · Ko-fi</a></p>
+</main>
+<script>
+/* Ko-fi: put the page address here (e.g. "https://ko-fi.com/xxxx") to show the button and the sentence above it. */
+const KOFI = "";
+const T = {
+  es:{ t:"Hola, soy Ara Urdambidelus", s:"Profesora de español · Diseño de experiencias de aprendizaje", k:"Invítame a un café · Ko-fi" },
+  sv:{ t:"Hej, jag heter Ara Urdambidelus", s:"Spansklärare · Design av lärupplevelser", k:"Bjud mig på en kaffe · Ko-fi" },
+  en:{ t:"Hi, I'm Ara Urdambidelus", s:"Spanish teacher · Learning experience design", k:"Buy me a coffee · Ko-fi" }
+};
+document.querySelectorAll(".ab-coffee-txt").forEach(p => p.hidden = !KOFI);
+if (KOFI) { document.getElementById("abCoffee").hidden = false; document.getElementById("abKofi").href = KOFI; }
+function show(l){
+  document.querySelectorAll(".ab-tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.l === l));
+  document.querySelectorAll("article[data-l]").forEach(a => a.hidden = a.dataset.l !== l);
+  document.getElementById("abTitle").textContent = T[l].t;
+  document.getElementById("abSub").textContent = T[l].s;
+  document.getElementById("abKofi").textContent = T[l].k;
+  document.documentElement.lang = l;
+  try { history.replaceState(null, "", "#" + l); } catch(e) {}
+}
+document.querySelectorAll(".ab-tabs button").forEach(b => b.onclick = () => show(b.dataset.l));
+const h = location.hash.slice(1); if (T[h]) show(h);
+</script>
+</body>
+</html>
