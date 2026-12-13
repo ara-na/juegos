@@ -88,7 +88,7 @@ const IMG = (G.base || "../") + "img/";
 const UI = (k, emo, cls="ui") => (FA.ui && FA.ui[k]) ? `<img class="${cls}" src="${IMG + FA.ui[k]}" alt="${emo}">` : emo;
 /* pez sorpresa (dirección artística) para canvas y DOM */
 const FISH_IMG = new Image(); FISH_IMG.src = IMG + (FA.fish || "");
-const fishHTML = () => FA.fish ? `<img class="fishimg" src="${IMG + FA.fish}" alt="🐟">` : fishHTML();
+const fishHTML = () => FA.fish ? `<img class="fishimg" src="${IMG + FA.fish}" alt="🐟">` : "🐟";
 const drawFish = (ctx, x, y, s) => { if(FISH_IMG.complete && FISH_IMG.naturalWidth){ const w = s*1.25, h = w*FISH_IMG.naturalHeight/FISH_IMG.naturalWidth; ctx.drawImage(FISH_IMG, x-w/2, y-h/2, w, h); } else { ctx.font = `${Math.round(s*.85)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🐟", x, y); } };
 /* visual tokens live in engine/tokens.css; canvas code reads them here */
 const TKC = {}, TK = n => TKC[n] || (TKC[n] = getComputedStyle(document.documentElement).getPropertyValue(n).trim());
@@ -233,6 +233,14 @@ function album(){ document.body.classList.remove("arc");
   app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
 }
 
+/* pegatinas diseñadas por alumnos (concurso) — sin nombres de alumnos */
+const CLASS_STK = {
+  title:{ sv:"Klassens klistermärken · Pegatinas de la clase", en:"Class stickers · Pegatinas de la clase" },
+  note:{ sv:"Ritade av elever i tävlingen · Diseñadas por alumnos en el concurso", en:"Designed by students in the contest · Diseñadas por alumnos en el concurso" },
+  cta:{ sv:"¿Y tú? Rita ditt eget klistermärke och ge det till din lärare. Vinnarna kommer med här!", en:"¿Y tú? Draw your own sticker and give it to your teacher. The winners go here!" },
+  items:[["chili","El Chili","Un chili con bigote y sombrero"],["rambutan","El Rambután","Un rambután sonriente"],["reloj","El Reloj","Un reloj con cara"],
+         ["chaopescao","¡Chao pescao!","Una serpiente que se come un pez y dice ¡Chao pescao!"],["patoso","¡Qué patoso!","Un gato mareado con una piel de plátano en la cabeza"],["baloncesto","Baloncesto","Una canasta y un balón con cara que celebran"]]
+};
 function albumFr(){ document.body.classList.add("fr");
   checkAch();
   const ti=titleInfo(), us=groupUnits(), up=FA.ui||{};
@@ -267,6 +275,7 @@ function albumFr(){ document.body.classList.add("fr");
     ${block(T.dor, nDor, DOR.length, `<div class="fr-shelf fr-shelf--medals">${DOR.map(a=>cell(art(a.ico), state.ach[a.id], a.n[L], a.d[L], "fr-achv--dor")).join("")}</div>`)}
     ${block(T.alb, nAlb, STICKERS.length, ((FA.albumGroups)||[["",STICKERS.length]]).map(([g,len])=>{ const start=k, part=STICKERS.slice(start,start+len), got=part.filter((_,j)=>ALB.hasAlbum(start+j)).length; k+=len;
        return `${g?`<p class="fr-sectitle">${esc(g)} · ${got}/${part.length}</p>`:""}<div class="fr-shelf">${part.map((st,j)=>`<span class="${ALB.hasAlbum(start+j)?"":"is-locked"}">${art(st)}</span>`).join("")}</div>`; }).join(""), `<p class="fr-muted fr-block__note">${S.toNext(ALB.toNext()).replace("⭐", UI("star","⭐"))}</p>`)}
+    ${block(CLASS_STK.title[L==="sv"?"sv":"en"], null, null, `<p class="fr-muted fr-block__note" style="margin-top:0">${CLASS_STK.note[L==="sv"?"sv":"en"]}</p><div class="fr-class-stk">${CLASS_STK.items.map(([f,n,alt])=>`<figure><img src="${IMG}concurso/${f}.webp" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(n)}</figcaption></figure>`).join("")}</div><p class="fr-block__note" style="font-weight:800">${CLASS_STK.cta[L==="sv"?"sv":"en"]}</p>`)}
   </div>
   <p class="fr-muted" style="margin-top:var(--sp-5);text-align:center">${S.showTeacher}</p>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };

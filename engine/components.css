@@ -250,3 +250,9 @@ body.amb-noche{min-height:100vh}
 .fr-end--noche .fr-end__msg,.fr-end--noche .fr-end__stars{color:var(--white)}
 .fr-end--noche .fr-reward{color:var(--ink)}
 @media (max-width:559px){ .fr-end--noche{padding:var(--sp-4)} }
+
+/* pegatinas de la clase (álbum) */
+.fr-class-stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:var(--sp-3);margin:var(--sp-3) 0}
+.fr-class-stk figure{margin:0;text-align:center}
+.fr-class-stk img{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain}
+.fr-class-stk figcaption{font-weight:900;margin-top:4px}
