@@ -67,7 +67,7 @@
     <p class="ab-coffee-txt">¡A jugar! is free and ad-free. If it helps you in your classes, you can buy me a coffee.</p>
   </article>
 
-  <p class="ab-coffee" id="abCoffee" hidden><a class="fr-btn fr-btn--main" id="abKofi" href="#" target="_blank" rel="noopener">Invítame a un café · Ko-fi</a></p>
+  <p class="ab-coffee" id="abCoffee" hidden><a class="fr-btn fr-btn--main" id="abKofiWrap" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px"><img src="../img/fresca/ui/kofi.webp" alt="" width="34" height="27"><span id="abKofi">Invítame a un café · Ko-fi</span></a></p>
 </main>
 <script>
 /* Ko-fi: put the page address here (e.g. "https://ko-fi.com/xxxx") to show the button and the sentence above it. */
@@ -78,7 +78,7 @@ const T = {
   en:{ t:"Hi, I'm Ara Urdambidelus", s:"Spanish teacher · Learning experience design", k:"Buy me a coffee · Ko-fi" }
 };
 document.querySelectorAll(".ab-coffee-txt").forEach(p => p.hidden = !KOFI);
-if (KOFI) { document.getElementById("abCoffee").hidden = false; document.getElementById("abKofi").href = KOFI; }
+if (KOFI) { document.getElementById("abCoffee").hidden = false; document.getElementById("abKofiWrap").href = KOFI; }
 function show(l){
   document.querySelectorAll(".ab-tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.l === l));
   document.querySelectorAll("article[data-l]").forEach(a => a.hidden = a.dataset.l !== l);

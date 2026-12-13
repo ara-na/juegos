@@ -47,6 +47,11 @@
   .fr-stk b{display:block;font:900 var(--fs-text)/1.2 var(--font-body);margin-top:var(--sp-1)}
   .fr-stk small{display:block;color:var(--soft);font-weight:800}
   @media (max-width:559px){ .fr-wrap > .fr-grid.doors{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)} .fr-door{padding:var(--sp-3)} .fr-door .fr-card__ico,.fr-door .fr-card__ico img{height:48px} .fr-home-hero{gap:var(--sp-3)} .fr-home-hero .logo{width:62%} .fr-home-hero .guide{width:80px} .fr-stickers{grid-template-columns:repeat(2,1fr)} .fr-door .fr-card__title{font-size:19px} .fr-livejoin{gap:var(--sp-3)} .fr-livejoin img{width:48px;height:48px} .fr-livejoin__txt{flex:1 1 0} .fr-livejoin__go{flex:1 1 100%} .fr-livejoin button{padding:0 var(--sp-4)} .fr-livejoin input{font-size:24px} }
+  .fr-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-6)}
+  .fr-meta__link{display:inline-flex;align-items:center;gap:10px;min-height:var(--tap);padding:4px 16px 4px 4px;border:var(--bd);border-radius:var(--r-pill);background:var(--white);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:var(--sh-sm,2px 2px 0 var(--ink))}
+  .fr-meta__link:hover{background:var(--lime)}
+  .fr-meta__ara{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+  .fr-meta__kofi{width:34px;height:auto;margin-left:6px}
 </style>
 <link rel="apple-touch-icon" href="img/fresca/ui/icono_180.png">
 </head>
@@ -116,7 +121,10 @@
     <a class="fr-card fr-door" href="live/host.html"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">¡En directo!</span><span class="fr-card__sub">Crea una partida: cada alumno juega en su equipo · Skapa ett spel · Create a game</span></a>
   </div>
 
-  <p style="margin-top:var(--sp-6);text-align:center"><a class="fr-btn" href="sobre/">Quién soy · Om mig · About me</a></p>
+  <nav class="fr-meta" aria-label="Sobre ¡A jugar!">
+    <a class="fr-meta__link" href="sobre/"><img class="fr-meta__ara" src="img/autora/ara.webp" alt="" width="44" height="44">Quién soy · Om mig · About me</a>
+    <a class="fr-meta__link" href="https://ko-fi.com/araurdan" target="_blank" rel="noopener"><img class="fr-meta__kofi" src="img/fresca/ui/kofi.webp" alt="Ko-fi" width="34" height="27">Invítame a un café · Bjud på kaffe</a>
+  </nav>
   <p class="fr-muted" style="margin-top:var(--sp-4);text-align:center"><b>Fresca</b>, nuestra mascota, es un diseño original de <b>Elliot</b>. ¡Gracias, Elliot! Sus amigos frutales nacieron a partir de ella.<br> No accounts, no personal data · Inga konton, inga personuppgifter.</p>
 </main>
 </body>
