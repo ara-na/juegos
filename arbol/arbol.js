@@ -104,6 +104,7 @@ function build(){
       <div class="arb-star">${img(R.estrella, "estrella")}</div>
       <div class="arb-fresca">${img(R.fresca, "Fresca navideña")}</div>
       ${(R.amigos || []).map((a, i) => `<div class="arb-amigo arb-amigo--${i + 1}"><img src="${esc(a)}" alt="" draggable="false"></div>`).join("")}
+      ${R.arbusto ? `<div class="arb-arbusto"><img src="${esc(R.arbusto)}" alt="" draggable="false"></div>` : ""}
       ${R.cartelApertura ? `<div class="arb-cartel"><img src="${esc(R.cartelApertura)}" alt=""></div>` : ""}
       <div class="arb-pile" aria-hidden="true"></div>
     </div>

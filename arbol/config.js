@@ -41,7 +41,8 @@ window.ARBOL = {
     cartelApertura: "",    // opcional: «¡Se abren el 14 de enero!»
     gracias: "img/fresca/personajes/fresca_celebra.webp",  // opcional; mientras tanto, una existente
     /* Amigos de Fresca alrededor del árbol (solo escritorio). Hoja completa en img/fresca/navidad/amigo_1…8 */
-    amigos: ["img/fresca/navidad/amigo_3.webp", "img/fresca/navidad/amigo_4.webp", "img/fresca/navidad/amigo_7.webp"],  // Banana, Piña, Manzana
+    amigos: ["img/fresca/navidad/amigo_3.webp", "img/fresca/navidad/amigo_4_sin_piernas.webp", "img/fresca/navidad/amigo_7.webp"],  // Banana, Piña (asoma detrás del arbusto), Manzana
+    arbusto: "img/fresca/navidad/arbusto_derecha.webp",  // recorte del fondo de escritorio: tapa a Piña
     /* Un envoltorio por línea: cerrado y abierto. Entre 6 y 8. */
     envoltorios: [
       { cerrado: "img/fresca/navidad/regalo_1.webp", abierto: "img/fresca/navidad/regalo_1_abierto.webp" },

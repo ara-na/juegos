@@ -28,7 +28,9 @@ html:not(.arbol-on) .arb{display:none}
 .arb-amigo{position:absolute;z-index:30}
 .arb-amigo img{width:100%;display:block}
 .arb-amigo--1{right:1.5%;bottom:1.5%;width:12%;z-index:33}       /* Banana: delante */
-.arb-amigo--2{right:19%;bottom:24%;width:7.5%;z-index:31}          /* Piña: al fondo, al borde de la plataforma */
+.arb-amigo--2{left:84.4%;bottom:31.5%;width:10%;z-index:30}        /* Piña: asoma detrás del arbusto */
+.arb-arbusto{position:absolute;left:83.333%;top:51.852%;width:16.667%;z-index:31;pointer-events:none}  /* mismo arbusto del fondo, por encima de Piña */
+.arb-arbusto img{width:100%;display:block}
 .arb-amigo--3{right:11%;bottom:13%;width:9.5%;z-index:32}        /* Manzana: en medio */
 .arb-cartel{position:absolute;right:3%;top:24%;width:20%;z-index:5}
 .arb-cartel img{width:100%}
@@ -98,7 +100,7 @@ button.arb-gift:focus-visible .arb-hueco,button.arb-gift:focus-visible img{box-s
   .arb-tree{height:36%;bottom:18%}
   .arb-star{top:39.5%;width:17%;margin-left:-8.5%}
   .arb-fresca{width:27%;left:1%;bottom:1%}
-  .arb-amigo{display:none}
+  .arb-amigo,.arb-arbusto{display:none}
   .arb-cartel{width:40%;top:26%;right:4%}
   .arb-gift{width:11.5%}
   .arb-envs{grid-template-columns:repeat(4,1fr);gap:var(--sp-2)}
