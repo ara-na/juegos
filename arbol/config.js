@@ -36,7 +36,7 @@ window.ARBOL = {
     fondoMovil: "img/fresca/navidad/fondo_movil.webp",        // 1080 × 1920, sin árbol
     arbol: "img/fresca/navidad/arbol.webp",
     estrella: "img/fresca/navidad/estrella.webp",
-    titulo: "",            // opcional. Para mostrarlo: "img/fresca/navidad/titulo.webp"
+    titulo: "img/fresca/navidad/titulo.webp",
     fresca: "img/fresca/navidad/fresca_navidad.webp",            // Fresca en pose navideña
     cartelApertura: "",    // opcional: «¡Se abren el 14 de enero!»
     gracias: "img/fresca/personajes/fresca_celebra.webp",  // opcional; mientras tanto, una existente
