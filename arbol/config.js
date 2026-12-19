@@ -26,24 +26,26 @@ window.ARBOL = {
   /* Recursos de Ara (FRESCA_STYLE_GUIDE.md). Mientras la ruta esté vacía
      se muestra un hueco marcado con el nombre del recurso que falta. */
   recursos: {
-    fondoEscritorio: "",   // 1920 × 1080, sin árbol
-    fondoMovil: "",        // 1080 × 1920, sin árbol
-    arbol: "",
-    estrella: "",
+    fondoEscritorio: "img/fresca/navidad/fondo_escritorio.webp",   // 1920 × 1080, sin árbol
+    fondoMovil: "img/fresca/navidad/fondo_movil.webp",        // 1080 × 1920, sin árbol
+    arbol: "img/fresca/navidad/arbol.webp",
+    estrella: "img/fresca/navidad/estrella.webp",
     titulo: "",            // «El árbol de Fresca», letras tipo pegatina
-    fresca: "",            // Fresca en pose navideña
+    fresca: "img/fresca/navidad/fresca_navidad.webp",            // Fresca en pose navideña
     cartelApertura: "",    // opcional: «¡Se abren el 14 de enero!»
     gracias: "img/fresca/personajes/fresca_celebra.webp",  // opcional; mientras tanto, una existente
+    /* Amigos de Fresca alrededor del árbol (solo escritorio). Hoja completa en img/fresca/navidad/amigo_1…8 */
+    amigos: ["img/fresca/navidad/amigo_3.webp", "img/fresca/navidad/amigo_4.webp"],
     /* Un envoltorio por línea: cerrado y abierto. Entre 6 y 8. */
     envoltorios: [
-      { cerrado: "", abierto: "" },
-      { cerrado: "", abierto: "" },
-      { cerrado: "", abierto: "" },
-      { cerrado: "", abierto: "" },
-      { cerrado: "", abierto: "" },
-      { cerrado: "", abierto: "" },
-      { cerrado: "", abierto: "" },
-      { cerrado: "", abierto: "" }
+      { cerrado: "img/fresca/navidad/regalo_1.webp", abierto: "img/fresca/navidad/regalo_1_abierto.webp" },
+      { cerrado: "img/fresca/navidad/regalo_2.webp", abierto: "img/fresca/navidad/regalo_2_abierto.webp" },
+      { cerrado: "img/fresca/navidad/regalo_3.webp", abierto: "img/fresca/navidad/regalo_3_abierto.webp" },
+      { cerrado: "img/fresca/navidad/regalo_4.webp", abierto: "img/fresca/navidad/regalo_4_abierto.webp" },
+      { cerrado: "img/fresca/navidad/regalo_5.webp", abierto: "img/fresca/navidad/regalo_5_abierto.webp" },
+      { cerrado: "img/fresca/navidad/regalo_6.webp", abierto: "img/fresca/navidad/regalo_6_abierto.webp" },
+      { cerrado: "img/fresca/navidad/regalo_7.webp", abierto: "img/fresca/navidad/regalo_7_abierto.webp" },
+      { cerrado: "img/fresca/navidad/regalo_8.webp", abierto: "img/fresca/navidad/regalo_8_abierto.webp" }
     ]
   },
 

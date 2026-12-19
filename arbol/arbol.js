@@ -103,6 +103,7 @@ function build(){
       <div class="arb-tree">${img(R.arbol, "árbol")}</div>
       <div class="arb-star">${img(R.estrella, "estrella")}</div>
       <div class="arb-fresca">${img(R.fresca, "Fresca navideña")}</div>
+      ${(R.amigos || []).map((a, i) => `<div class="arb-amigo arb-amigo--${i + 1}"><img src="${esc(a)}" alt="" draggable="false"></div>`).join("")}
       ${R.cartelApertura ? `<div class="arb-cartel"><img src="${esc(R.cartelApertura)}" alt=""></div>` : ""}
       <div class="arb-pile" aria-hidden="true"></div>
     </div>
@@ -135,18 +136,20 @@ function build(){
   return layer;
 }
 
-/* Posiciones fijas de la pila: filas de delante hacia atrás (escritorio y móvil) */
+/* Posiciones fijas de la pila, sobre la plataforma del fondo (elipse).
+   Filas de delante hacia atrás; las de detrás quedan detrás del árbol. */
 const MOVIL = matchMedia("(max-width:559px)");
 function spots(){
   const m = MOVIL.matches;
-  const filas = m ? [6, 5, 4, 4, 3, 3] : [8, 7, 6, 5, 4, 3];
-  const w0 = m ? 84 : 56, dw = m ? 9 : 7, dy = m ? 5.2 : 4.6, y0 = 95;
+  const E = m ? { cy: 81.5, ry: 5.2, rx: 42, paso: 11.3, filas: [85.5, 83.5, 81.5, 79.5, 77.5], base: 82 }
+              : { cy: 79.5, ry: 10, rx: 32, paso: 6.3, filas: [87, 84, 81, 78, 75], base: 80 };
   const out = [];
-  filas.forEach((cap, r) => {
-    const w = w0 - r * dw, y = y0 - r * dy;
+  E.filas.forEach((y, r) => {
+    const d = (y - E.cy) / E.ry, hw = E.rx * Math.sqrt(Math.max(0, 1 - d * d)) - E.paso / 2;
+    const cap = Math.max(1, Math.floor((2 * hw) / E.paso) + 1);
     for (let k = 0; k < cap; k++){
-      const x = 50 - w / 2 + (w * (k + .5)) / cap + ((k * 37 + r * 13) % 7 - 3) * .25;
-      out.push({ x, y, r, rot: ((k * 53 + r * 29) % 9) - 4 });
+      const x = cap === 1 ? 50 : 50 - hw + (2 * hw * k) / (cap - 1) + ((k * 37 + r * 13) % 5 - 2) * .2;
+      out.push({ x, y, r, detras: y < E.base, rot: ((k * 53 + r * 29) % 9) - 4 });
     }
   });
   return out;
@@ -162,7 +165,7 @@ function paintPile(){
   for (let i = 0; i < visibles; i++){
     const s = SPOTS[i], e = envs[i];
     const g = h(isOpen ? "button" : "span", "arb-gift" + (i === nuevoIdx ? " nuevo" : ""));
-    g.style.cssText = `--x:${s.x}%;--y:${s.y}%;--rot:${s.rot}deg;z-index:${20 - s.r}`;
+    g.style.cssText = `--x:${s.x}%;--y:${s.y}%;--rot:${s.rot}deg;z-index:${s.detras ? 1 : 20 - s.r}`;
     g.innerHTML = envImg(e, isOpen);
     if (isOpen){
       g.type = "button";

@@ -12,22 +12,26 @@ html:not(.arbol-on) .arb{display:none}
 .arb-lang button{min-width:var(--tap);min-height:36px;border:0;border-radius:var(--r-pill);background:none;font:900 var(--fs-small)/1 var(--font-body);color:var(--ink);cursor:pointer}
 .arb-lang button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
 
-/* --- escena --- */
-.arb-scene{position:relative;aspect-ratio:16/9;border:var(--bd);border-radius:var(--r-panel);box-shadow:var(--sh);overflow:hidden;background:var(--paper)}
+/* --- escena (posiciones ajustadas al fondo de Ara: plataforma abajo, luces arriba) --- */
+.arb-scene{position:relative;aspect-ratio:16/9;border:var(--bd);border-radius:var(--r-panel);box-shadow:var(--sh);overflow:hidden;background:var(--paper);isolation:isolate}
 .arb-bg,.arb-bg img,.arb-bg .arb-hueco{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
 .arb-bg .arb-hueco{border:0}
-.arb-titulo{position:absolute;left:3%;top:4%;width:34%;z-index:5}
+.arb-titulo{position:absolute;left:4%;top:24%;width:28%;z-index:5}
 .arb-titulo img{width:100%}
 .arb-titulo .arb-hueco{height:5.5em}
-.arb-tree{position:absolute;left:50%;bottom:6%;height:80%;aspect-ratio:3/4;transform:translateX(-50%);z-index:2}
+.arb-tree{position:absolute;left:50%;bottom:20%;height:60%;aspect-ratio:1200/1168;transform:translateX(-50%);z-index:2}
 .arb-tree img,.arb-tree .arb-hueco{width:100%;height:100%;object-fit:contain}
-.arb-star{position:absolute;left:50%;top:3%;width:9%;aspect-ratio:1;margin-left:-4.5%;z-index:3;animation:arb-brilla 3.2s ease-in-out infinite}
+.arb-star{position:absolute;left:50%;top:8.5%;width:9%;aspect-ratio:600/549;margin-left:-4.5%;z-index:3;transform-origin:50% 90%;animation:arb-brilla 3.2s ease-in-out infinite}
 .arb-star img,.arb-star .arb-hueco{width:100%;height:100%;object-fit:contain}
-.arb-fresca{position:absolute;left:3%;bottom:4%;width:17%;aspect-ratio:3/4;z-index:6}
+.arb-fresca{position:absolute;left:2%;bottom:2%;width:15%;aspect-ratio:657/900;z-index:30}
 .arb-fresca img,.arb-fresca .arb-hueco{width:100%;height:100%;object-fit:contain}
-.arb-cartel{position:absolute;right:3%;top:5%;width:22%;z-index:5}
+.arb-amigo{position:absolute;z-index:30}
+.arb-amigo img{width:100%;display:block}
+.arb-amigo--1{right:2%;bottom:3%;width:11%}
+.arb-amigo--2{right:12%;bottom:12%;width:9%;z-index:1}
+.arb-cartel{position:absolute;right:3%;top:24%;width:20%;z-index:5}
 .arb-cartel img{width:100%}
-.arb-pile{position:absolute;inset:0;z-index:4;pointer-events:none}
+.arb-pile{position:absolute;inset:0;z-index:auto;pointer-events:none}
 .arb-pile[aria-hidden="false"]{pointer-events:auto}
 
 .arb-gift{position:absolute;left:var(--x);top:var(--y);width:6.2%;aspect-ratio:1;padding:0;border:0;background:none;transform:translate(-50%,-100%) rotate(var(--rot));cursor:default}
@@ -84,20 +88,20 @@ button.arb-gift:focus-visible .arb-hueco,button.arb-gift:focus-visible img{box-s
 .arb-leer__es{margin:0;font:400 var(--fs-rotulo)/1.15 var(--font-display);color:var(--pink)}
 .arb-leer__tr{margin:var(--sp-3) 0 0;font-size:var(--fs-text)}
 
-/* --- móvil: escena vertical --- */
+/* --- móvil: escena vertical (fondo 1080×1920) --- */
 @media (max-width:559px){
   .arb{padding:var(--sp-3) var(--sp-3) var(--sp-6)}
-  .arb-scene{aspect-ratio:4/5}
-  .arb-titulo{left:5%;right:5%;top:3%;width:auto}
+  .arb-scene{aspect-ratio:9/16}
+  .arb-titulo{left:8%;right:8%;top:13%;width:auto}
   .arb-titulo .arb-hueco{height:3.6em}
-  .arb-tree{height:64%;bottom:9%}
-  .arb-star{top:19%;width:15%;margin-left:-7.5%}
-  .arb-fresca{width:28%;left:2%;bottom:2%}
-  .arb-cartel{width:34%;top:auto;bottom:62%;right:2%}
-  .arb-gift{width:12.5%}
+  .arb-tree{height:36%;bottom:18%}
+  .arb-star{top:39.5%;width:17%;margin-left:-8.5%}
+  .arb-fresca{width:27%;left:1%;bottom:1%}
+  .arb-amigo{display:none}
+  .arb-cartel{width:40%;top:26%;right:4%}
+  .arb-gift{width:11.5%}
   .arb-envs{grid-template-columns:repeat(4,1fr);gap:var(--sp-2)}
   .arb-dlg{padding:var(--sp-4)}
   .arb-actions .fr-btn{flex:1 1 100%}
 }
 .arb [hidden]{display:none!important}
-.arb-pile .arb-hueco--env small{display:none}
