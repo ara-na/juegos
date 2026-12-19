@@ -39,6 +39,32 @@
           }
         }
       }
+    },
+    "arbol": {
+      "2026": {
+        "n": {
+          ".read": true,
+          ".write": "auth != null && now < 1799881200000",
+          ".validate": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1 && newData.val() <= 600 && newData.parent().child('e').child((newData.val() - 1) + '').exists() && newData.parent().child('f').child((newData.val() - 1) + '').exists()"
+        },
+        "e": {
+          ".read": true,
+          "$i": {
+            ".write": "auth != null && now < 1799881200000 && !data.exists() && newData.parent().parent().child('n').val() === (data.parent().parent().child('n').exists() ? data.parent().parent().child('n').val() : 0) + 1 && $i === (newData.parent().parent().child('n').val() - 1) + ''",
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 8"
+          }
+        },
+        "f": {
+          ".read": "now >= 1799881200000",
+          "$i": {
+            ".write": "auth != null && now < 1799881200000 && !data.exists() && newData.parent().parent().child('n').val() === (data.parent().parent().child('n').exists() ? data.parent().parent().child('n').val() : 0) + 1 && $i === (newData.parent().parent().child('n').val() - 1) + ''",
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 12"
+          }
+        },
+        "$otro": {
+          ".validate": false
+        }
+      }
     }
   }
 }

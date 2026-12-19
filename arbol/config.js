@@ -1,0 +1,67 @@
+/* =====================================================================
+   EL ÁRBOL DE FRESCA · Navidad 2026 · ajustes
+   ---------------------------------------------------------------------
+   ESTE ES EL ÚNICO AJUSTE PARA QUITAR EL ÁRBOL:  activo: false
+   Con activo:false la portada vuelve a ser la de siempre y no se carga
+   nada más (ni Firebase ni estilos del árbol).
+   Archivo clásico (no módulo) para que la portada sepa antes de pintarse
+   si tiene que mostrar el árbol.
+   ===================================================================== */
+window.ARBOL = {
+  activo: true,
+
+  /* Solo en la web de clase (ara-na.github.io). La web pública copia este
+     repositorio a diario: con true, allí no aparece el árbol.
+     Pendiente de decidir con Ara. */
+  soloWebDeClase: true,
+
+  /* Apertura: 14/01/2027 a las 00:00 en Suecia (= 13/01 23:00 UTC).
+     Tiene que coincidir con OPEN en live/database.rules.json. */
+  apertura: Date.UTC(2027, 0, 13, 23, 0, 0),   // 1799881200000
+
+  maxPorDispositivo: 3,   // guardado solo en el navegador
+  topeTotal: 600,         // tiene que coincidir con las reglas de Firebase
+  ruta: "arbol/2026",     // nodo de la base de datos
+
+  /* Recursos de Ara (FRESCA_STYLE_GUIDE.md). Mientras la ruta esté vacía
+     se muestra un hueco marcado con el nombre del recurso que falta. */
+  recursos: {
+    fondoEscritorio: "",   // 1920 × 1080, sin árbol
+    fondoMovil: "",        // 1080 × 1920, sin árbol
+    arbol: "",
+    estrella: "",
+    titulo: "",            // «El árbol de Fresca», letras tipo pegatina
+    fresca: "",            // Fresca en pose navideña
+    cartelApertura: "",    // opcional: «¡Se abren el 14 de enero!»
+    gracias: "img/fresca/personajes/fresca_celebra.webp",  // opcional; mientras tanto, una existente
+    /* Un envoltorio por línea: cerrado y abierto. Entre 6 y 8. */
+    envoltorios: [
+      { cerrado: "", abierto: "" },
+      { cerrado: "", abierto: "" },
+      { cerrado: "", abierto: "" },
+      { cerrado: "", abierto: "" },
+      { cerrado: "", abierto: "" },
+      { cerrado: "", abierto: "" },
+      { cerrado: "", abierto: "" },
+      { cerrado: "", abierto: "" }
+    ]
+  },
+
+  /* Frases cerradas (A1). PROPUESTA pendiente de aprobar por Ara.
+     En la base de datos solo se guarda el número (1–12): no cambiar el
+     orden una vez abierto el envío; para quitar una, ponerla en null. */
+  frases: [
+    { es: "¡Feliz Navidad!", sv: "God jul!", en: "Merry Christmas!" },
+    { es: "¡Felices fiestas!", sv: "Trevliga helger!", en: "Happy holidays!" },
+    { es: "¡Feliz Año Nuevo!", sv: "Gott nytt år!", en: "Happy New Year!" },
+    { es: "¡Que los Reyes Magos te traigan muchos regalos!", sv: "Hoppas att de tre vise männen ger dig massor av julklappar!", en: "May the Three Kings bring you lots of presents!" },
+    { es: "Te deseo mucha suerte en 2027.", sv: "Jag önskar dig lycka till under 2027.", en: "I wish you lots of luck in 2027." },
+    { es: "¡Eres genial!", sv: "Du är grym!", en: "You're awesome!" },
+    { es: "¡Gracias por ser mi compañero/a!", sv: "Tack för att du är min klasskompis!", en: "Thanks for being my classmate!" },
+    { es: "¡Qué guay es esta clase!", sv: "Den här klassen är så cool!", en: "This class is so cool!" },
+    { es: "¡Nos vemos en enero!", sv: "Vi ses i januari!", en: "See you in January!" },
+    { es: "¡A descansar y a comer turrón!", sv: "Nu vilar vi och äter turrón!", en: "Time to rest and eat turrón!" },
+    { es: "¡Vamos! ¡Tú puedes!", sv: "Kom igen! Du klarar det!", en: "Come on! You can do it!" },
+    { es: "¡Chao pescao!", sv: "Hej då! (ordagrant: ”hej då, fisk”)", en: "Bye-bye! (literally “bye, fish”)" }
+  ]
+};

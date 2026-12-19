@@ -1,0 +1,103 @@
+/* =====================================================================
+   EL ÁRBOL DE FRESCA · capa de la portada (Navidad 2026)
+   Solo usa valores de engine/tokens.css. Los huecos discontinuos marcan
+   recursos que faltan y desaparecen al poner la ruta en arbol/config.js.
+   ===================================================================== */
+html.arbol-on main.fr-wrap{display:none}
+html:not(.arbol-on) .arb{display:none}
+
+.arb{max-width:var(--w-content);margin:0 auto;padding:var(--sp-4) var(--sp-4) var(--sp-6)}
+.arb-top{display:flex;justify-content:flex-end;margin-bottom:var(--sp-3)}
+.arb-lang{display:inline-flex;gap:var(--sp-1);padding:var(--sp-1);border:var(--bd-s);border-radius:var(--r-pill);background:var(--white)}
+.arb-lang button{min-width:var(--tap);min-height:36px;border:0;border-radius:var(--r-pill);background:none;font:900 var(--fs-small)/1 var(--font-body);color:var(--ink);cursor:pointer}
+.arb-lang button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+
+/* --- escena --- */
+.arb-scene{position:relative;aspect-ratio:16/9;border:var(--bd);border-radius:var(--r-panel);box-shadow:var(--sh);overflow:hidden;background:var(--paper)}
+.arb-bg,.arb-bg img,.arb-bg .arb-hueco{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.arb-bg .arb-hueco{border:0}
+.arb-titulo{position:absolute;left:3%;top:4%;width:34%;z-index:5}
+.arb-titulo img{width:100%}
+.arb-titulo .arb-hueco{height:5.5em}
+.arb-tree{position:absolute;left:50%;bottom:6%;height:80%;aspect-ratio:3/4;transform:translateX(-50%);z-index:2}
+.arb-tree img,.arb-tree .arb-hueco{width:100%;height:100%;object-fit:contain}
+.arb-star{position:absolute;left:50%;top:3%;width:9%;aspect-ratio:1;margin-left:-4.5%;z-index:3;animation:arb-brilla 3.2s ease-in-out infinite}
+.arb-star img,.arb-star .arb-hueco{width:100%;height:100%;object-fit:contain}
+.arb-fresca{position:absolute;left:3%;bottom:4%;width:17%;aspect-ratio:3/4;z-index:6}
+.arb-fresca img,.arb-fresca .arb-hueco{width:100%;height:100%;object-fit:contain}
+.arb-cartel{position:absolute;right:3%;top:5%;width:22%;z-index:5}
+.arb-cartel img{width:100%}
+.arb-pile{position:absolute;inset:0;z-index:4;pointer-events:none}
+.arb-pile[aria-hidden="false"]{pointer-events:auto}
+
+.arb-gift{position:absolute;left:var(--x);top:var(--y);width:6.2%;aspect-ratio:1;padding:0;border:0;background:none;transform:translate(-50%,-100%) rotate(var(--rot));cursor:default}
+button.arb-gift{cursor:pointer}
+button.arb-gift:hover,button.arb-gift:focus-visible{transform:translate(-50%,-108%) rotate(0);outline:none}
+button.arb-gift:focus-visible .arb-hueco,button.arb-gift:focus-visible img{box-shadow:var(--focus);border-radius:var(--r-card)}
+.arb-gift img,.arb-gift .arb-hueco{width:100%;height:100%;object-fit:contain}
+.arb-gift.nuevo{animation:arb-cae .7s cubic-bezier(.3,1.4,.5,1) both}
+
+@keyframes arb-cae{from{transform:translate(-50%,-260%) rotate(var(--rot));opacity:0}to{transform:translate(-50%,-100%) rotate(var(--rot));opacity:1}}
+@keyframes arb-brilla{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.arb *{animation:none!important;transition:none!important}}
+
+/* --- hueco de recurso que falta --- */
+.arb-hueco{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:3px dashed var(--ink);border-radius:var(--r-card);background:var(--white);color:var(--soft);text-align:center;font:800 var(--fs-small)/1.2 var(--font-body);padding:var(--sp-2)}
+.arb-bg .arb-hueco{background:var(--paper);align-items:flex-start;justify-content:flex-end;padding:var(--sp-2) var(--sp-3);text-align:right}
+.arb-hueco--env{padding:0;font:900 var(--fs-small)/1 var(--font-body);color:var(--ink);flex-direction:column}
+.arb-hueco--env small{font-size:10px;font-weight:800;color:var(--soft)}
+.arb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* --- panel con contador y botones --- */
+.arb-panel{margin-top:var(--sp-5);text-align:center}
+.arb-counter{margin:0;font:800 var(--fs-h2)/1.3 var(--font-body)}
+.arb-note{margin:var(--sp-2) 0 0}
+.arb-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-4)}
+.arb-actions .fr-btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.arb-credit{text-align:center;margin-top:var(--sp-4)}
+.arb-volver{margin:0 0 var(--sp-3)}
+
+/* --- diálogo --- */
+.arb-dlg{width:min(560px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;padding:var(--sp-5);box-sizing:border-box}
+.arb-dlg::backdrop{background:rgba(20,20,20,.55)}
+.arb-dlg h2{margin:0;font:900 var(--fs-h2)/1.2 var(--font-body)}
+.arb-dlg__head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.arb-dlg__foot{display:flex;justify-content:flex-end;gap:var(--sp-3);margin-top:var(--sp-5)}
+.arb-dlg .fr-btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.arb-frases{display:grid;gap:var(--sp-2)}
+.arb-frase{display:block;width:100%;text-align:left;min-height:var(--tap);padding:var(--sp-2) var(--sp-4);border:var(--bd-s);border-radius:var(--r-card);background:var(--white);font:700 var(--fs-text)/1.3 var(--font-body);color:var(--ink);cursor:pointer}
+.arb-frase .fr-es{font-size:1.05em}
+.arb-frase small{display:block;margin-top:2px}
+.arb-frase[aria-checked="true"]{background:var(--lime);box-shadow:var(--sh-s)}
+.arb-elegida{margin:0 0 var(--sp-4);padding:var(--sp-3) var(--sp-4);border:var(--bd-s);border-radius:var(--r-card);background:var(--paper)}
+.arb-envs{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3)}
+.arb-env{aspect-ratio:1;padding:var(--sp-2);border:var(--bd-s);border-radius:var(--r-card);background:var(--white);cursor:pointer}
+.arb-env img,.arb-env .arb-hueco{width:100%;height:100%;object-fit:contain}
+.arb-env[aria-checked="true"]{background:var(--lime);box-shadow:var(--sh-s)}
+.arb-msg{min-height:1.3em;margin:var(--sp-3) 0 0;color:var(--red);font-weight:800}
+.arb-gracias{text-align:center}
+.arb-gracias img{width:120px}
+.arb-gracias p{margin:var(--sp-2) 0 0;font-weight:800}
+.arb-leer{text-align:center}
+.arb-leer__env{width:120px;aspect-ratio:1;margin:0 auto var(--sp-4)}
+.arb-leer__env img,.arb-leer__env .arb-hueco{width:100%;height:100%;object-fit:contain}
+.arb-leer__es{margin:0;font:400 var(--fs-rotulo)/1.15 var(--font-display);color:var(--pink)}
+.arb-leer__tr{margin:var(--sp-3) 0 0;font-size:var(--fs-text)}
+
+/* --- móvil: escena vertical --- */
+@media (max-width:559px){
+  .arb{padding:var(--sp-3) var(--sp-3) var(--sp-6)}
+  .arb-scene{aspect-ratio:4/5}
+  .arb-titulo{left:5%;right:5%;top:3%;width:auto}
+  .arb-titulo .arb-hueco{height:3.6em}
+  .arb-tree{height:64%;bottom:9%}
+  .arb-star{top:19%;width:15%;margin-left:-7.5%}
+  .arb-fresca{width:28%;left:2%;bottom:2%}
+  .arb-cartel{width:34%;top:auto;bottom:62%;right:2%}
+  .arb-gift{width:12.5%}
+  .arb-envs{grid-template-columns:repeat(4,1fr);gap:var(--sp-2)}
+  .arb-dlg{padding:var(--sp-4)}
+  .arb-actions .fr-btn{flex:1 1 100%}
+}
+.arb [hidden]{display:none!important}
+.arb-pile .arb-hueco--env small{display:none}

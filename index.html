@@ -54,6 +54,24 @@
   .fr-meta__kofi{width:34px;height:auto;margin-left:6px}
 </style>
 <link rel="apple-touch-icon" href="img/fresca/ui/icono_180.png">
+<!-- El árbol de Fresca (Navidad 2026): capa encima de la portada. Se quita con activo:false en arbol/config.js -->
+<script src="arbol/config.js"></script>
+<script>
+(function(){try{
+  var A=window.ARBOL,d=document,c=d.documentElement.classList,demo=/[?&]arbol=/.test(location.search),host=location.hostname;
+  if(!A||!A.activo)return;
+  if(A.soloWebDeClase&&!demo&&!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$|^$/.test(host))return;
+  var l=d.createElement('link');l.rel='stylesheet';l.href='arbol/arbol.css';d.head.appendChild(l);
+  var s=d.createElement('script');s.type='module';s.src='arbol/arbol.js';d.head.appendChild(s);
+  var st=d.createElement('style');st.textContent='html.arbol-on main.fr-wrap{display:none}';d.head.appendChild(st);
+  c.add('arbol');
+  var dentro=false;try{dentro=!!sessionStorage.getItem('aJugar-arbol-dentro')}catch(e){}
+  if(dentro&&!demo)return;
+  c.add('arbol-on');
+  /* Si el árbol no llega a cargar, la portada normal vuelve a verse: la web nunca se queda en blanco */
+  setTimeout(function(){if(!c.contains('arbol-listo'))c.remove('arbol-on')},4000);
+}catch(e){}})();
+</script>
 </head>
 <body class="fr">
 <main class="fr-wrap">
