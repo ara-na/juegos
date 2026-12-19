@@ -59,7 +59,7 @@
 <script>
 (function(){try{
   var A=window.ARBOL,d=document,c=d.documentElement.classList,demo=/[?&]arbol=/.test(location.search),host=location.hostname;
-  if(!A||!A.activo)return;
+  if(!A||!A.activo||(A.hasta&&Date.now()>=A.hasta&&!demo))return;
   if(A.soloWebDeClase&&!demo&&!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$|^$/.test(host))return;
   var l=d.createElement('link');l.rel='stylesheet';l.href='arbol/arbol.css';d.head.appendChild(l);
   var s=d.createElement('script');s.type='module';s.src='arbol/arbol.js';d.head.appendChild(s);

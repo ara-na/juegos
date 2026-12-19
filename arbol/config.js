@@ -12,12 +12,18 @@ window.ARBOL = {
 
   /* Solo en la web de clase (ara-na.github.io). La web pública copia este
      repositorio a diario: con true, allí no aparece el árbol.
-     Pendiente de decidir con Ara. */
+     Decidido por Ara (19/12/2026): el árbol NO sale en la web pública. */
   soloWebDeClase: true,
 
   /* Apertura: 14/01/2027 a las 00:00 en Suecia (= 13/01 23:00 UTC).
      Tiene que coincidir con OPEN en live/database.rules.json. */
   apertura: Date.UTC(2027, 0, 13, 23, 0, 0),   // 1799881200000
+
+  /* Último día: 15/01/2027. Desde el 16/01 a las 00:00 (Suecia) la portada
+     vuelve sola a la normal. Los regalos se quedan guardados en Firebase.
+     Para el año que viene: cambiar ruta (arbol/2027), apertura, hasta y
+     las fechas de las reglas de Firebase. */
+  hasta: Date.UTC(2027, 0, 15, 23, 0, 0),
 
   maxPorDispositivo: 3,   // guardado solo en el navegador
   topeTotal: 600,         // tiene que coincidir con las reglas de Firebase
@@ -35,7 +41,7 @@ window.ARBOL = {
     cartelApertura: "",    // opcional: «¡Se abren el 14 de enero!»
     gracias: "img/fresca/personajes/fresca_celebra.webp",  // opcional; mientras tanto, una existente
     /* Amigos de Fresca alrededor del árbol (solo escritorio). Hoja completa en img/fresca/navidad/amigo_1…8 */
-    amigos: ["img/fresca/navidad/amigo_3.webp", "img/fresca/navidad/amigo_4.webp"],
+    amigos: ["img/fresca/navidad/amigo_3.webp", "img/fresca/navidad/amigo_4.webp", "img/fresca/navidad/amigo_7.webp"],  // Banana, Piña, Manzana
     /* Un envoltorio por línea: cerrado y abierto. Entre 6 y 8. */
     envoltorios: [
       { cerrado: "img/fresca/navidad/regalo_1.webp", abierto: "img/fresca/navidad/regalo_1_abierto.webp" },
@@ -49,7 +55,7 @@ window.ARBOL = {
     ]
   },
 
-  /* Frases cerradas (A1). PROPUESTA pendiente de aprobar por Ara.
+  /* Frases cerradas (A1). Aprobadas por Ara el 19/12/2026.
      En la base de datos solo se guarda el número (1–12): no cambiar el
      orden una vez abierto el envío; para quitar una, ponerla en null. */
   frases: [
