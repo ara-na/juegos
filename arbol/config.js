@@ -27,12 +27,13 @@ window.ARBOL = {
 
   /* Recursos de los juegos navideños (navidad/). Vacío = hueco marcado. */
   juegos: {
-    uva: "",            // imprescindible: una uva en pegatina
-    uvaComida: "",      // opcional: la uva mordida/comida
-    reloj: "",          // opcional: reloj de campanario / Puerta del Sol
-    reverso: "",        // imprescindible: reverso de las cartas de la memoria
-    papel: "",          // opcional: papel de la carta a los Reyes
-    reyes: "img/pegatinas/navidad/14.webp"   // pegatina existente «los Reyes Magos»
+    uva: "img/fresca/navidad/uva.webp",
+    uvaComida: "img/fresca/navidad/uva_mordida.webp",
+    reloj: "img/fresca/navidad/reloj_puerta_del_sol.webp",
+    reverso: "img/fresca/navidad/reverso.webp",   // reverso de las cartas de la memoria
+    papel: "img/fresca/navidad/papel_carta.webp",   // ya lleva impreso «Queridos Reyes Magos:»
+    reyes: "img/pegatinas/navidad/14.webp",   // pegatina «los Reyes Magos» (si faltan los tres de abajo)
+    melchor: "img/fresca/navidad/rey_melchor.webp", gaspar: "img/fresca/navidad/rey_gaspar.webp", baltasar: "img/fresca/navidad/rey_baltasar.webp"
   },
 
   maxPorDispositivo: 3,   // guardado solo en el navegador

@@ -17,6 +17,9 @@
   .nv-card:hover,.nv-card:focus-visible{transform:translateY(-3px);outline:none;box-shadow:var(--sh),var(--focus)}
   .nv-card .pic{width:120px;height:120px;object-fit:contain}
   .nv-card .nv-hueco{width:120px;height:120px}
+  .nv-card .tres{display:flex;height:120px;align-items:flex-end}
+  .nv-card .tres img{height:100px;width:auto;margin:0 -8px}
+  .nv-card .tres img:nth-child(2){height:120px;position:relative;z-index:1}
   .nv-card h2{margin:0;font:400 28px/1.1 var(--font-display);color:var(--pink);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
   .nv-card p{margin:0;font-weight:700}
 </style>
@@ -36,7 +39,7 @@ const JUEGOS = [
   { href: "uvas.html", img: NAV.img(J.uva, "uva", "pic"),
     t: { es: "Las 12 uvas", sv: "De 12 druvorna", en: "The 12 grapes" },
     d: { es: "Come una uva con cada campanada.", sv: "Ät en druva vid varje klockslag.", en: "Eat a grape with every chime." } },
-  { href: "carta.html", img: NAV.img(J.reyes, "Reyes Magos", "pic"),
+  { href: "carta.html", img: J.melchor ? `<span class="tres">${[J.melchor, J.gaspar, J.baltasar].map(x => `<img src="${x}" alt="">`).join("")}</span>` : NAV.img(J.reyes, "Reyes Magos", "pic"),
     t: { es: "Carta a los Reyes Magos", sv: "Brev till de tre vise männen", en: "Letter to the Three Kings" },
     d: { es: "¿Quiénes son? Escríbeles una carta.", sv: "Vilka är de? Skriv ett brev till dem.", en: "Who are they? Write them a letter." } },
   { href: "memoria.html", img: NAV.img("../img/pegatinas/navidad/06.webp", "regalo", "pic"),

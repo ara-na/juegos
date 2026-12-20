@@ -14,6 +14,9 @@
 <style>
   .uv-intro{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-5);align-items:center}
   .uv-intro .pic,.uv-intro .nv-hueco{width:130px;height:130px;object-fit:contain}
+  .uv-pics{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2)}
+  .uv-pics .pic:first-child{width:160px;height:160px}
+  @media (max-width:559px){.uv-pics{flex-direction:row}}
   .uv-modos{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-5)}
   .uv-estado{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);font-weight:900}
   .uv-estado .reloj{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-h2)}
@@ -77,7 +80,7 @@ function intro(){
   pantalla = "intro";
   app.innerHTML = `
     <div class="nv-head"><h1 class="fr-rotulo">${NAV.t(T.titulo)}</h1></div>
-    <div class="uv-intro">${NAV.img(J.uva, "uva", "pic")}
+    <div class="uv-intro"><div class="uv-pics">${J.reloj ? `<img class="pic" src="${J.reloj}" alt="">` : ""}${NAV.img(J.uva, "uva", "pic")}</div>
       <div class="nv-explica">${EXPLICA.map(p => `<p><span class="es">${p.es}</span><span class="nv-tr">${NAV.tr(p)}</span></p>`).join("")}</div>
     </div>
     <div class="uv-modos">
@@ -135,6 +138,7 @@ function responder(o, btn){
   app.querySelectorAll(".uv-uva").forEach(b => { b.disabled = true; if (+b.dataset.o === ronda) b.classList.add("ok"); });
   const ok = o === ronda;
   if (btn && !ok) btn.classList.add("mal");
+  if (btn && ok && J.uvaComida){ const im = btn.querySelector("img.pic"); if (im) im.src = J.uvaComida; }
   comidas.push(ok);
   setTimeout(siguiente, ok ? 500 : 1100);
 }

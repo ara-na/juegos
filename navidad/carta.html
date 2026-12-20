@@ -14,6 +14,11 @@
 <style>
   .ct-intro{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-5);align-items:start}
   .ct-intro .pic,.ct-intro .nv-hueco{width:150px;height:150px;object-fit:contain}
+  .ct-reyes{display:flex;justify-content:center;gap:clamp(8px,3vw,32px);margin:0 0 var(--sp-5)}
+  .ct-reyes figure{margin:0;text-align:center}
+  .ct-reyes img{width:clamp(90px,20vw,170px)}
+  .ct-reyes figcaption{font:400 clamp(20px,3vw,28px)/1 var(--font-display);color:var(--pink);-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill}
+  .ct-intro.sin-pic{grid-template-columns:1fr}
   .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5);align-items:start}
   .ct-paso{margin-bottom:var(--sp-5)}
   .ct-paso h2{margin:0 0 var(--sp-2);font:900 var(--fs-h2)/1.2 var(--font-body)}
@@ -29,6 +34,17 @@
   .ct-carta .saludo{font-weight:900}
   .ct-carta .firma{margin-top:var(--sp-6);border-top:2px dashed var(--ink);width:60%;padding-top:var(--sp-1);font-size:var(--fs-small);color:var(--soft)}
   .ct-carta .vacia{color:var(--soft);font-style:italic}
+  /* papel de Ara: 825×1100, ya trae «Queridos Reyes Magos:»; líneas cada 8,4 % del ancho desde el 36,9 % */
+  .ct-papel{position:sticky;top:var(--sp-4);container-type:inline-size;aspect-ratio:825/1100;max-width:460px;margin:0 auto}
+  .ct-papel>img{position:absolute;inset:0;width:100%;height:100%}
+  .ct-texto{position:absolute;left:15cqw;right:13cqw;top:31.2cqw;bottom:6cqw;overflow:hidden;font:700 3.9cqw/8.4cqw var(--font-body);color:var(--ink)}
+  .ct-texto::before{content:"";float:left;width:0;height:58.8cqw}
+  .ct-texto .hueco-izq{float:left;clear:left;width:19cqw;height:40cqw}
+  .ct-texto .hueco-der{float:right;width:22cqw;height:60cqw;margin-top:58.8cqw;shape-outside:none}
+  .ct-texto p{margin:0;font:inherit;display:inline}
+  .ct-texto p::after{content:" "}
+  .ct-texto .firma{display:block;margin-top:8.4cqw;border-top:0;width:auto;padding:0;font-size:3.2cqw;color:var(--soft)}
+  .ct-texto .vacia{color:var(--soft);font-style:italic}
   .ct-nota{font-size:var(--fs-small);color:var(--soft);margin:var(--sp-2) 0 0}
   @media (max-width:759px){.ct-grid{grid-template-columns:1fr}.ct-carta{position:static}.ct-intro{grid-template-columns:1fr;justify-items:center}}
   @media print{
@@ -37,6 +53,7 @@
     .ct-grid{display:block}
     .nv-wrap,.nv-panel{max-width:none;padding:0;border:0;box-shadow:none}
     .ct-carta{border:0;box-shadow:none;min-height:0;position:static}
+    .ct-papel{position:relative;max-width:16cm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
@@ -92,6 +109,7 @@ const PASOS = [
     ops: [ { es: "Muchas gracias. Un abrazo.", sv: "Tack så mycket. Kram.", en: "Thank you very much. Hugs." },
            { es: "¡Gracias y feliz Día de Reyes!", sv: "Tack och glad trettondag!", en: "Thank you and happy Three Kings' Day!" } ] }
 ];
+const PASOS_USO = () => J.papel ? PASOS.filter(p => p.id !== "saludo") : PASOS;
 const elegidas = {};   // id → array de índices
 let pantalla = "intro";
 
@@ -99,7 +117,8 @@ function intro(){
   pantalla = "intro";
   app.innerHTML = `
     <div class="nv-head"><h1 class="fr-rotulo">${NAV.t(T.titulo)}</h1></div>
-    <div class="ct-intro">${NAV.img(J.reyes, "Reyes Magos", "pic")}
+    ${J.melchor ? `<div class="ct-reyes">${[["Melchor", J.melchor], ["Gaspar", J.gaspar], ["Baltasar", J.baltasar]].map(([n, src]) => `<figure><img src="${src}" alt=""><figcaption lang="es">${n}</figcaption></figure>`).join("")}</div>` : ""}
+    <div class="ct-intro${J.melchor ? " sin-pic" : ""}">${J.melchor ? "" : NAV.img(J.reyes, "Reyes Magos", "pic")}
       <div class="nv-explica">${EXPLICA.map(p => `<p><span class="es">${p.es}</span><span class="nv-tr">${NAV.tr(p)}</span></p>`).join("")}</div>
     </div>
     <div class="nv-actions"><button type="button" class="fr-btn fr-btn--main" id="ir">${NAV.t(T.escribir)}</button></div>`;
@@ -111,13 +130,14 @@ function lista(arr){ return arr.length < 2 ? arr.join("") : arr.slice(0, -1).joi
 function textoCarta(){
   const g = id => (elegidas[id] || []).map(i => PASOS.find(p => p.id === id).ops[i].es);
   const lineas = [];
-  if (g("saludo").length) lineas.push(`<p class="saludo">${g("saludo")[0]}</p>`);
+  if (!J.papel && g("saludo").length) lineas.push(`<p class="saludo">${g("saludo")[0]}</p>`);
   if (g("bueno").length) lineas.push(`<p>${g("bueno")[0]}</p>`);
   if (g("quiero").length) lineas.push(`<p>Quiero ${lista(g("quiero"))}.</p>`);
   if (g("otros").length) lineas.push(`<p>${g("otros")[0]}</p>`);
   if (g("dejo").length) lineas.push(`<p>${g("dejo")[0]}</p>`);
   if (g("adios").length) lineas.push(`<p>${g("adios")[0]}</p>`);
-  return lineas.length ? lineas.join("") + `<div class="firma">${NAV.t(T.firma)}</div>` : `<p class="vacia">${NAV.t(T.vacia)}</p>`;
+  const huecos = J.papel ? `<span class="hueco-izq"></span>` : "";
+  return lineas.length ? huecos + lineas.join("") + `<div class="firma">${NAV.t(T.firma)}: ____________</div>` : `<p class="vacia">${NAV.t(T.vacia)}</p>`;
 }
 
 function editor(){
@@ -125,9 +145,9 @@ function editor(){
   app.innerHTML = `
     <div class="nv-head"><h1 class="fr-rotulo">${NAV.t(T.tituloCarta)}</h1></div>
     <div class="ct-grid">
-      <div class="ct-izq">${PASOS.map(p => `
+      <div class="ct-izq">${PASOS_USO().map((p, n) => `
         <div class="ct-paso" data-p="${p.id}">
-          <h2>${NAV.t(p.t)}</h2>
+          <h2>${J.papel ? NAV.t(p.t).replace(/^\d+/, n + 1) : NAV.t(p.t)}</h2>
           <div class="ct-ops">${p.ops.map((o, i) => `
             <button type="button" class="ct-op" data-i="${i}" aria-pressed="${(elegidas[p.id] || []).includes(i)}"><span lang="es">${o.es}</span>${NAV.tr(o) ? `<small>${NAV.tr(o)}</small>` : ""}</button>`).join("")}
           </div>
@@ -136,7 +156,8 @@ function editor(){
         <button type="button" class="fr-btn fr-btn--back" id="sobre">${NAV.t(T.sobre)}</button>
       </div>
       <div>
-        <div class="fr-panel ct-carta ${J.papel ? "papel" : ""}" id="carta" lang="es" ${J.papel ? `style="background-image:url('${J.papel}')"` : ""}>${textoCarta()}</div>
+        ${J.papel ? `<div class="ct-papel" lang="es"><img src="${J.papel}" alt=""><div class="ct-texto" id="carta">${textoCarta()}</div></div>`
+                  : `<div class="fr-panel ct-carta" id="carta" lang="es">${textoCarta()}</div>`}
         <p class="ct-nota">${NAV.t(T.nota)}</p>
         <div class="nv-actions">
           <button type="button" class="fr-btn" id="borrar">${NAV.t(T.borrar)}</button>
