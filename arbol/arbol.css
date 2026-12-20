@@ -19,10 +19,14 @@ html:not(.arbol-on) .arb{display:none}
 .arb-titulo{position:absolute;left:4%;top:24%;width:28%;z-index:5}
 .arb-titulo img{width:100%}
 .arb-titulo .arb-hueco{height:5.5em}
-.arb-tree{position:absolute;left:50%;bottom:20%;height:60%;aspect-ratio:1200/1168;transform:translateX(-50%);z-index:2}
-.arb-tree img,.arb-tree .arb-hueco{width:100%;height:100%;object-fit:contain}
-.arb-star{position:absolute;left:50%;top:8.5%;width:9%;aspect-ratio:600/549;margin-left:-4.5%;z-index:3;transform-origin:50% 90%;animation:arb-brilla 3.2s ease-in-out infinite}
-.arb-star img,.arb-star .arb-hueco{width:100%;height:100%;object-fit:contain}
+/* Ancho fijo (no alto + aspect-ratio): así Safari y Chrome lo dibujan igual */
+.arb-tree{position:absolute;left:50%;bottom:20%;width:34.7%;transform:translateX(-50%);z-index:2}
+.arb-tree>img{display:block;width:100%;height:auto}
+.arb-tree>.arb-hueco{display:flex;width:100%;aspect-ratio:1200/1168}
+/* La estrella va dentro del árbol: su pie queda siempre clavado en la punta, con cualquier tamaño de pantalla */
+.arb-star{position:absolute;left:50%;top:1.5%;width:26%;aspect-ratio:600/549;transform:translate(-50%,-80%);z-index:3}
+.arb-star__in{width:100%;height:100%;transform-origin:50% 90%;animation:arb-brilla 3.2s ease-in-out infinite}
+.arb-star img,.arb-star .arb-hueco{width:100%;height:100%;object-fit:contain;display:block}
 .arb-fresca{position:absolute;left:2%;bottom:2%;width:15%;aspect-ratio:657/900;z-index:30}
 .arb-fresca img,.arb-fresca .arb-hueco{width:100%;height:100%;object-fit:contain}
 .arb-amigo{position:absolute;z-index:30}
@@ -97,8 +101,7 @@ button.arb-gift:focus-visible .arb-hueco,button.arb-gift:focus-visible img{box-s
   .arb-scene{aspect-ratio:9/16}
   .arb-titulo{left:8%;right:8%;top:13%;width:auto}
   .arb-titulo .arb-hueco{height:3.6em}
-  .arb-tree{height:36%;bottom:18%}
-  .arb-star{top:39.5%;width:17%;margin-left:-8.5%}
+  .arb-tree{width:65.7%;bottom:18%}
   .arb-fresca{width:27%;left:1%;bottom:1%}
   .arb-amigo,.arb-arbusto{display:none}
   .arb-cartel{width:40%;top:26%;right:4%}
@@ -117,4 +120,4 @@ button.arb-gift:focus-visible .arb-hueco,button.arb-gift:focus-visible img{box-s
 .arb-fiesta{display:flex;align-items:center;justify-content:center;gap:var(--sp-3);margin-top:var(--sp-4);padding:var(--sp-3);border:var(--bd-s);border-radius:var(--r-card);background:var(--lime)}
 .arb-fiesta img{width:90px}
 .arb-fiesta p{margin:0;font:400 clamp(20px,3vw,28px)/1.2 var(--font-display)}
-.arb-scene.fiesta .arb-star{animation-duration:1.2s}
+.arb-scene.fiesta .arb-star__in{animation-duration:1.2s}

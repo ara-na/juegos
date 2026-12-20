@@ -112,8 +112,7 @@ function build(){
         ? `${R.fondoMovil ? `<source media="(max-width:559px)" srcset="${esc(R.fondoMovil)}">` : ""}<img src="${esc(R.fondoEscritorio || R.fondoMovil)}" alt="">`
         : `<span class="arb-hueco arb-hueco--bg"><span>Falta: fondo de la escena (escritorio 1920×1080 · móvil 1080×1920)</span></span>`}</picture>
       ${R.titulo ? `<div class="arb-titulo"><img src="${esc(R.titulo)}" alt=""></div>` : ""}<h1 class="arb-sr">El árbol de Fresca</h1>
-      <div class="arb-tree">${img(R.arbol, "árbol")}</div>
-      <div class="arb-star">${img(R.estrella, "estrella")}</div>
+      <div class="arb-tree">${img(R.arbol, "árbol")}<div class="arb-star"><div class="arb-star__in">${img(R.estrella, "estrella")}</div></div></div>
       <div class="arb-fresca">${img(R.fresca, "Fresca navideña")}</div>
       ${(R.amigos || []).map((a, i) => `<div class="arb-amigo arb-amigo--${i + 1}"><img src="${esc(a)}" alt="" draggable="false"></div>`).join("")}
       ${R.arbusto ? `<div class="arb-arbusto"><img src="${esc(R.arbusto)}" alt="" draggable="false"></div>` : ""}
