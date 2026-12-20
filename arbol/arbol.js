@@ -17,7 +17,11 @@ const NENV = R.envoltorios.length;
 
 /* ---------- textos de la interfaz ---------- */
 const T = {
-  es: { regalos: n => n === 1 ? "1 regalo bajo el árbol" : `${n} regalos bajo el árbol`,
+  es: {
+        juegos: "Juegos navideños",
+        reto: n => n >= 100 ? "¡Reto conseguido! Ya hay 100 regalos bajo el árbol." : `Reto de la clase: si llegamos a 100 regalos, ¡Fresca lo celebra en el árbol! Faltan ${100 - n}.`,
+        fiesta: "¡Lo hemos conseguido! ¡100 regalos! ¡Gracias a todos!",
+        regalos: n => n === 1 ? "1 regalo bajo el árbol" : `${n} regalos bajo el árbol`,
         seAbren: "Se abren el 14 de enero", abiertos: "¡Ya están abiertos! Pulsa un regalo para leer su frase.",
         dejar: "Dejar un regalo", entrar: "Entrar a practicar", volver: "Volver al árbol",
         paso1: "1 · Elige una frase", paso2: "2 · Elige un envoltorio", poner: "Dejar bajo el árbol",
@@ -27,7 +31,11 @@ const T = {
         error: "No se ha podido dejar el regalo. Inténtalo otra vez.", offline: "Ahora no se pueden ver los regalos. Puedes entrar a practicar.",
         privado: "Sin nombres: solo se guardan la frase y el envoltorio.", regalo: "Regalo", envoltorio: "Envoltorio",
         idioma: "Idioma", enviando: "Un momento…" },
-  sv: { regalos: n => n === 1 ? "1 julklapp under granen" : `${n} julklappar under granen`,
+  sv: {
+        juegos: "Juljuegos",
+        reto: n => n >= 100 ? "Utmaningen klar! Nu ligger 100 julklappar under granen." : `Klassens utmaning: om vi når 100 julklappar firar Fresca vid granen! ${100 - n} kvar.`,
+        fiesta: "Vi klarade det! 100 julklappar! Tack allihop!",
+        regalos: n => n === 1 ? "1 julklapp under granen" : `${n} julklappar under granen`,
         seAbren: "De öppnas den 14 januari", abiertos: "Nu är de öppna! Tryck på en julklapp för att läsa frasen.",
         dejar: "Lämna en julklapp", entrar: "Gå in och öva", volver: "Tillbaka till granen",
         paso1: "1 · Välj en fras", paso2: "2 · Välj ett paketpapper", poner: "Lägg under granen",
@@ -37,7 +45,11 @@ const T = {
         error: "Det gick inte att lämna julklappen. Försök igen.", offline: "Just nu går det inte att se julklapparna. Du kan gå in och öva.",
         privado: "Inga namn: bara frasen och paketpappret sparas.", regalo: "Julklapp", envoltorio: "Paketpapper",
         idioma: "Språk", enviando: "Ett ögonblick…" },
-  en: { regalos: n => n === 1 ? "1 present under the tree" : `${n} presents under the tree`,
+  en: {
+        juegos: "Christmas games",
+        reto: n => n >= 100 ? "Challenge complete! There are 100 presents under the tree." : `Class challenge: if we reach 100 presents, Fresca will celebrate at the tree! ${100 - n} to go.`,
+        fiesta: "We did it! 100 presents! Thank you, everyone!",
+        regalos: n => n === 1 ? "1 present under the tree" : `${n} presents under the tree`,
         seAbren: "They open on 14 January", abiertos: "They're open! Tap a present to read its phrase.",
         dejar: "Leave a present", entrar: "Go and practise", volver: "Back to the tree",
         paso1: "1 · Choose a phrase", paso2: "2 · Choose the wrapping", poner: "Put it under the tree",
@@ -111,8 +123,14 @@ function build(){
     <div class="arb-panel fr-panel">
       <p class="arb-counter" aria-live="polite"></p>
       <p class="arb-note fr-muted"></p>
+      <div class="arb-reto" hidden>
+        <p class="arb-reto__txt"></p>
+        <div class="arb-reto__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      </div>
+      <div class="arb-fiesta" hidden><img src="img/fresca/personajes/fresca_celebra.webp" alt=""><p></p></div>
       <div class="arb-actions">
         <button type="button" class="fr-btn fr-btn--main arb-dejar"></button>
+        <a class="fr-btn arb-juegos" href="navidad/"></a>
         <button type="button" class="fr-btn arb-entrar"></button>
       </div>
     </div>
@@ -181,6 +199,18 @@ function paintPile(){
 function paint(){
   const n = envs.length;
   document.querySelector(".arb-entrar").textContent = t("entrar");
+  document.querySelector(".arb-juegos").textContent = t("juegos");
+  const RETO = 100, reto = document.querySelector(".arb-reto"), fiesta = document.querySelector(".arb-fiesta");
+  reto.hidden = !conectado;
+  if (conectado){
+    reto.querySelector(".arb-reto__txt").textContent = t("reto")(n);
+    const bar = reto.querySelector(".arb-reto__barra");
+    bar.setAttribute("aria-valuenow", Math.min(n, RETO));
+    bar.querySelector("i").style.width = Math.min(100, n / RETO * 100) + "%";
+  }
+  fiesta.hidden = !(conectado && n >= RETO);
+  fiesta.querySelector("p").textContent = t("fiesta");
+  scene.classList.toggle("fiesta", conectado && n >= RETO);
   btnDejar.textContent = t("dejar");
   if (!conectado){
     counter.textContent = t("seAbren");

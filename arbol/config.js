@@ -25,6 +25,16 @@ window.ARBOL = {
      las fechas de las reglas de Firebase. */
   hasta: Date.UTC(2027, 0, 15, 23, 0, 0),
 
+  /* Recursos de los juegos navideños (navidad/). Vacío = hueco marcado. */
+  juegos: {
+    uva: "",            // imprescindible: una uva en pegatina
+    uvaComida: "",      // opcional: la uva mordida/comida
+    reloj: "",          // opcional: reloj de campanario / Puerta del Sol
+    reverso: "",        // imprescindible: reverso de las cartas de la memoria
+    papel: "",          // opcional: papel de la carta a los Reyes
+    reyes: "img/pegatinas/navidad/14.webp"   // pegatina existente «los Reyes Magos»
+  },
+
   maxPorDispositivo: 3,   // guardado solo en el navegador
   topeTotal: 600,         // tiene que coincidir con las reglas de Firebase
   ruta: "arbol/2026",     // nodo de la base de datos

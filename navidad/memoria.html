@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoria navideña · ¡A jugar!</title>
+<link rel="stylesheet" href="../engine/fonts.css">
+<link rel="stylesheet" href="../engine/base.css">
+<link rel="stylesheet" href="../engine/components.css">
+<link rel="stylesheet" href="navidad.css">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/fresca/ui/icono_32.png">
+<script src="../arbol/config.js"></script>
+<script src="comun.js"></script>
+<script src="../engine/colecciones.js"></script>
+<style>
+  .mm-estado{display:flex;justify-content:space-between;gap:var(--sp-3);font-weight:900;margin-bottom:var(--sp-4)}
+  .mm-tablero{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,16px);max-width:640px;margin:0 auto}
+  .mm-carta{position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;perspective:800px}
+  .mm-carta:focus-visible{outline:none;box-shadow:var(--focus);border-radius:var(--r-card)}
+  .mm-in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+  .mm-carta.vuelta .mm-in,.mm-carta.hecha .mm-in{transform:rotateY(180deg)}
+  .mm-cara{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;border:var(--bd-s);border-radius:var(--r-card);background:var(--white);overflow:hidden;box-sizing:border-box;padding:6px}
+  .mm-dorso{background:var(--white)}
+  .mm-dorso img,.mm-dorso .nv-hueco{width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+  .mm-dorso .nv-hueco{font-size:11px}
+  .mm-frente{transform:rotateY(180deg)}
+  .mm-frente img{width:88%;height:88%;object-fit:contain}
+  .mm-frente b{font:900 clamp(14px,2.6vw,22px)/1.15 var(--font-body);text-align:center}
+  .mm-frente small{display:block;font-size:clamp(10px,1.6vw,13px);font-weight:700;color:var(--soft);text-align:center;margin-top:2px}
+  .mm-carta.hecha .mm-frente{background:var(--lime)}
+  .mm-final{text-align:center}
+  .mm-final h2{margin:0;font:400 clamp(34px,7vw,56px)/1.1 var(--font-display);color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+  .mm-final .fresca{width:140px}
+  .mm-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:var(--sp-3);margin-top:var(--sp-4)}
+  .mm-lista div{border:var(--bd-s);border-radius:var(--r-card);background:var(--white);padding:var(--sp-2);font-weight:800}
+  .mm-lista img{width:70px;height:70px;object-fit:contain;display:block;margin:0 auto}
+  .mm-lista small{display:block;color:var(--soft);font-weight:700}
+  @media (max-width:559px){.mm-tablero{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body class="fr nv">
+<main class="nv-wrap"><section class="fr-panel nv-panel" id="app"></section></main>
+<script>
+NAV.header(false);
+const J = ARBOL.juegos, app = document.getElementById("app");
+const COL = (window.COLECCIONES || []).find(c => c.id === "navidad");
+/* Solo las pegatinas navideñas de la colección (de la 04 a la 15) */
+const ITEMS = COL.items.filter(it => +it[0] >= 4).map(([f, es, sv, en]) => ({ src: `../img/pegatinas/navidad/${f}.webp`, es, sv, en }));
+const PAREJAS = 6;
+const T = {
+  titulo: { es: "Memoria navideña", sv: "Julmemory", en: "Christmas memory" },
+  como: { es: "Busca la pareja: el dibujo y su palabra en español.", sv: "Hitta paren: bilden och ordet på spanska.", en: "Find the pairs: the picture and its word in Spanish." },
+  intentos: { es: "Intentos", sv: "Försök", en: "Tries" },
+  parejas: { es: "Parejas", sv: "Par", en: "Pairs" },
+  otra: { es: "Jugar otra vez", sv: "Spela igen", en: "Play again" },
+  aprendido: { es: "Palabras de esta partida", sv: "Orden i den här omgången", en: "Words in this game" }
+};
+let cartas = [], abiertas = [], hechas = 0, intentos = 0, bloqueo = false, ronda = [], pantalla = "juego";
+
+function nueva(){
+  ronda = NAV.shuffle(ITEMS).slice(0, PAREJAS);
+  cartas = NAV.shuffle(ronda.flatMap((it, k) => [{ k, tipo: "dibujo" }, { k, tipo: "palabra" }]));
+  abiertas = []; hechas = 0; intentos = 0; bloqueo = false;
+  juego();
+}
+
+function frente(c){
+  const it = ronda[c.k];
+  return c.tipo === "dibujo" ? `<img src="${it.src}" alt="">`
+    : `<b lang="es">${it.es}</b>${NAV.tr(it) ? `<small>${NAV.tr(it)}</small>` : ""}`;
+}
+
+function juego(){
+  pantalla = "juego";
+  app.innerHTML = `
+    <div class="nv-head"><h1 class="fr-rotulo">${NAV.t(T.titulo)}</h1><p class="nv-sub">${NAV.t(T.como)}</p></div>
+    <div class="mm-estado"><span>${NAV.t(T.parejas)}: <b id="h">${hechas}</b>/${PAREJAS}</span><span>${NAV.t(T.intentos)}: <b id="n">${intentos}</b></span></div>
+    <div class="mm-tablero">${cartas.map((c, i) => `
+      <button type="button" class="mm-carta${c.hecha ? " hecha" : ""}" data-i="${i}" aria-label="${i + 1}">
+        <span class="mm-in"><span class="mm-cara mm-dorso">${NAV.img(J.reverso, "reverso de carta", "")}</span><span class="mm-cara mm-frente">${frente(c)}</span></span>
+      </button>`).join("")}
+    </div>`;
+  app.querySelectorAll(".mm-carta").forEach(b => b.onclick = () => girar(+b.dataset.i, b));
+}
+
+function girar(i, b){
+  const c = cartas[i];
+  if (bloqueo || c.hecha || abiertas.includes(i)) return;
+  b.classList.add("vuelta"); b.setAttribute("aria-label", ronda[c.k].es);
+  abiertas.push(i);
+  if (abiertas.length < 2) return;
+  intentos++; document.getElementById("n").textContent = intentos;
+  const [a, z] = abiertas.map(x => cartas[x]);
+  if (a.k === z.k && a.tipo !== z.tipo){
+    a.hecha = z.hecha = true; hechas++;
+    abiertas.forEach(x => app.querySelector(`[data-i="${x}"]`).classList.add("hecha"));
+    abiertas = []; document.getElementById("h").textContent = hechas;
+    if (hechas === PAREJAS) setTimeout(final, 700);
+  } else {
+    bloqueo = true;
+    setTimeout(() => {
+      abiertas.forEach(x => { const el = app.querySelector(`[data-i="${x}"]`); el.classList.remove("vuelta"); el.setAttribute("aria-label", x + 1); });
+      abiertas = []; bloqueo = false;
+    }, 1100);
+  }
+}
+
+function final(){
+  pantalla = "final";
+  const txt = { es: `¡Muy bien! Lo has hecho en ${intentos} intentos.`, sv: `Bra jobbat! Du klarade det på ${intentos} försök.`, en: `Well done! You did it in ${intentos} tries.` };
+  app.innerHTML = `
+    <div class="mm-final">
+      <img class="fresca" src="../img/fresca/personajes/fresca_celebra.webp" alt="">
+      <h2 lang="es">¡Genial!</h2>
+      <p><b lang="es">${txt.es}</b><span class="nv-tr">${NAV.tr(txt)}</span></p>
+      <h3>${NAV.t(T.aprendido)}</h3>
+      <div class="mm-lista">${ronda.map(it => `<div><img src="${it.src}" alt=""><span lang="es">${it.es}</span>${NAV.tr(it) ? `<small>${NAV.tr(it)}</small>` : ""}</div>`).join("")}</div>
+      <div class="nv-actions"><button type="button" class="fr-btn fr-btn--main" id="otra">${NAV.t(T.otra)}</button></div>
+    </div>`;
+  document.getElementById("otra").onclick = nueva;
+}
+
+nueva();
+NAV.onLang(() => { abiertas = []; bloqueo = false; pantalla === "final" ? final() : juego(); });
+</script>
+</body>
+</html>

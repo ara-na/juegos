@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las 12 uvas · ¡A jugar!</title>
+<link rel="stylesheet" href="../engine/fonts.css">
+<link rel="stylesheet" href="../engine/base.css">
+<link rel="stylesheet" href="../engine/components.css">
+<link rel="stylesheet" href="navidad.css">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/fresca/ui/icono_32.png">
+<script src="../arbol/config.js"></script>
+<script src="comun.js"></script>
+<style>
+  .uv-intro{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-5);align-items:center}
+  .uv-intro .pic,.uv-intro .nv-hueco{width:130px;height:130px;object-fit:contain}
+  .uv-modos{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-5)}
+  .uv-estado{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);font-weight:900}
+  .uv-estado .reloj{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-h2)}
+  .uv-estado .reloj img,.uv-estado .reloj .nv-hueco{width:56px;height:56px;object-fit:contain}
+  .uv-estado .reloj .nv-hueco{font-size:10px;padding:2px}
+  .uv-tiempo{height:18px;background:var(--white);border:var(--bd-s);border-radius:var(--r-pill);overflow:hidden;margin:var(--sp-3) 0 var(--sp-4)}
+  .uv-tiempo i{display:block;height:100%;width:100%;background:var(--lime);transform-origin:left center}
+  .uv-pregunta{text-align:center;margin:var(--sp-2) 0 var(--sp-5)}
+  .uv-pregunta .num{font:400 clamp(56px,11vw,110px)/1 var(--font-display);color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+  .uv-pregunta .ayuda{font-weight:800;color:var(--soft)}
+  .uv-opciones{display:flex;justify-content:center;gap:clamp(12px,4vw,40px);flex-wrap:wrap}
+  .uv-uva{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);border:0;background:none;cursor:pointer;padding:var(--sp-2);border-radius:var(--r-card);font:inherit;color:var(--ink)}
+  .uv-uva .pic,.uv-uva .nv-hueco{width:clamp(80px,18vw,130px);height:clamp(80px,18vw,130px);object-fit:contain;transition:transform .12s}
+  .uv-uva:hover .pic,.uv-uva:focus-visible .pic{transform:scale(1.07)}
+  .uv-uva:focus-visible{outline:none;box-shadow:var(--focus)}
+  .uv-uva b{min-width:3.2em;padding:var(--sp-1) var(--sp-3);background:var(--white);border:var(--bd-s);border-radius:var(--r-pill);font:900 clamp(20px,3.5vw,30px)/1.2 var(--font-body)}
+  .uv-uva.ok b{background:var(--green);color:var(--white)}
+  .uv-uva.mal b{background:var(--red);color:var(--white)}
+  .uv-plato{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:var(--sp-5);min-height:44px}
+  .uv-plato span{width:36px;height:36px;display:inline-flex}
+  .uv-plato img{width:100%;height:100%;object-fit:contain}
+  .uv-plato .hueco{border:2px dashed var(--grey-200);border-radius:50%}
+  .uv-plato .nv-hueco{width:36px;height:36px;padding:0;font-size:9px;border-radius:50%}
+  .uv-final{text-align:center}
+  .uv-final h2{margin:0;font:400 clamp(34px,7vw,56px)/1.1 var(--font-display);color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+  .uv-final .fresca{width:150px}
+  .uv-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--sp-2);margin-top:var(--sp-4);text-align:center}
+  .uv-tabla div{border:var(--bd-s);border-radius:var(--r-card);padding:var(--sp-2);background:var(--white);font-weight:800}
+  .uv-tabla div b{display:block;font-size:22px}
+  .uv-tabla div.fallo{background:var(--lime)}
+  @media (max-width:559px){.uv-intro{grid-template-columns:1fr;justify-items:center;text-align:center}.uv-opciones{gap:6px;flex-wrap:nowrap}.uv-uva{padding:2px}.uv-uva .pic,.uv-uva .nv-hueco{width:24vw;height:24vw}.uv-uva b{min-width:0;font-size:18px;padding:2px 10px}.uv-plato span,.uv-plato .nv-hueco{width:22px;height:22px}}
+</style>
+</head>
+<body class="fr nv">
+<main class="nv-wrap"><section class="fr-panel nv-panel" id="app"></section></main>
+<script>
+NAV.header(false);
+const J = ARBOL.juegos, app = document.getElementById("app");
+const PAL = ["uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce"];
+const PARECIDOS = { 1:[11], 11:[1], 2:[12], 12:[2], 6:[7], 7:[6], 9:[10], 10:[9], 3:[4], 4:[3] };
+const T = {
+  titulo: { es: "Las 12 uvas", sv: "De 12 druvorna", en: "The 12 grapes" },
+  facil: { es: "Despacio (5 segundos)", sv: "Långsamt (5 sekunder)", en: "Slowly (5 seconds)" },
+  real: { es: "Como en España (3 segundos)", sv: "Som i Spanien (3 sekunder)", en: "Like in Spain (3 seconds)" },
+  campanada: { es: "Campanada", sv: "Klockslag", en: "Chime" },
+  uvas: { es: "Uvas", sv: "Druvor", en: "Grapes" },
+  verPal: { es: "¿Qué número es?", sv: "Vilket tal är det?", en: "Which number is it?" },
+  verNum: { es: "¿Cómo se dice?", sv: "Hur säger man?", en: "How do you say it?" },
+  otra: { es: "Jugar otra vez", sv: "Spela igen", en: "Play again" },
+  repasa: { es: "Los números del 1 al 12", sv: "Talen 1–12", en: "The numbers 1 to 12" }
+};
+const EXPLICA = [
+  { es: "En España, el 31 de diciembre, a las doce de la noche, la gente come doce uvas.", sv: "I Spanien äter man tolv druvor vid midnatt den 31 december.", en: "In Spain, at midnight on 31 December, people eat twelve grapes." },
+  { es: "El reloj de la Puerta del Sol, en Madrid, toca doce campanadas. Con cada campanada, ¡una uva!", sv: "Klockan på Puerta del Sol i Madrid slår tolv slag. En druva för varje slag!", en: "The clock in Puerta del Sol, Madrid, strikes twelve chimes. One grape for each chime!" },
+  { es: "Las campanadas suenan cada tres segundos. Si comes las doce uvas, vas a tener suerte todo el año.", sv: "Klockslagen kommer var tredje sekund. Äter du alla tolv druvor får du tur hela året.", en: "The chimes come every three seconds. If you eat all twelve grapes, you'll be lucky all year." }
+];
+
+let seg = 5, ronda = 0, comidas = [], timer = null, raf = null, pantalla = "intro";
+
+function intro(){
+  pantalla = "intro";
+  app.innerHTML = `
+    <div class="nv-head"><h1 class="fr-rotulo">${NAV.t(T.titulo)}</h1></div>
+    <div class="uv-intro">${NAV.img(J.uva, "uva", "pic")}
+      <div class="nv-explica">${EXPLICA.map(p => `<p><span class="es">${p.es}</span><span class="nv-tr">${NAV.tr(p)}</span></p>`).join("")}</div>
+    </div>
+    <div class="uv-modos">
+      <button type="button" class="fr-btn" data-s="5">${NAV.t(T.facil)}</button>
+      <button type="button" class="fr-btn fr-btn--main" data-s="3">${NAV.t(T.real)}</button>
+    </div>`;
+  app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { seg = +b.dataset.s; ronda = 0; comidas = []; siguiente(); });
+}
+
+function opciones(k){
+  const pool = new Set([k]);
+  const par = (PARECIDOS[k] || []).filter(x => x !== k);
+  if (par.length) pool.add(par[0]);
+  while (pool.size < 3) pool.add(1 + Math.floor(Math.random() * 12));
+  return NAV.shuffle([...pool]);
+}
+
+function plato(){
+  return `<div class="uv-plato" aria-label="${NAV.t(T.uvas)}: ${comidas.filter(Boolean).length}/12">${
+    Array.from({ length: 12 }, (_, i) => i < comidas.length
+      ? (comidas[i] ? `<span>${J.uvaComida ? `<img src="${J.uvaComida}" alt="">` : NAV.img(J.uva, "", "")}</span>` : `<span class="hueco"></span>`)
+      : `<span class="hueco"></span>`).join("")}</div>`;
+}
+
+function siguiente(){
+  if (ronda >= 12) return final();
+  ronda++; pantalla = "juego";
+  const k = ronda, verPalabra = k % 2 === 1;   // impares: sale la palabra; pares: sale el número
+  const ops = opciones(k);
+  app.innerHTML = `
+    <div class="uv-estado">
+      <span class="reloj">${NAV.img(J.reloj, "reloj", "")}${NAV.t(T.campanada)} ${k}/12</span>
+      <span>${NAV.t(T.uvas)}: ${comidas.filter(Boolean).length}</span>
+    </div>
+    <div class="uv-tiempo"><i></i></div>
+    <div class="uv-pregunta">
+      <div class="num" lang="es">${verPalabra ? PAL[k - 1] : k}</div>
+      <div class="ayuda">${NAV.t(verPalabra ? T.verPal : T.verNum)}</div>
+    </div>
+    <div class="uv-opciones">${ops.map(o => `
+      <button type="button" class="uv-uva" data-o="${o}">${NAV.img(J.uva, "uva", "pic")}<b lang="es">${verPalabra ? o : PAL[o - 1]}</b></button>`).join("")}
+    </div>
+    ${plato()}`;
+  const barra = app.querySelector(".uv-tiempo i");
+  const t0 = performance.now();
+  const tick = now => { const f = Math.max(0, 1 - (now - t0) / (seg * 1000)); barra.style.transform = `scaleX(${f})`; if (f > 0) raf = requestAnimationFrame(tick); };
+  raf = requestAnimationFrame(tick);
+  timer = setTimeout(() => responder(null), seg * 1000);
+  app.querySelectorAll(".uv-uva").forEach(b => b.onclick = () => responder(+b.dataset.o, b));
+  app.querySelector(".uv-uva").focus({ preventScroll: true });
+}
+
+function responder(o, btn){
+  clearTimeout(timer); cancelAnimationFrame(raf);
+  app.querySelectorAll(".uv-uva").forEach(b => { b.disabled = true; if (+b.dataset.o === ronda) b.classList.add("ok"); });
+  const ok = o === ronda;
+  if (btn && !ok) btn.classList.add("mal");
+  comidas.push(ok);
+  setTimeout(siguiente, ok ? 500 : 1100);
+}
+
+function final(){
+  pantalla = "final";
+  const n = comidas.filter(Boolean).length, todas = n === 12;
+  const tit = todas ? { es: "¡Feliz Año Nuevo!", sv: "Gott nytt år!", en: "Happy New Year!" }
+                    : { es: `Has comido ${n} uvas`, sv: `Du åt ${n} druvor`, en: `You ate ${n} grapes` };
+  const txt = todas ? { es: "¡Has comido las doce uvas! Vas a tener mucha suerte en 2027.", sv: "Du åt alla tolv druvor! Du kommer att ha massor av tur 2027.", en: "You ate all twelve grapes! You'll have lots of luck in 2027." }
+                    : { es: "¡Casi! Inténtalo otra vez.", sv: "Nästan! Försök igen.", en: "Almost! Try again." };
+  app.innerHTML = `
+    <div class="uv-final">
+      ${todas ? `<img class="fresca" src="../img/fresca/navidad/fresca_navidad.webp" alt="">` : ""}
+      <h2 lang="es">${tit.es}</h2>
+      <p><b lang="es">${txt.es}</b><span class="nv-tr">${NAV.tr(txt)}</span></p>
+      ${plato()}
+      <h3>${NAV.t(T.repasa)}</h3>
+      <div class="uv-tabla">${PAL.map((p, i) => `<div class="${comidas[i] ? "" : "fallo"}"><b>${i + 1}</b><span lang="es">${p}</span></div>`).join("")}</div>
+      <div class="nv-actions"><button type="button" class="fr-btn fr-btn--main" id="otra">${NAV.t(T.otra)}</button></div>
+    </div>`;
+  document.getElementById("otra").onclick = intro;
+}
+
+intro();
+NAV.onLang(() => { if (pantalla === "intro") intro(); else if (pantalla === "final") final(); });
+</script>
+</body>
+</html>

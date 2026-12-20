@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos navideños · ¡A jugar!</title>
+<link rel="stylesheet" href="../engine/fonts.css">
+<link rel="stylesheet" href="../engine/base.css">
+<link rel="stylesheet" href="../engine/components.css">
+<link rel="stylesheet" href="navidad.css">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/fresca/ui/icono_32.png">
+<script src="../arbol/config.js"></script>
+<script src="comun.js"></script>
+<style>
+  .nv-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-5)}
+  .nv-card{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);padding:var(--sp-5);text-decoration:none;color:var(--ink);text-align:center;transition:transform .1s}
+  .nv-card:hover,.nv-card:focus-visible{transform:translateY(-3px);outline:none;box-shadow:var(--sh),var(--focus)}
+  .nv-card .pic{width:120px;height:120px;object-fit:contain}
+  .nv-card .nv-hueco{width:120px;height:120px}
+  .nv-card h2{margin:0;font:400 28px/1.1 var(--font-display);color:var(--pink);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+  .nv-card p{margin:0;font-weight:700}
+</style>
+</head>
+<body class="fr nv">
+<main class="nv-wrap">
+  <div class="nv-head">
+    <h1 class="fr-rotulo" id="tit"></h1>
+    <p class="nv-sub" id="sub"></p>
+  </div>
+  <div class="nv-menu" id="menu"></div>
+</main>
+<script>
+NAV.header(true);
+const J = ARBOL.juegos;
+const JUEGOS = [
+  { href: "uvas.html", img: NAV.img(J.uva, "uva", "pic"),
+    t: { es: "Las 12 uvas", sv: "De 12 druvorna", en: "The 12 grapes" },
+    d: { es: "Come una uva con cada campanada.", sv: "Ät en druva vid varje klockslag.", en: "Eat a grape with every chime." } },
+  { href: "carta.html", img: NAV.img(J.reyes, "Reyes Magos", "pic"),
+    t: { es: "Carta a los Reyes Magos", sv: "Brev till de tre vise männen", en: "Letter to the Three Kings" },
+    d: { es: "¿Quiénes son? Escríbeles una carta.", sv: "Vilka är de? Skriv ett brev till dem.", en: "Who are they? Write them a letter." } },
+  { href: "memoria.html", img: NAV.img("../img/pegatinas/navidad/06.webp", "regalo", "pic"),
+    t: { es: "Memoria navideña", sv: "Julmemory", en: "Christmas memory" },
+    d: { es: "Busca la pareja: dibujo y palabra.", sv: "Hitta paren: bild och ord.", en: "Find the pairs: picture and word." } }
+];
+function paint(){
+  document.getElementById("tit").textContent = NAV.t({ es: "Juegos navideños", sv: "Juljuegos", en: "Christmas games" });
+  document.getElementById("sub").textContent = NAV.t({ es: "Hasta el 15 de enero", sv: "Till och med den 15 januari", en: "Until 15 January" });
+  document.title = document.getElementById("tit").textContent + " · ¡A jugar!";
+  document.getElementById("menu").innerHTML = JUEGOS.map(j => `
+    <a class="fr-panel nv-card" href="${j.href}">${j.img}<h2>${NAV.esc(NAV.t(j.t))}</h2><p>${NAV.esc(NAV.t(j.d))}</p></a>`).join("");
+}
+paint(); NAV.onLang(paint);
+</script>
+</body>
+</html>

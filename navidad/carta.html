@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta a los Reyes Magos · ¡A jugar!</title>
+<link rel="stylesheet" href="../engine/fonts.css">
+<link rel="stylesheet" href="../engine/base.css">
+<link rel="stylesheet" href="../engine/components.css">
+<link rel="stylesheet" href="navidad.css">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/fresca/ui/icono_32.png">
+<script src="../arbol/config.js"></script>
+<script src="comun.js"></script>
+<style>
+  .ct-intro{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-5);align-items:start}
+  .ct-intro .pic,.ct-intro .nv-hueco{width:150px;height:150px;object-fit:contain}
+  .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5);align-items:start}
+  .ct-paso{margin-bottom:var(--sp-5)}
+  .ct-paso h2{margin:0 0 var(--sp-2);font:900 var(--fs-h2)/1.2 var(--font-body)}
+  .ct-paso h2 small{font-weight:700;color:var(--soft);font-size:var(--fs-small)}
+  .ct-ops{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+  .ct-op{border:var(--bd-s);border-radius:var(--r-card);background:var(--white);padding:var(--sp-2) var(--sp-3);font:700 var(--fs-text)/1.25 var(--font-body);color:var(--ink);cursor:pointer;text-align:left}
+  .ct-op small{display:block;color:var(--soft);font-size:12px;font-weight:700}
+  .ct-op[aria-pressed="true"]{background:var(--lime);box-shadow:var(--sh-s)}
+  .ct-op:disabled{opacity:.45;cursor:not-allowed}
+  .ct-carta{position:sticky;top:var(--sp-4);min-height:420px;background:var(--white) center/cover;padding:clamp(20px,4vw,40px)}
+  .ct-carta.papel{border:0;box-shadow:none;background-color:transparent}
+  .ct-carta p{margin:0 0 var(--sp-3);font:700 clamp(17px,2.2vw,21px)/1.5 var(--font-body)}
+  .ct-carta .saludo{font-weight:900}
+  .ct-carta .firma{margin-top:var(--sp-6);border-top:2px dashed var(--ink);width:60%;padding-top:var(--sp-1);font-size:var(--fs-small);color:var(--soft)}
+  .ct-carta .vacia{color:var(--soft);font-style:italic}
+  .ct-nota{font-size:var(--fs-small);color:var(--soft);margin:var(--sp-2) 0 0}
+  @media (max-width:759px){.ct-grid{grid-template-columns:1fr}.ct-carta{position:static}.ct-intro{grid-template-columns:1fr;justify-items:center}}
+  @media print{
+    body.nv{background:none}
+    .nv-top,.ct-izq,.nv-head,.nv-actions,.ct-nota{display:none!important}
+    .ct-grid{display:block}
+    .nv-wrap,.nv-panel{max-width:none;padding:0;border:0;box-shadow:none}
+    .ct-carta{border:0;box-shadow:none;min-height:0;position:static}
+  }
+</style>
+</head>
+<body class="fr nv">
+<main class="nv-wrap"><section class="fr-panel nv-panel" id="app"></section></main>
+<script>
+NAV.header(false);
+const J = ARBOL.juegos, app = document.getElementById("app");
+const T = {
+  titulo: { es: "Los Reyes Magos", sv: "De tre vise männen", en: "The Three Kings" },
+  escribir: { es: "Escribir mi carta", sv: "Skriv mitt brev", en: "Write my letter" },
+  tituloCarta: { es: "Mi carta a los Reyes", sv: "Mitt brev till de tre vise männen", en: "My letter to the Three Kings" },
+  imprimir: { es: "Imprimir", sv: "Skriv ut", en: "Print" },
+  borrar: { es: "Empezar otra vez", sv: "Börja om", en: "Start again" },
+  vacia: { es: "Elige frases para escribir tu carta.", sv: "Välj fraser för att skriva ditt brev.", en: "Choose phrases to write your letter." },
+  firma: { es: "Firma", sv: "Underskrift", en: "Signature" },
+  nota: { es: "Tu carta no se guarda en ningún sitio. Si quieres, imprímela.", sv: "Ditt brev sparas inte någonstans. Skriv ut det om du vill.", en: "Your letter isn't saved anywhere. Print it if you like." },
+  sobre: { es: "Sobre los Reyes", sv: "Om de tre vise männen", en: "About the Three Kings" }
+};
+const EXPLICA = [
+  { es: "Los Reyes Magos son tres: Melchor, Gaspar y Baltasar.", sv: "De tre vise männen heter Melchior, Kaspar och Baltasar.", en: "There are three Kings: Melchior, Caspar and Balthazar." },
+  { es: "Vienen de Oriente en camello.", sv: "De kommer från Österlandet på kameler.", en: "They come from the East on camels." },
+  { es: "Antes de Navidad, los niños escriben una carta a los Reyes. Piden regalos.", sv: "Före jul skriver barnen ett brev till kungarna och önskar sig julklappar.", en: "Before Christmas, children write a letter to the Kings and ask for presents." },
+  { es: "El 5 de enero por la tarde, hay una cabalgata: los Reyes pasan por la calle y tiran caramelos.", sv: "På eftermiddagen den 5 januari är det ett tåg, ”cabalgata”: kungarna åker genom gatorna och kastar godis.", en: "On the afternoon of 5 January there is a parade, the “cabalgata”: the Kings ride through the streets and throw sweets." },
+  { es: "Por la noche, los Reyes dejan regalos en las casas. Los niños les dejan agua para los camellos.", sv: "På natten lämnar kungarna julklappar i husen. Barnen ställer fram vatten till kamelerna.", en: "At night, the Kings leave presents in people's homes. Children leave water out for the camels." },
+  { es: "El 6 de enero, por la mañana, ¡los niños abren los regalos! Y comen roscón de Reyes.", sv: "På morgonen den 6 januari öppnar barnen julklapparna! Och de äter ”roscón de Reyes”, en kaka.", en: "On the morning of 6 January, children open their presents! And they eat “roscón de Reyes”, a special cake." }
+];
+/* Pasos de la carta: frases cerradas en español con traducción */
+const PASOS = [
+  { id: "saludo", max: 1, t: { es: "1 · El saludo", sv: "1 · Hälsningen", en: "1 · The greeting" },
+    ops: [ { es: "Queridos Reyes Magos:", sv: "Kära vise män:", en: "Dear Three Kings," },
+           { es: "Hola, Melchor, Gaspar y Baltasar:", sv: "Hej Melchior, Kaspar och Baltasar!", en: "Hello, Melchior, Caspar and Balthazar," } ] },
+  { id: "bueno", max: 1, t: { es: "2 · ¿Cómo has sido este año?", sv: "2 · Hur har du varit i år?", en: "2 · How have you been this year?" },
+    ops: [ { es: "Este año he sido muy bueno/a.", sv: "I år har jag varit väldigt snäll.", en: "This year I have been very good." },
+           { es: "Este año he sido bastante bueno/a.", sv: "I år har jag varit ganska snäll.", en: "This year I have been quite good." },
+           { es: "Este año he sido un poco travieso/a.", sv: "I år har jag varit lite busig.", en: "This year I have been a bit naughty." } ] },
+  { id: "quiero", max: 3, t: { es: "3 · Quiero… (máximo 3)", sv: "3 · Jag vill ha… (högst 3)", en: "3 · I want… (up to 3)" },
+    ops: [ { es: "un libro", sv: "en bok", en: "a book" }, { es: "una pelota", sv: "en boll", en: "a ball" },
+           { es: "un videojuego", sv: "ett tv-spel", en: "a video game" }, { es: "una bicicleta", sv: "en cykel", en: "a bike" },
+           { es: "ropa nueva", sv: "nya kläder", en: "new clothes" }, { es: "unos auriculares", sv: "hörlurar", en: "headphones" },
+           { es: "un juego de mesa", sv: "ett brädspel", en: "a board game" }, { es: "un perro", sv: "en hund", en: "a dog" },
+           { es: "un gato", sv: "en katt", en: "a cat" }, { es: "mucho chocolate", sv: "massor av choklad", en: "lots of chocolate" },
+           { es: "entradas para un concierto", sv: "biljetter till en konsert", en: "concert tickets" }, { es: "un móvil nuevo", sv: "en ny mobil", en: "a new phone" } ] },
+  { id: "otros", max: 1, t: { es: "4 · Para los demás", sv: "4 · För andra", en: "4 · For others" },
+    ops: [ { es: "Para mi familia, quiero mucha salud.", sv: "Till min familj önskar jag god hälsa.", en: "For my family, I want good health." },
+           { es: "Para mis amigos, quiero mucha alegría.", sv: "Till mina vänner önskar jag mycket glädje.", en: "For my friends, I want lots of joy." },
+           { es: "Para el mundo, quiero paz.", sv: "Till världen önskar jag fred.", en: "For the world, I want peace." } ] },
+  { id: "dejo", max: 1, t: { es: "5 · Un regalo para los Reyes", sv: "5 · Något till kungarna", en: "5 · Something for the Kings" },
+    nota: { es: "«Os» = a vosotros (a los tres Reyes).", sv: "”Os” = till er (de tre kungarna).", en: "“Os” = to you all (the three Kings)." },
+    ops: [ { es: "Os dejo agua para los camellos.", sv: "Jag ställer fram vatten till kamelerna.", en: "I'm leaving water for the camels." },
+           { es: "Os dejo turrón y leche.", sv: "Jag ställer fram turrón och mjölk.", en: "I'm leaving turrón and milk for you." } ] },
+  { id: "adios", max: 1, t: { es: "6 · La despedida", sv: "6 · Avslutningen", en: "6 · The ending" },
+    ops: [ { es: "Muchas gracias. Un abrazo.", sv: "Tack så mycket. Kram.", en: "Thank you very much. Hugs." },
+           { es: "¡Gracias y feliz Día de Reyes!", sv: "Tack och glad trettondag!", en: "Thank you and happy Three Kings' Day!" } ] }
+];
+const elegidas = {};   // id → array de índices
+let pantalla = "intro";
+
+function intro(){
+  pantalla = "intro";
+  app.innerHTML = `
+    <div class="nv-head"><h1 class="fr-rotulo">${NAV.t(T.titulo)}</h1></div>
+    <div class="ct-intro">${NAV.img(J.reyes, "Reyes Magos", "pic")}
+      <div class="nv-explica">${EXPLICA.map(p => `<p><span class="es">${p.es}</span><span class="nv-tr">${NAV.tr(p)}</span></p>`).join("")}</div>
+    </div>
+    <div class="nv-actions"><button type="button" class="fr-btn fr-btn--main" id="ir">${NAV.t(T.escribir)}</button></div>`;
+  document.getElementById("ir").onclick = editor;
+}
+
+function lista(arr){ return arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " y " + arr[arr.length - 1]; }
+
+function textoCarta(){
+  const g = id => (elegidas[id] || []).map(i => PASOS.find(p => p.id === id).ops[i].es);
+  const lineas = [];
+  if (g("saludo").length) lineas.push(`<p class="saludo">${g("saludo")[0]}</p>`);
+  if (g("bueno").length) lineas.push(`<p>${g("bueno")[0]}</p>`);
+  if (g("quiero").length) lineas.push(`<p>Quiero ${lista(g("quiero"))}.</p>`);
+  if (g("otros").length) lineas.push(`<p>${g("otros")[0]}</p>`);
+  if (g("dejo").length) lineas.push(`<p>${g("dejo")[0]}</p>`);
+  if (g("adios").length) lineas.push(`<p>${g("adios")[0]}</p>`);
+  return lineas.length ? lineas.join("") + `<div class="firma">${NAV.t(T.firma)}</div>` : `<p class="vacia">${NAV.t(T.vacia)}</p>`;
+}
+
+function editor(){
+  pantalla = "editor";
+  app.innerHTML = `
+    <div class="nv-head"><h1 class="fr-rotulo">${NAV.t(T.tituloCarta)}</h1></div>
+    <div class="ct-grid">
+      <div class="ct-izq">${PASOS.map(p => `
+        <div class="ct-paso" data-p="${p.id}">
+          <h2>${NAV.t(p.t)}</h2>
+          <div class="ct-ops">${p.ops.map((o, i) => `
+            <button type="button" class="ct-op" data-i="${i}" aria-pressed="${(elegidas[p.id] || []).includes(i)}"><span lang="es">${o.es}</span>${NAV.tr(o) ? `<small>${NAV.tr(o)}</small>` : ""}</button>`).join("")}
+          </div>
+          ${p.nota ? `<p class="ct-nota">${NAV.t(p.nota)}</p>` : ""}
+        </div>`).join("")}
+        <button type="button" class="fr-btn fr-btn--back" id="sobre">${NAV.t(T.sobre)}</button>
+      </div>
+      <div>
+        <div class="fr-panel ct-carta ${J.papel ? "papel" : ""}" id="carta" lang="es" ${J.papel ? `style="background-image:url('${J.papel}')"` : ""}>${textoCarta()}</div>
+        <p class="ct-nota">${NAV.t(T.nota)}</p>
+        <div class="nv-actions">
+          <button type="button" class="fr-btn" id="borrar">${NAV.t(T.borrar)}</button>
+          <button type="button" class="fr-btn fr-btn--main" id="imprimir">${NAV.t(T.imprimir)}</button>
+        </div>
+      </div>
+    </div>`;
+  app.querySelectorAll(".ct-paso").forEach(div => {
+    const p = PASOS.find(x => x.id === div.dataset.p);
+    const sync = () => {
+      const sel = elegidas[p.id] || [];
+      div.querySelectorAll(".ct-op").forEach(b => {
+        const on = sel.includes(+b.dataset.i);
+        b.setAttribute("aria-pressed", on);
+        b.disabled = p.max > 1 && !on && sel.length >= p.max;
+      });
+      document.getElementById("carta").innerHTML = textoCarta();
+    };
+    div.querySelectorAll(".ct-op").forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, sel = elegidas[p.id] || [];
+      if (p.max === 1) elegidas[p.id] = sel[0] === i ? [] : [i];
+      else elegidas[p.id] = sel.includes(i) ? sel.filter(x => x !== i) : sel.concat(i);
+      sync();
+    });
+    sync();
+  });
+  document.getElementById("borrar").onclick = () => { for (const k in elegidas) delete elegidas[k]; editor(); };
+  document.getElementById("imprimir").onclick = () => window.print();
+  document.getElementById("sobre").onclick = intro;
+}
+
+intro();
+NAV.onLang(() => pantalla === "intro" ? intro() : editor());
+</script>
+</body>
+</html>

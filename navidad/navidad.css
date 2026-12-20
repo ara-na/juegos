@@ -1,0 +1,21 @@
+/* JUEGOS NAVIDEÑOS · estilos comunes (solo valores de engine/tokens.css) */
+body.nv{background:var(--paper) url(../img/fresca/navidad/fondo_escritorio.webp) center top/cover fixed}
+@media (max-width:559px){body.nv{background-image:url(../img/fresca/navidad/fondo_movil.webp)}}
+.nv-top{max-width:var(--w-content);margin:0 auto;padding:var(--sp-4) var(--sp-4) 0;display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3)}
+.nv-lang{display:inline-flex;gap:var(--sp-1);padding:var(--sp-1);border:var(--bd-s);border-radius:var(--r-pill);background:var(--white)}
+.nv-lang button{min-width:var(--tap);min-height:36px;border:0;border-radius:var(--r-pill);background:none;font:900 var(--fs-small)/1 var(--font-body);color:var(--ink);cursor:pointer}
+.nv-lang button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.nv-wrap{max-width:var(--w-content);margin:0 auto;padding:var(--sp-5) var(--sp-4) var(--sp-7)}
+.nv-head{text-align:center;margin-bottom:var(--sp-5)}
+.nv-head .fr-rotulo{font-size:clamp(34px,6vw,var(--fs-rotulo))}
+.nv-sub{margin:var(--sp-2) 0 0;font-weight:800}
+.nv-tr{display:block;color:var(--soft);font-size:var(--fs-small);font-weight:700;margin-top:2px}
+.nv-panel{max-width:760px;margin:0 auto}
+.nv-center{text-align:center}
+.nv-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-5)}
+.nv-hueco{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border:3px dashed var(--ink);border-radius:var(--r-card);background:var(--white);color:var(--soft);text-align:center;font:800 var(--fs-small)/1.2 var(--font-body);padding:var(--sp-2)}
+.fr-btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.nv-explica p{margin:0 0 var(--sp-3);font-size:calc(var(--fs-text) + 1px);line-height:1.45}
+.nv-explica p:last-child{margin-bottom:0}
+.nv-explica .es{font-weight:800}
+@media (prefers-reduced-motion:reduce){.nv *{animation:none!important;transition:none!important}}
