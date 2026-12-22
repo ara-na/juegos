@@ -115,7 +115,7 @@ const R = {
        ["¿Qué va a hacer este verano?",[["estudiar inglés","📚"],["trabajar","💼"],["dormir","😴"]],0,2]]}],
 "es-peru":[
   {t:"Mi viaje a Perú", pic:"🦙", text:["Este verano he estado en Perú con mi familia.","He visto llamas y cóndores en las montañas.","También he comido mucho maíz y pescado."],
-   tr:M("This summer I have been to Peru with my family. I have seen llamas and condors in the mountains. I have also eaten a lot of corn and fish.","I somras har jag varit i Peru med min familj. Jag har sett lamor och kondorer i bergen. Jag har också ätit mycket majs och fisk."),
+   tr:M("This summer I have been to Peru with my family. I have seen llamas and condors in the mountains. I have also eaten a lot of corn and fish.","I somras var jag i Peru med min familj. Jag har sett lamor och kondorer i bergen. Jag har också ätit mycket majs och fisk."),
    qs:[["¿Dónde ha estado?",[["en Perú","🇵🇪"],["en México","🇲🇽"],["en Chile","🇨🇱"]],0,0],
        ["¿Qué animales ha visto?",[["llamas y cóndores","🦙🦅"],["perros y gatos","🐶🐱"],["delfines","🐬"]],0,1],
        ["¿Qué ha comido?",[["maíz y pescado","🌽🐟"],["pizza","🍕"],["helado","🍦"]],0,2]]},

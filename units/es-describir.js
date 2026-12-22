@@ -21,7 +21,7 @@ UNIT("es-describir", {
   ],
   gaps:[
     ["Pablo ___ alto.",["es","tiene","lleva"],"es","🧍",M("Pablo is tall.","Pablo är lång.")],
-    ["Lucía ___ el pelo corto.",["es","tiene","lleva"],"tiene","👩",M("Lucía has short hair.","Lucía har kort hår.")],
+    ["Lucía ___ el pelo corto.",["es","tiene"],"tiene","👩",M("Lucía has short hair.","Lucía har kort hår.")],
     ["Marta ___ gafas.",["es","tiene","lleva"],"lleva","👓",M("Marta wears glasses.","Marta har glasögon.")],
     ["El ladrón ___ barba.",["es","tiene"],"tiene","🧔",M("The thief has a beard.","Tjuven har skägg.")],
     ["Ella es ___.",["rubio","rubia"],"rubia","👱‍♀️",M("She is blond.","Hon är blond.")],

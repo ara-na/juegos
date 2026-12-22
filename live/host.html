@@ -29,7 +29,9 @@ import { login, R, set, get, update, remove, onValue, onDisconnect, serverTimest
 const app = document.getElementById("app"), IMG = "../img/";
 const rnd = a => a[Math.floor(Math.random()*a.length)];
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
-const JOIN = "ara-na.github.io/juegos/live";
+// the web this page is on (class site or public site), so students always join on the same one
+const SITE = (location.host + location.pathname).replace(/\/live\/.*$/, "");
+const JOIN = SITE + "/live";
 const TX = {
  sv:{ title:"Live-quiz", cls:"1. Välj klass", unit:"2. Välj tema", count:"3. Antal frågor", secs:"4. Sekunder per fråga", opts:"5. Svarsalternativ", easy:"lätt", create:"Skapa spel",
       join:"Gå till", code:"och skriv koden i rutan ¡En directo!", players:"spelare", start:"Starta! ▶", waiting:"Väntar på spelare…", answered:"har svarat",
@@ -114,7 +116,7 @@ function lobby(){
   const t=T(), list=Object.entries(players);
   let qr=""; try{ const q=qrcode(0,"M"); q.addData("https://"+JOIN+"/?c="+code); q.make(); qr=q.createSvgTag({cellSize:6,margin:2}); }catch(e){}
   app.innerHTML = `<div class="lobby">
-    <div class="joinbox panel"><div class="sub">${t.join}</div><div class="url">ara-na.github.io/juegos</div><div class="sub">${t.code}</div><div class="code">${code.slice(0,2)} ${code.slice(2)}</div></div>
+    <div class="joinbox panel"><div class="sub">${t.join}</div><div class="url">${esc(SITE)}</div><div class="sub">${t.code}</div><div class="code">${code.slice(0,2)} ${code.slice(2)}</div></div>
     <div class="qr panel">${qr}</div></div>
     <div class="panel"><p class="label">${list.length} ${t.players} <span class="sub">${list.length?t.kick:t.waiting}</span></p>
      <div class="plist">${list.map(([id,p])=>`<button class="pl" data-id="${id}"><img src="${IMG}pj/${p.av}_icon.webp" alt=""><span>${esc(p.name)}</span></button>`).join("")}</div></div>

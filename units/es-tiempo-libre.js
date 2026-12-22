@@ -15,7 +15,7 @@ UNIT("es-tiempo-libre", {
       ["entreno hockey","🏒"],["entreno karate","🥋"],["entreno tenis","🎾"],["entreno balonmano","🤾"],["entreno atletismo","🏃"]]},
     toco:{icon:"🎸", name:{en:"Toco… (instruments)", sv:"Toco… (instrument)"}, items:[
       ["toco la guitarra","🎸"],["toco la batería","🥁"],["toco el piano","🎹"],["toco el violín","🎻"],
-      ["toco el trombón","🎺"],["toco la trompeta","🎺"],["toco la flauta",M("I play the flute","jag spelar flöjt")],["toco el saxofón","🎷"]]}
+      ["toco el trombón",M("I play the trombone","jag spelar trombon")],["toco la trompeta","🎺"],["toco la flauta",M("I play the flute","jag spelar flöjt")],["toco el saxofón","🎷"]]}
   },
   sentences:[
     ["En mi tiempo libre leo libros .","📖"],["En mi tiempo libre me gusta jugar videojuegos .","🎮"],
