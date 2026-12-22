@@ -47,7 +47,7 @@ const JUEGOS = [
     d: { es: "Busca la pareja: dibujo y palabra.", sv: "Hitta paren: bild och ord.", en: "Find the pairs: picture and word." } }
 ];
 function paint(){
-  document.getElementById("tit").textContent = NAV.t({ es: "Juegos navideños", sv: "Juljuegos", en: "Christmas games" });
+  document.getElementById("tit").textContent = NAV.t({ es: "Juegos navideños", sv: "Julspel", en: "Christmas games" });
   document.getElementById("sub").textContent = NAV.t({ es: "Hasta el 15 de enero", sv: "Till och med den 15 januari", en: "Until 15 January" });
   document.title = document.getElementById("tit").textContent + " · ¡A jugar!";
   document.getElementById("menu").innerHTML = JUEGOS.map(j => `

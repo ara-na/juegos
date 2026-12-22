@@ -38,7 +38,7 @@
 
   /* Cabecera: volver al árbol + selector ES/SV/EN */
   const VOLVER = { es: "Volver al árbol", sv: "Tillbaka till granen", en: "Back to the tree" };
-  const MENU = { es: "Juegos navideños", sv: "Juljuegos", en: "Christmas games" };
+  const MENU = { es: "Juegos navideños", sv: "Julspel", en: "Christmas games" };
   N.header = (enMenu) => {
     const h = document.createElement("header");
     h.className = "nv-top";

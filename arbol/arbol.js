@@ -32,7 +32,7 @@ const T = {
         privado: "Sin nombres: solo se guardan la frase y el envoltorio.", regalo: "Regalo", envoltorio: "Envoltorio",
         idioma: "Idioma", enviando: "Un momento…" },
   sv: {
-        juegos: "Juljuegos",
+        juegos: "Julspel",
         reto: n => n >= 100 ? "Utmaningen klar! Nu ligger 100 julklappar under granen." : `Klassens utmaning: om vi når 100 julklappar firar Fresca vid granen! ${100 - n} kvar.`,
         fiesta: "Vi klarade det! 100 julklappar! Tack allihop!",
         regalos: n => n === 1 ? "1 julklapp under granen" : `${n} julklappar under granen`,
