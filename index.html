@@ -75,42 +75,42 @@
 </head>
 <body class="fr">
 <main class="fr-wrap">
+  <div class="fr-top fr-top--home" id="langbar"></div>
   <div class="fr-home-hero">
     <img class="logo" src="img/fresca/marca/logo_ajugar.webp" alt="¡A jugar!">
     <img class="guide" src="img/fresca/personajes/fresca_saluda.webp" alt="Fresca">
   </div>
-  <h1 class="fr-home-h1">Juegos y retos para practicar idiomas, en clase y en casa</h1>
-  <p class="fr-muted fr-home-sub">Spel och utmaningar för att öva språk · Games and challenges to practise languages</p>
+  <h1 class="fr-home-h1" data-t="h1">Juegos y retos para practicar idiomas, en clase y en casa</h1>
 
-  <h2 class="fr-school">Elige tu grupo<small>Välj din grupp · Choose your group</small></h2>
+  <h2 class="fr-school" data-t="grupo">Elige tu grupo</h2>
   <div class="fr-grid doors">
-    <a class="fr-card fr-door" href="ak6/"><span class="fr-card__ico"><img src="img/pj/banana_icon.webp" alt=""></span><span class="fr-card__title">Åk 6</span><span class="fr-card__sub">Spanska · Español</span></a>
-    <a class="fr-card fr-door" href="ak7/"><span class="fr-card__ico"><img src="img/pj/arandano_icon.webp" alt=""></span><span class="fr-card__title">Åk 7</span><span class="fr-card__sub">Spanska · Español</span></a>
-    <a class="fr-card fr-door" href="ak8/"><span class="fr-card__ico"><img src="img/pj/durian_icon.webp" alt=""></span><span class="fr-card__title">Åk 8</span><span class="fr-card__sub">Spanska · Español</span></a>
-    <a class="fr-card fr-door" href="ak9/"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">Åk 9</span><span class="fr-card__sub">Spanska · Español</span></a>
-    <a class="fr-card fr-door" href="myp12/"><span class="fr-card__ico"><img src="img/pj/manzana_icon.webp" alt=""></span><span class="fr-card__title">MYP 1-2</span><span class="fr-card__sub">Spanish · Español</span></a>
-    <a class="fr-card fr-door" href="myp34/"><span class="fr-card__ico"><img src="img/pj/pina_icon.webp" alt=""></span><span class="fr-card__title">MYP 3-4</span><span class="fr-card__sub">Spanish · Español</span></a>
-    <a class="fr-card fr-door" href="english-basics/"><span class="fr-card__ico"><img src="img/pj/pera_icon.webp" alt=""></span><span class="fr-card__title">English basics</span><span class="fr-card__sub">English · Engelska</span></a>
+    <a class="fr-card fr-door" href="ak6/"><span class="fr-card__ico"><img src="img/pj/banana_icon.webp" alt=""></span><span class="fr-card__title">Åk 6</span><span class="fr-card__sub" data-t="esp">Español</span></a>
+    <a class="fr-card fr-door" href="ak7/"><span class="fr-card__ico"><img src="img/pj/arandano_icon.webp" alt=""></span><span class="fr-card__title">Åk 7</span><span class="fr-card__sub" data-t="esp">Español</span></a>
+    <a class="fr-card fr-door" href="ak8/"><span class="fr-card__ico"><img src="img/pj/durian_icon.webp" alt=""></span><span class="fr-card__title">Åk 8</span><span class="fr-card__sub" data-t="esp">Español</span></a>
+    <a class="fr-card fr-door" href="ak9/"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">Åk 9</span><span class="fr-card__sub" data-t="esp">Español</span></a>
+    <a class="fr-card fr-door" href="myp12/"><span class="fr-card__ico"><img src="img/pj/manzana_icon.webp" alt=""></span><span class="fr-card__title">MYP 1-2</span><span class="fr-card__sub" data-t="esp">Español</span></a>
+    <a class="fr-card fr-door" href="myp34/"><span class="fr-card__ico"><img src="img/pj/pina_icon.webp" alt=""></span><span class="fr-card__title">MYP 3-4</span><span class="fr-card__sub" data-t="esp">Español</span></a>
+    <a class="fr-card fr-door" href="english-basics/"><span class="fr-card__ico"><img src="img/pj/pera_icon.webp" alt=""></span><span class="fr-card__title">English basics</span><span class="fr-card__sub" data-t="ing">Inglés</span></a>
   </div>
 
   <form class="fr-panel fr-livejoin" action="live/" method="get">
     <img src="img/pj/coco_icon.webp" alt="">
     <div class="fr-livejoin__txt">
       <h2>¡En directo!</h2>
-      <p>¿Tienes un código? Escríbelo aquí · Har du en kod? Skriv den här · Got a code? Type it here</p>
+      <p data-t="cod">¿Tienes un código? Escríbelo aquí</p>
     </div>
     <div class="fr-livejoin__go">
-      <input name="c" inputmode="numeric" pattern="[0-9 ]*" maxlength="6" autocomplete="off" placeholder="• • • • •" aria-label="Código · Kod · Code" required>
-      <button class="fr-btn fr-btn--main" type="submit">¡Entrar!</button>
+      <input name="c" inputmode="numeric" pattern="[0-9 ]*" maxlength="6" autocomplete="off" placeholder="• • • • •" aria-label="Código" data-ta="codl" required>
+      <button class="fr-btn fr-btn--main" type="submit" data-t="entrar">¡Entrar!</button>
     </div>
   </form>
 
-  <h2 class="fr-school">Secciones<small>Avdelningar · Sections</small></h2>
+  <h2 class="fr-school" data-t="secc">Secciones</h2>
   <div class="fr-grid">
     <div class="fr-card fr-sec">
       <span class="fr-card__ico"><img src="img/fresca/secciones/arcade.webp" alt=""></span>
       <span class="fr-card__title">Arcade</span>
-      <span class="fr-card__sub">Juegos rápidos con tu vocabulario · Snabba spel med ordförrådet · Quick games with your vocabulary</span>
+      <span class="fr-card__sub" data-t="arc">Juegos rápidos con tu vocabulario</span>
       <nav class="fr-chips" aria-label="Arcade">
         <a class="fr-chip" href="ak6/#arcade">Åk 6</a><a class="fr-chip" href="ak7/#arcade">Åk 7</a><a class="fr-chip" href="ak8/#arcade">Åk 8</a><a class="fr-chip" href="ak9/#arcade">Åk 9</a><a class="fr-chip" href="myp12/#arcade">MYP 1-2</a><a class="fr-chip" href="myp34/#arcade">MYP 3-4</a>
       </nav>
@@ -118,7 +118,7 @@
     <div class="fr-card fr-sec">
       <span class="fr-card__ico"><img src="img/fresca/secciones/mira.webp" alt=""></span>
       <span class="fr-card__title">Mira y piensa</span>
-      <span class="fr-card__sub">Vídeos cortos con preguntas · Korta filmer med frågor · Short videos with questions</span>
+      <span class="fr-card__sub" data-t="mira">Vídeos cortos con preguntas</span>
       <nav class="fr-chips" aria-label="Mira y piensa">
         <a class="fr-chip" href="watch/?lang=es&amp;ui=sv&amp;edad=jr">Åk 6–7</a><a class="fr-chip" href="watch/?lang=es&amp;ui=sv&amp;edad=sr">Åk 8–9</a><a class="fr-chip" href="watch/?lang=es&amp;ui=en&amp;edad=jr">MYP 1-2</a><a class="fr-chip" href="watch/?lang=es&amp;ui=en&amp;edad=sr">MYP 3-4</a>
       </nav>
@@ -126,24 +126,53 @@
     <div class="fr-card fr-sec">
       <span class="fr-card__ico"><img src="img/fresca/secciones/escape.webp" alt=""></span>
       <span class="fr-card__title">¡Escapa de los verbos!</span>
-      <span class="fr-card__sub">Escape room · Lös uppdragen och öppna dörren · Solve the missions and open the door</span>
+      <span class="fr-card__sub" data-t="esc">Escape room: resuelve las misiones y abre la puerta</span>
       <nav class="fr-chips" aria-label="Escape room">
-        <a class="fr-chip" href="verbos/?lang=sv">Åk 7–9 · på svenska</a><a class="fr-chip" href="verbos/?lang=en">MYP 1-4 · in English</a>
+        <a class="fr-chip" href="verbos/?lang=sv">Åk 7–9</a><a class="fr-chip" href="verbos/?lang=en">MYP 1-4</a>
       </nav>
     </div>
   </div>
 
-  <h2 class="fr-school">Para el profe<small>För läraren · For the teacher</small></h2>
+  <h2 class="fr-school" data-t="profe">Para el profe</h2>
   <div class="fr-grid">
-    <a class="fr-card fr-door" href="reto/"><span class="fr-card__ico"><img src="img/fresca/secciones/reto.webp" alt=""></span><span class="fr-card__title">¡Reto de clase!</span><span class="fr-card__sub">En el proyector: la clase contra Fresca · Projektor · Projector</span></a>
-    <a class="fr-card fr-door" href="live/host.html"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">¡En directo!</span><span class="fr-card__sub">Crea una partida: cada alumno juega en su equipo · Skapa ett spel · Create a game</span></a>
+    <a class="fr-card fr-door" href="reto/"><span class="fr-card__ico"><img src="img/fresca/secciones/reto.webp" alt=""></span><span class="fr-card__title">¡Reto de clase!</span><span class="fr-card__sub" data-t="reto">En el proyector: la clase contra Fresca</span></a>
+    <a class="fr-card fr-door" href="live/host.html"><span class="fr-card__ico"><img src="img/pj/coco_icon.webp" alt=""></span><span class="fr-card__title">¡En directo!</span><span class="fr-card__sub" data-t="live">Crea una partida: cada alumno juega en su ordenador</span></a>
   </div>
 
   <nav class="fr-meta" aria-label="Sobre ¡A jugar!">
-    <a class="fr-meta__link" href="sobre/"><img class="fr-meta__ara" src="img/autora/ara.webp" alt="" width="44" height="44">Quién soy · Om mig · About me</a>
-    <a class="fr-meta__link" href="https://ko-fi.com/araurdan" target="_blank" rel="noopener"><img class="fr-meta__kofi" src="img/fresca/ui/kofi.webp" alt="Ko-fi" width="34" height="27">Invítame a un café · Bjud på kaffe</a>
+    <a class="fr-meta__link" href="sobre/"><img class="fr-meta__ara" src="img/autora/ara.webp" alt="" width="44" height="44"><span data-t="quien">Quién soy</span></a>
+    <a class="fr-meta__link" href="https://ko-fi.com/araurdan" target="_blank" rel="noopener"><img class="fr-meta__kofi" src="img/fresca/ui/kofi.webp" alt="Ko-fi" width="34" height="27"><span data-t="cafe">Invítame a un café</span></a>
   </nav>
-  <p class="fr-muted" style="margin-top:var(--sp-4);text-align:center"><b>Fresca</b>, nuestra mascota, es un diseño original de <b>Elliot</b>. ¡Gracias, Elliot! Sus amigos frutales nacieron a partir de ella.<br> No accounts, no personal data · Inga konton, inga personuppgifter.</p>
+  <p class="fr-muted" style="margin-top:var(--sp-4);text-align:center"><span data-t="cred"><b>Fresca</b>, nuestra mascota, es un diseño original de <b>Elliot</b>. ¡Gracias, Elliot! Sus amigos frutales nacieron a partir de ella.</span><br><span data-t="priv">Sin cuentas ni datos personales.</span></p>
 </main>
+<script src="engine/lang.js"></script>
+<script>
+/* Textos de la portada en los tres idiomas. Los nombres de las secciones se quedan en español. */
+(function(){
+  const T = {
+    es:{ h1:"Juegos y retos para practicar idiomas, en clase y en casa", grupo:"Elige tu grupo", secc:"Secciones", profe:"Para el profe", esp:"Español", ing:"Inglés",
+         cod:"¿Tienes un código? Escríbelo aquí", codl:"Código", entrar:"¡Entrar!", arc:"Juegos rápidos con tu vocabulario", mira:"Vídeos cortos con preguntas", esc:"Escape room: resuelve las misiones y abre la puerta",
+         reto:"En el proyector: la clase contra Fresca", live:"Crea una partida: cada alumno juega en su ordenador", quien:"Quién soy", cafe:"Invítame a un café",
+         cred:"<b>Fresca</b>, nuestra mascota, es un diseño original de <b>Elliot</b>. ¡Gracias, Elliot! Sus amigos frutales nacieron a partir de ella.", priv:"Sin cuentas ni datos personales." },
+    sv:{ h1:"Spel och utmaningar för att öva språk, i skolan och hemma", grupo:"Välj din grupp", secc:"Avdelningar", profe:"För läraren", esp:"Spanska", ing:"Engelska",
+         cod:"Har du en kod? Skriv den här", codl:"Kod", entrar:"Gå in!", arc:"Snabba spel med ordförrådet", mira:"Korta filmer med frågor", esc:"Escape room: lös uppdragen och öppna dörren",
+         reto:"På projektorn: klassen mot Fresca", live:"Skapa ett spel: alla elever spelar på sin egen dator", quien:"Om mig", cafe:"Bjud på kaffe",
+         cred:"<b>Fresca</b>, vår maskot, är en originaldesign av <b>Elliot</b>. Tack, Elliot! Hennes fruktkompisar skapades utifrån henne.", priv:"Inga konton, inga personuppgifter." },
+    en:{ h1:"Games and challenges to practise languages, at school and at home", grupo:"Choose your group", secc:"Sections", profe:"For the teacher", esp:"Spanish", ing:"English",
+         cod:"Got a code? Type it here", codl:"Code", entrar:"Go!", arc:"Quick games with your vocabulary", mira:"Short videos with questions", esc:"Escape room: solve the missions and open the door",
+         reto:"On the projector: the class against Fresca", live:"Create a game: every student plays on their own computer", quien:"About me", cafe:"Buy me a coffee",
+         cred:"<b>Fresca</b>, our mascot, is an original design by <b>Elliot</b>. Thank you, Elliot! Her fruity friends grew out of it.", priv:"No accounts, no personal data." }
+  };
+  const bar = document.getElementById("langbar");
+  function paint(l){
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[l][e.dataset.t]);
+    document.querySelectorAll("[data-ta]").forEach(e => e.setAttribute("aria-label", T[l][e.dataset.ta]));
+    bar.innerHTML = AJLang.html(l); AJLang.wire(bar, () => {});
+  }
+  document.addEventListener("aj-lang", e => paint(e.detail));   // también si se cambia desde el árbol
+  paint(AJLang.get());
+})();
+</script>
 </body>
 </html>

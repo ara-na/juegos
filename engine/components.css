@@ -256,3 +256,20 @@ body.amb-noche{min-height:100vh}
 .fr-class-stk figure{margin:0;text-align:center}
 .fr-class-stk img{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain}
 .fr-class-stk figcaption{font-weight:900;margin-top:4px}
+
+/* --- selector de idioma ES / SV / EN (engine/lang.js); mismo diseño que el del árbol --- */
+.fr-lang{display:inline-flex;gap:var(--sp-1);padding:var(--sp-1);border:var(--bd-s);border-radius:var(--r-pill);background:var(--white)}
+.fr-lang button{min-width:var(--tap);min-height:36px;border:0;border-radius:var(--r-pill);background:none;font:900 var(--fs-small)/1 var(--font-body);color:var(--ink);cursor:pointer}
+.fr-lang button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.fr-lang button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.fr-top .fr-lang{margin-left:auto}
+.fr-langrow{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin-bottom:var(--sp-3)}
+.fr-top--home{justify-content:flex-end;margin-bottom:var(--sp-3)}
+@media (max-width:559px){
+  .fr-top{gap:6px;flex-wrap:wrap}
+  .fr-top .fr-btn--back{white-space:nowrap;padding-inline:10px}
+  .fr-top .fr-lang{gap:0}
+  .fr-top .fr-lang button{min-width:32px}
+  .fr-top:has(.fr-lang) .fr-stars{padding:4px 10px 4px 6px;font-size:18px;gap:4px}
+  .fr-top:has(.fr-lang) .fr-stars img{width:24px;height:24px}
+}

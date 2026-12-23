@@ -50,13 +50,30 @@
 </head>
 <body class="fr">
 <div class="wrap fr-wrap" id="app"></div>
+<script src="../engine/lang.js"></script>
 <script>
 (function(){
 /* ---------------- language ---------------- */
 const qs = new URLSearchParams(location.search);
-let L = qs.get("lang");
-if(L!=="en" && L!=="sv") L = "sv";   // always Swedish unless the link says lang=en
+/* L: idioma de la interfaz (selector o enlace) · ML: idioma de las traducciones (sv/en). Sin elección: sueco, salvo lang=en en el enlace */
+const LINK = ["es","sv","en"].includes(qs.get("lang")) ? qs.get("lang") : "sv";
+const L = AJLang.get(LINK), ML = AJLang.meaning(L, LINK);
+document.documentElement.lang = L;
 const T = {
+ es:{ sub:"Escape room digital · verbos en español", story:"¡Socorro! ¡Estoy dentro del colegio y no puedo salir! Cada clase tiene un candado. Resuelve los 5 retos, escribe los números y abre la puerta.",
+   choose:"Elige una sala", best:"mejor tiempo", roomIntro:"Resuelve los 5 retos. Cada reto te da un número para el candado. ¡Escribe los números!",
+   lock:"El candado", open:"Abrir la puerta", wrongCode:"¡Ese no es el código!", rooms:"Salas", room:"Sala",
+   found:"¡Tienes un número! Escríbelo:", win:"¡Has escapado en", next:"Otra sala", again:"Otra vez", check:"Comprobar", almost:"¡Casi! Atención al acento:",
+   answerIs:"La respuesta es:", typeIt:"Ahora escríbela tú", tryAgain:"¡Otra vez!", position:"N.º", allGames:"¡A jugar!",
+   names:{tabla:"La tabla",quien:"¿Quién es?",intruso:"El intruso",escribe:"Escribe",escribe2:"Escribe",traduce:"Traduce",serestar:"¿Ser, estar, tener o ir?",ordena:"Ordena",participio:"El participio",gerundio:"El gerundio",tiempo:"¿Qué tiempo es?",quienMix:"¿Quién es?",marcador:"La palabra de tiempo",escribeMix:"Escribe",traduceMix:"Traduce"},
+   how:{tabla:"Haz clic en la forma correcta para cada persona, de arriba abajo.",quien:"¿Quién lo hace? Elige la persona correcta.",intruso:"Una forma está mal. ¡Búscala!",
+        escribe:"Escribe la forma correcta del verbo. Usa los botones para á é í ó ú ñ.",escribe2:"Escribe la forma correcta del verbo. Usa los botones para á é í ó ú ñ.",traduce:"Elige la forma en español:",
+        serestar:"Elige el verbo correcto.",ordena:"Haz clic en las palabras en el orden correcto.",participio:"Elige el participio correcto.",gerundio:"Elige el gerundio correcto.",
+        tiempo:"¿Qué tiempo verbal es?",quienMix:"¡Todos los tiempos mezclados! ¿Quién lo hace?",marcador:"Mira la palabra de tiempo y elige la forma correcta.",
+        escribeMix:"Mira la palabra de tiempo y escribe la forma correcta. Usa los botones para á é í ó ú ñ.",traduceMix:"¡Atención! Cada opción es un tiempo diferente."},
+   tenses:{presente:"Presente",futuro:"Futuro (ir a)",perfecto:"Perfecto (haber)",gerundio:"Ahora mismo (estar + -ndo)"},
+   secretLocked:"¡Escapa de las otras 5 salas para abrir esta!",
+   secretStory:"¡Has encontrado el aula secreta! Aquí están todos los tiempos mezclados. Solo salen los expertos en verbos…" },
  en:{ sub:"Digital escape room · Spanish verbs", story:"¡Socorro! I'm locked in the school! Every classroom has a padlock. Solve the 5 challenges, write down the numbers and open the door.",
    choose:"Choose a room", best:"best", roomIntro:"Solve the 5 challenges. Each one gives you a number for the padlock. Write the numbers down!",
    lock:"The padlock", open:"Open the door", wrongCode:"¡Ese no es el código! That's not the code.", rooms:"Rooms", room:"Room",
@@ -150,27 +167,27 @@ const SE = [ // ser / estar / tener / ir in context
 /* ---------------- rooms ---------------- */
 const ROOMS = [
  {id:"presente", icon:"🔧", col:"var(--lime)", title:"El presente", lvl:"Åk 7 · MYP 1-2",
-  sub:{en:"Regular verbs -ar / -er / -ir", sv:"Regelbundna verb -ar / -er / -ir"},
+  sub:{es:"Verbos regulares -ar / -er / -ir", en:"Regular verbs -ar / -er / -ir", sv:"Regelbundna verb -ar / -er / -ir"},
   verbs:REG, form:(v,p)=>stem(v)+END[V[v].c][p], split:(v,p)=>[stem(v),END[V[v].c][p],""], marker:"",
   puzzles:["tabla","quien","intruso","escribe","traduce"]},
  {id:"irregulares", icon:"⭐", col:"var(--pink)", title:"Ser, estar, tener, ir", lvl:"Åk 7 · MYP 1-2",
-  sub:{en:"The four key irregular verbs", sv:"De fyra viktigaste oregelbundna verben"},
+  sub:{es:"Los cuatro verbos irregulares más importantes", en:"The four key irregular verbs", sv:"De fyra viktigaste oregelbundna verben"},
   verbs:["ser","estar","tener","ir"], form:(v,p)=>IRR[v][p], split:(v,p)=>["",IRR[v][p],""], marker:"",
   puzzles:["tabla","quien","serestar","escribe2","traduce"]},
  {id:"futuro", icon:"🚀", col:"var(--cyan)", title:"El futuro: ir a + infinitivo", lvl:"Åk 7 (VT) · MYP 1-2",
-  sub:{en:"voy a comer, vas a jugar…", sv:"voy a comer, vas a jugar…"},
+  sub:{es:"voy a comer, vas a jugar…", en:"voy a comer, vas a jugar…", sv:"voy a comer, vas a jugar…"},
   verbs:ALL, form:(v,p)=>IRR.ir[p]+" a "+v, split:(v,p)=>["",IRR.ir[p]," a "+v], marker:"Mañana",
   puzzles:["tabla","quien","ordena","escribe","traduce"]},
  {id:"perfecto", icon:"✅", col:"var(--orange)", title:"El perfecto: haber + participio", lvl:"Åk 8 · MYP 3-4",
-  sub:{en:"he comido, has visto…", sv:"he comido, has visto…"},
+  sub:{es:"he comido, has visto…", en:"he comido, has visto…", sv:"he comido, has visto…"},
   verbs:ALL, form:(v,p)=>HABER[p]+" "+pp(v), split:(v,p)=>["",HABER[p]," "+pp(v)], marker:"Hoy",
   puzzles:["tabla","participio","quien","escribe","traduce"]},
  {id:"gerundio", icon:"🎬", col:"var(--purple)", title:"Estar + gerundio", lvl:"Åk 9 · MYP 3-4",
-  sub:{en:"estoy comiendo, está leyendo…", sv:"estoy comiendo, está leyendo…"},
+  sub:{es:"estoy comiendo, está leyendo…", en:"estoy comiendo, está leyendo…", sv:"estoy comiendo, está leyendo…"},
   verbs:ALL, form:(v,p)=>IRR.estar[p]+" "+ger(v), split:(v,p)=>["",IRR.estar[p]," "+ger(v)], marker:"Ahora",
   puzzles:["tabla","gerundio","quien","escribe","traduce"]},
  {id:"secreto", icon:"🗝️", col:"var(--ink)", dark:true, title:"El aula secreta", lvl:"Åk 9 · MYP 3-4", secret:true,
-  sub:{en:"All the tenses mixed", sv:"Alla tider blandade"},
+  sub:{es:"Todos los tiempos mezclados", en:"All the tenses mixed", sv:"Alla tider blandade"},
   verbs:REG, form:()=>"", split:()=>["","",""], marker:"",
   puzzles:["tiempo","quienMix","marcador","escribeMix","traduceMix"]}
 ];
@@ -180,7 +197,7 @@ const MARK = {presente:"Normalmente", futuro:"Mañana", perfecto:"Hoy", gerundio
 const secretOpen = () => new URLSearchParams(location.search).has("secreto") || MAIN.every(r=>save[r.id]);
 
 function gloss(room, v, p){
-  if(L==="en"){
+  if(ML==="en"){
     const P=["I","you","he/she","we","you all","they"][p], be=["am","are","is","are","are","are"][p], have=p===2?"has":"have";
     if(room.id==="irregulares") return `${P} ${IRR_GLOSS.en[v][p]}`;
     const e=V[v].en;
@@ -220,7 +237,7 @@ function pop(){ if(Date.now()-lastPop<900) return; lastPop=Date.now(); const im=
 function oops(fb,msg){ fb.innerHTML=`<img src="${IMG}fresca/personajes/fresca_piensa.webp" alt=""> ${msg||T.tryAgain}`; }
 function bad(el){ el.classList.add("bad"); setTimeout(()=>el.classList.remove("bad"),400); }
 function confetti(){ const e=["⭐","🎉","✨","🔓","🎊"]; for(let i=0;i<30;i++){ const s=document.createElement("div"); s.className="confetti"; s.textContent=rnd(e); s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(1.6+Math.random()*1.8)+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),3600); } }
-const langLinks = () => `<div class="langs fr-langs"><a href="?lang=sv" class="${L==="sv"?"on":""}">SV</a><a href="?lang=en" class="${L==="en"?"on":""}">EN</a></div>`;
+const langLinks = () => AJLang.html(L);
 
 /* ---------------- screens ---------------- */
 let R=null, S=null, tick=null;   // current room, room session
@@ -239,6 +256,7 @@ function home(){
      <span class="fr-card__ico"><img src="${SALA(i)}" alt="#0${i+1}"></span><span class="fr-card__kicker">${r.lvl}</span><span class="fr-card__title">${lock?"???":r.title}</span><span class="fr-card__sub">${lock?T.secretLocked:r.sub[L]}</span></button>`;}).join("")}</div>
    <div class="feedback" id="hfb"></div></div>
   <p class="fr-muted" style="margin-top:var(--sp-5);text-align:center">Fresca: diseño de Elliot</p>`;
+  AJLang.wire(app);
   app.querySelectorAll(".room").forEach(b=>b.onclick=()=>{
     const r = ROOMS[+b.dataset.r];
     if(r.secret && !secretOpen()){ bad(b); oops(document.getElementById("hfb"), T.secretLocked); return; }
@@ -324,7 +342,7 @@ function choice(stage, headHTML, opts, ans, onOk, sayText){
   });
 }
 const pickVP = (n, verbs) => { const out=[], seen=new Set(); let guard=0; while(out.length<n && guard++<200){ const v=rnd(verbs), p=Math.floor(Math.random()*6); if(!seen.has(v+p)){ seen.add(v+p); out.push([v,p]); } } return out; };
-const verbLabel = v => R.id==="irregulares" && L==="en" ? `${v} <small>(${IRR_INF[v]})</small>` : v;
+const verbLabel = v => R.id==="irregulares" && ML==="en" ? `${v} <small>(${IRR_INF[v]})</small>` : v;
 
 /* ---------------- puzzles ---------------- */
 const PUZ = {};
@@ -396,7 +414,7 @@ PUZ.escribe = (stage, done) => {
 
 PUZ.escribe2 = (stage, done) => {
   rounds(stage, shuffle(SE).slice(0,3), (st,[s,v,p,en,sv],next)=>{
-    typed(st, `<div class="gapline" style="font-size:30px">${s.replace("___",`<b style="color:var(--pink)">___</b>`)} <span style="color:var(--soft)">(${v})</span></div><div class="gloss">${L==="en"?"EN: "+en:"SV: "+sv}</div>`, IRR[v][p], next);
+    typed(st, `<div class="gapline" style="font-size:30px">${s.replace("___",`<b style="color:var(--pink)">___</b>`)} <span style="color:var(--soft)">(${v})</span></div><div class="gloss">${ML==="en"?"EN: "+en:"SV: "+sv}</div>`, IRR[v][p], next);
   }, done);
 };
 
@@ -411,7 +429,7 @@ PUZ.traduce = (stage, done) => {
 PUZ.serestar = (stage, done) => {
   rounds(stage, shuffle(SE).slice(0,5), (st,[s,v,p,en,sv],next)=>{
     const opts = ["ser","estar","tener","ir"].map(x=>IRR[x][p]);
-    choice(st, `<div class="gapline" style="font-size:30px">${s.replace("___","<b>&nbsp;?&nbsp;</b>")}</div><div class="gloss">${L==="en"?"EN: "+en:"SV: "+sv}</div>`, opts, IRR[v][p], next, s.replace("___",IRR[v][p]));
+    choice(st, `<div class="gapline" style="font-size:30px">${s.replace("___","<b>&nbsp;?&nbsp;</b>")}</div><div class="gloss">${ML==="en"?"EN: "+en:"SV: "+sv}</div>`, opts, IRR[v][p], next, s.replace("___",IRR[v][p]));
   }, done);
 };
 
@@ -420,7 +438,7 @@ PUZ.ordena = (stage, done) => {
     let subj = rnd(SUBJ[p]); if(!/^(Ana|Pablo)/.test(subj)) subj = subj[0].toLowerCase()+subj.slice(1);
     const words = `Mañana ${subj} ${R.form(v,p)} ${V[v].o} .`.split(" ");
     const tiles = shuffle(words.map((w,i)=>({w,i})));
-    st.innerHTML = `<div class="bigpic" style="font-size:70px;min-height:80px">${V[v].e}</div><div class="gloss">${L==="en"?"EN":"SV"}: ${esc(gloss(R,v,p))}</div>
+    st.innerHTML = `<div class="bigpic" style="font-size:70px;min-height:80px">${V[v].e}</div><div class="gloss">${ML==="en"?"EN":"SV"}: ${esc(gloss(R,v,p))}</div>
       <div class="slots">${words.map(()=>`<div class="slot wslot"></div>`).join("")}</div>
       <div class="tiles">${tiles.map(t=>`<button class="word" data-w="${esc(t.w)}">${esc(t.w)}</button>`).join("")}</div><div class="feedback" id="fb"></div>`;
     let pos=0; const slots = st.querySelectorAll(".slot");

@@ -15,6 +15,7 @@
 </head>
 <body class="fr">
 <div class="wrap" id="app"><p style="font-weight:900">Cargando…</p></div>
+<script src="../engine/lang.js"></script>
 <script src="../engine/base.js"></script>
 <script src="../units/es-de-donde-eres.js"></script><script src="../units/es-mi-familia.js"></script><script src="../units/es-que-te-gusta.js"></script>
 <script src="../units/es-heladeria.js"></script><script src="../units/es-ropa.js"></script><script src="../units/es-describir.js"></script>
@@ -33,6 +34,10 @@ const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floo
 const SITE = (location.host + location.pathname).replace(/\/live\/.*$/, "");
 const JOIN = SITE + "/live";
 const TX = {
+ es:{ title:"Quiz en directo", cls:"1. Elige una clase", unit:"2. Elige un tema", count:"3. Número de preguntas", secs:"4. Segundos por pregunta", opts:"5. Opciones de respuesta", easy:"fácil", create:"Crear partida",
+      join:"Entra en", code:"y escribe el código en la casilla ¡En directo!", players:"jugadores", start:"¡Empezar! ▶", waiting:"Esperando a los jugadores…", answered:"han respondido",
+      next:"Siguiente", reveal:"Ver la respuesta", top:"Clasificación", podium:"Podio", close:"Terminar y borrar la partida", closed:"La partida está borrada. ¡Chao pescao!",
+      q:"Pregunta", of:"de", again:"Otra partida", note:"La partida se borra sola al cerrar esta pestaña.", kick:"Haz clic en un jugador para quitarlo." },
  sv:{ title:"Live-quiz", cls:"1. Välj klass", unit:"2. Välj tema", count:"3. Antal frågor", secs:"4. Sekunder per fråga", opts:"5. Svarsalternativ", easy:"lätt", create:"Skapa spel",
       join:"Gå till", code:"och skriv koden i rutan ¡En directo!", players:"spelare", start:"Starta! ▶", waiting:"Väntar på spelare…", answered:"har svarat",
       next:"Nästa", reveal:"Visa svaret", top:"Topplista", podium:"Prispallen", close:"Avsluta och radera spelet", closed:"Spelet är raderat. ¡Chao pescao!",
@@ -45,7 +50,8 @@ const TX = {
 let cfg = {g:"ak7", u:null, n:10, s:20, o:4};
 try{ Object.assign(cfg, JSON.parse(localStorage.getItem("aJugar-live")||"{}")); }catch(e){}
 if(!GROUPS[cfg.g]) cfg.g="ak7";
-const L = () => GROUPS[cfg.g].lang, T = () => TX[L()];
+/* L: idioma de las traducciones y de la partida (sv/en) · T: textos en el idioma elegido con el selector */
+const UL = () => window.AJLang.get(GROUPS[cfg.g].lang), L = () => window.AJLang.meaning(UL(), GROUPS[cfg.g].lang), T = () => TX[UL()];
 const tr = v => (v && typeof v==="object") ? (v[L()] || v.en) : v;
 let voice=null; try{ const pv=()=>{ const v=speechSynthesis.getVoices(); voice=v.find(x=>/es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null; }; pv(); speechSynthesis.onvoiceschanged=pv; }catch(e){}
 let voiceEn=null; try{ const pe=()=>{ const v=speechSynthesis.getVoices(); voiceEn=v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null; }; pe(); speechSynthesis.addEventListener("voiceschanged",pe); }catch(e){}
@@ -76,7 +82,7 @@ function buildQuestions(U, n){
 /* ---------------- setup ---------------- */
 function setup(){
   const G=GROUPS[cfg.g]; if(!G.units.includes(cfg.u)) cfg.u=G.current; const t=T();
-  app.innerHTML = `<a class="home" href="../index.html">¡A jugar!</a>
+  app.innerHTML = `<div class="fr-langrow"><a class="home" href="../index.html">¡A jugar!</a>${window.AJLang.html(UL())}</div>
   <header><h1 class="outline"><span class="w1">¡En</span> <span class="w3">directo!</span><span class="sub">${t.title}</span></h1></header>
   <div class="panel"><p class="label">${t.cls}</p><div class="pick">${Object.entries(GROUPS).map(([k,g])=>`<button data-g="${k}" class="${k===cfg.g?"on":""}">${esc(g.name)}</button>`).join("")}</div></div>
   <div class="panel"><p class="label">${t.unit}</p><div class="pick">${G.units.map(id=>`<button data-u="${id}" class="${id===cfg.u?"on":""}">${esc(UNITS[id].title)}</button>`).join("")}</div></div>
@@ -91,6 +97,7 @@ function setup(){
   app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ cfg.n=+b.dataset.n; sv(); setup(); });
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ cfg.s=+b.dataset.s; sv(); setup(); });
   app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{ cfg.o=+b.dataset.o; sv(); setup(); });
+  document.documentElement.lang = UL(); window.AJLang.wire(app, setup);
   document.getElementById("go").onclick = ()=>create().catch(e=>{ document.getElementById("err").textContent = ""+e.message; });
 }
 

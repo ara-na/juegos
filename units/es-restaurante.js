@@ -1,17 +1,17 @@
 UNIT("es-restaurante", {
   icon:"🍽️", title:"¡Buen provecho!",
-  sub:{en:"Food, ordering in a restaurant, recipes, soler + infinitive", sv:"Mat, beställa på restaurang, recept, soler + infinitiv"},
+  sub:{es:"Comida, pedir en un restaurante, recetas, soler + infinitivo", en:"Food, ordering in a restaurant, recipes, soler + infinitive", sv:"Mat, beställa på restaurang, recept, soler + infinitiv"},
   topics:{
-    comida:{icon:"🥘", name:{en:"Food & drink", sv:"Mat & dryck"}, items:[
+    comida:{icon:"🥘", name:{es:"Comida y bebida", en:"Food & drink", sv:"Mat & dryck"}, items:[
       ["el pan","🍞"],["el queso","🧀"],["la carne","🍖"],["el pollo","🍗"],["el pescado","🐟"],["el arroz","🍚"],["la ensalada","🥗"],
       ["la sopa","🍲"],["las patatas fritas","🍟"],["el huevo","🥚"],["el tomate","🍅"],["la paella","🥘"],["el postre","🍰"],
       ["el zumo","🧃"],["el café","☕"]]},
-    restaurante:{icon:"🍽️", name:{en:"At the restaurant", sv:"På restaurangen"}, items:[
+    restaurante:{icon:"🍽️", name:{es:"En el restaurante", en:"At the restaurant", sv:"På restaurangen"}, items:[
       ["la carta",M("the menu","menyn")],["la cuenta",M("the bill","notan")],["el camarero",M("waiter","servitör")],
       ["de primero",M("as a starter","till förrätt")],["de segundo",M("as a main course","till huvudrätt")],["de postre",M("for dessert","till efterrätt")],
       ["para beber",M("to drink","att dricka")],["quisiera",M("I would like","jag skulle vilja ha")],["la mesa",M("table","bord")],
       ["el plato",M("dish / plate","rätt / tallrik")],["¡Buen provecho!",M("Enjoy your meal!","Smaklig måltid!")],["está muy rico",M("it's delicious","det är jättegott")]]},
-    receta:{icon:"🔪", name:{en:"Recipe verbs", sv:"Verb i recept"}, items:[
+    receta:{icon:"🔪", name:{es:"Verbos de receta", en:"Recipe verbs", sv:"Verb i recept"}, items:[
       ["cortar","🔪"],["mezclar",M("to mix","blanda")],["freír","🍳"],["hervir",M("to boil","koka")],["añadir",M("to add","tillsätta")],
       ["pelar",M("to peel","skala")],["poner",M("to put","lägga")],["servir",M("to serve","servera")]]}
   },

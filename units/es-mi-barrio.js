@@ -1,16 +1,16 @@
 UNIT("es-mi-barrio", {
   icon:"🏘️", title:"Mi barrio",
-  sub:{en:"Places in town, school things, querer / poder / tener que, invitations", sv:"Platser i stan, skolsaker, querer / poder / tener que, inbjudningar"},
+  sub:{es:"Lugares del barrio, cosas del colegio, querer / poder / tener que, invitaciones", en:"Places in town, school things, querer / poder / tener que, invitations", sv:"Platser i stan, skolsaker, querer / poder / tener que, inbjudningar"},
   topics:{
-    lugares:{icon:"🏘️", name:{en:"Places in town", sv:"Platser i stan"}, items:[
+    lugares:{icon:"🏘️", name:{es:"Lugares del barrio", en:"Places in town", sv:"Platser i stan"}, items:[
       ["el parque","🌳"],["la tienda","🏪"],["el supermercado","🧺"],["la biblioteca","📚"],["el cine","🎬"],["la piscina","🏊"],
       ["el restaurante","🍴"],["la estación","🚉"],["el hospital","🏥"],["la iglesia","⛪"],["la plaza","⛲"],["el museo","🏛️"],
       ["la farmacia","💊"],["el polideportivo","🏟️"],["la parada de autobús","🚏"]]},
-    colegio:{icon:"🎒", name:{en:"School things", sv:"Skolsaker"}, items:[
+    colegio:{icon:"🎒", name:{es:"Cosas del colegio", en:"School things", sv:"Skolsaker"}, items:[
       ["el lápiz","✏️"],["el bolígrafo","🖊️"],["la mochila","🎒"],["el cuaderno","📓"],["el libro","📖"],["la regla","📏"],
       ["las tijeras","✂️"],["el ordenador","💻"],["la calculadora","🧮"],["la goma",M("eraser","suddgummi")],
       ["la pizarra",M("whiteboard","tavla")],["el estuche",M("pencil case","pennskrin")]]},
-    verbos:{icon:"🔁", name:{en:"Stem-changing verbs", sv:"Verb med vokaländring"}, items:[
+    verbos:{icon:"🔁", name:{es:"Verbos con cambio de vocal", en:"Stem-changing verbs", sv:"Verb med vokaländring"}, items:[
       ["querer",M("to want","vilja")],["poder",M("can / to be able to","kunna")],["tener que",M("to have to","måste")],
       ["dormir","😴"],["volver",M("to come back","komma tillbaka")],["empezar",M("to start","börja")],["pensar","🤔"],
       ["entender",M("to understand","förstå")],["preferir",M("to prefer","föredra")],["jugar","⚽"]]}

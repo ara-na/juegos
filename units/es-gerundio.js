@@ -1,16 +1,16 @@
 UNIT("es-gerundio", {
   icon:"🎬", title:"¿Qué están haciendo?",
-  sub:{en:"estar + gerund, jobs, dreams and plans for the future", sv:"estar + gerundium, yrken, drömmar och framtidsplaner"},
+  sub:{es:"estar + gerundio, profesiones, sueños y planes de futuro", en:"estar + gerund, jobs, dreams and plans for the future", sv:"estar + gerundium, yrken, drömmar och framtidsplaner"},
   topics:{
-    gerundios:{icon:"🏃", name:{en:"-ando / -iendo", sv:"-ando / -iendo"}, items:[
+    gerundios:{icon:"🏃", name:{es:"-ando / -iendo", en:"-ando / -iendo", sv:"-ando / -iendo"}, items:[
       ["hablando","🗣️"],["comiendo","🍽️"],["bebiendo","🥤"],["leyendo","📖"],["escribiendo","✍️"],["durmiendo","😴"],
       ["corriendo","🏃"],["nadando","🏊"],["bailando","💃"],["cantando","🎤"],["jugando","🎮"],["cocinando","🍳"],
       ["estudiando","📚"],["trabajando","💼"],["viendo la tele","📺"]]},
-    profesiones:{icon:"🧑‍⚕️", name:{en:"Jobs", sv:"Yrken"}, items:[
+    profesiones:{icon:"🧑‍⚕️", name:{es:"Profesiones", en:"Jobs", sv:"Yrken"}, items:[
       ["el médico","🧑‍⚕️"],["el profesor","🧑‍🏫"],["el cocinero","🧑‍🍳"],["el policía","👮"],["el bombero","🧑‍🚒"],
       ["el piloto","🧑‍✈️"],["el agricultor","🧑‍🌾"],["el mecánico","🧑‍🔧"],["el científico","🧑‍🔬"],["el artista","🧑‍🎨"],
       ["el cantante","🧑‍🎤"],["el futbolista","⚽"],["el periodista","📰"],["el programador","💻"],["el veterinario","🐾"]]},
-    futuro:{icon:"💭", name:{en:"Dreams & plans", sv:"Drömmar & planer"}, items:[
+    futuro:{icon:"💭", name:{es:"Sueños y planes", en:"Dreams & plans", sv:"Drömmar & planer"}, items:[
       ["me gustaría",M("I would like to","jag skulle vilja")],["voy a",M("I'm going to","jag ska")],["quiero ser",M("I want to be","jag vill bli")],
       ["en el futuro",M("in the future","i framtiden")],["este verano",M("this summer","i sommar")],["el sueño","💭"],
       ["viajar","✈️"],["la universidad","🎓"],["el trabajo",M("job / work","jobb")],["estudiar","📚"]]}

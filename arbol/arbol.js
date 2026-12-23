@@ -66,7 +66,8 @@ function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } cat
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(local)); } catch {} }
 const local = load();
 local.enviados = local.enviados || 0;
-let lang = local.lang || ((navigator.language || "").startsWith("sv") ? "sv" : (navigator.language || "").startsWith("es") ? "es" : "en");
+if (window.AJLang && !AJLang.stored() && local.lang) AJLang.set(local.lang);   // idioma común a toda la web (engine/lang.js)
+let lang = (window.AJLang && AJLang.stored()) || local.lang || ((navigator.language || "").startsWith("sv") ? "sv" : (navigator.language || "").startsWith("es") ? "es" : "en");
 if (params.get("ui") && T[params.get("ui")]) lang = params.get("ui");
 const t = k => T[lang][k];
 
@@ -145,7 +146,7 @@ function build(){
   layer.querySelector(".arb-entrar").onclick = entrar;
   btnDejar.onclick = abrirFormulario;
   layer.querySelectorAll(".arb-lang button").forEach(b => b.onclick = () => {
-    lang = b.dataset.l; local.lang = lang; save();
+    lang = b.dataset.l; local.lang = lang; save(); if (window.AJLang) AJLang.set(lang);
     layer.querySelectorAll(".arb-lang button").forEach(x => x.setAttribute("aria-pressed", x === b));
     layer.querySelector(".arb-lang").setAttribute("aria-label", t("idioma"));
     paint();

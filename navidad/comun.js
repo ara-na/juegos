@@ -18,7 +18,9 @@
   let st = {}; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
   const q = new URLSearchParams(location.search).get("ui");
   const nav = (navigator.language || "").slice(0, 2);
-  let lang = ["es","sv","en"].includes(q) ? q : st.lang || (nav === "sv" ? "sv" : nav === "es" ? "es" : "en");
+  let comun = null; try { comun = localStorage.getItem("aJugar-lang"); } catch {}   // idioma común a toda la web
+  if (!["es","sv","en"].includes(comun)) comun = null;
+  let lang = ["es","sv","en"].includes(q) ? q : comun || st.lang || (nav === "sv" ? "sv" : nav === "es" ? "es" : "en");
   const subs = [];
 
   const N = window.NAV = {
@@ -50,7 +52,7 @@
     paint(); subs.push(paint);
     h.querySelectorAll(".nv-lang button").forEach(b => b.onclick = () => {
       lang = b.dataset.l; st.lang = lang;
-      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {}
+      try { localStorage.setItem(KEY, JSON.stringify(st)); localStorage.setItem("aJugar-lang", lang); } catch {}
       h.querySelectorAll(".nv-lang button").forEach(x => x.setAttribute("aria-pressed", x === b));
       document.documentElement.lang = lang;
       subs.forEach(f => f());

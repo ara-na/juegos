@@ -1,13 +1,13 @@
 UNIT("es-heladeria", {
   icon:"🍦", title:"¡Un helado, por favor!",
-  sub:{en:"Ice cream, colours, buying things, prices", sv:"Glass, färger, handla, priser"},
+  sub:{es:"Helados, colores, comprar, precios", en:"Ice cream, colours, buying things, prices", sv:"Glass, färger, handla, priser"},
   topics:{
-    colores:{icon:"🎨", name:{en:"Colours", sv:"Färger"}, items:COLORES},
-    helados:{icon:"🍦", name:{en:"Ice cream & snacks", sv:"Glass & fika"}, items:[
+    colores:{icon:"🎨", name:{es:"Colores", en:"Colours", sv:"Färger"}, items:COLORES},
+    helados:{icon:"🍦", name:{es:"Helados y meriendas", en:"Ice cream & snacks", sv:"Glass & fika"}, items:[
       ["el helado","🍦"],["el cucurucho",M("cone","strut")],["la tarrina",M("tub / cup","bägare")],["la fresa","🍓"],
       ["el chocolate","🍫"],["la vainilla",M("vanilla","vanilj")],["el limón","🍋"],["el plátano","🍌"],["la naranja","🍊"],
       ["el agua","💧"],["el refresco","🥤"],["el zumo","🧃"],["la galleta","🍪"]]},
-    comprar:{icon:"🛒", name:{en:"Shopping", sv:"Handla"}, items:[
+    comprar:{icon:"🛒", name:{es:"Comprar", en:"Shopping", sv:"Handla"}, items:[
       ["quiero",M("I want","jag vill ha")],["¿cuánto cuesta?",M("How much is it?","Hur mycket kostar det?")],
       ["cuesta",M("it costs","det kostar")],["el euro","💶"],["por favor",M("please","snälla")],["gracias",M("thank you","tack")],
       ["aquí tienes",M("here you are","varsågod")],["¿algo más?",M("anything else?","något mer?")],

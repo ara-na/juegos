@@ -1,15 +1,15 @@
 UNIT("es-describir", {
   icon:"🕵️", title:"¿Cómo es?",
-  sub:{en:"Describing people: es / tiene / lleva", sv:"Beskriva personer: es / tiene / lleva"},
+  sub:{es:"Describir personas: es / tiene / lleva", en:"Describing people: es / tiene / lleva", sv:"Beskriva personer: es / tiene / lleva"},
   topics:{
-    personas:{icon:"👥", name:{en:"People", sv:"Personer"}, items:[
+    personas:{icon:"👥", name:{es:"Personas", en:"People", sv:"Personer"}, items:[
       ["el chico","👦"],["la chica","👧"],["el hombre","👨"],["la mujer","👩"],["el niño","🧒"],["el señor mayor","👴"],
       ["la señora mayor","👵"],["el policía","👮"],["el ladrón","🦹"],["el detective","🕵️"]]},
-    como:{icon:"🧍", name:{en:"What is he/she like? (es)", sv:"Hur är hen? (es)"}, items:[
+    como:{icon:"🧍", name:{es:"¿Cómo es? (es)", en:"What is he/she like? (es)", sv:"Hur är hen? (es)"}, items:[
       ["alto",M("tall","lång")],["bajo",M("short","kort")],["delgado",M("slim","smal")],["fuerte",M("strong","stark")],
       ["joven",M("young","ung")],["mayor",M("old","gammal")],["guapo",M("good-looking","snygg")],["rubio",M("blond","blond")],
       ["moreno",M("dark-haired","mörkhårig")],["pelirrojo",M("red-haired","rödhårig")],["simpático",M("nice","trevlig")]]},
-    tiene:{icon:"🧔", name:{en:"Hair, eyes, face (tiene / lleva)", sv:"Hår, ögon, ansikte (tiene / lleva)"}, items:[
+    tiene:{icon:"🧔", name:{es:"Pelo, ojos, cara (tiene / lleva)", en:"Hair, eyes, face (tiene / lleva)", sv:"Hår, ögon, ansikte (tiene / lleva)"}, items:[
       ["el pelo largo",M("long hair","långt hår")],["el pelo corto",M("short hair","kort hår")],["el pelo rizado",M("curly hair","lockigt hår")],
       ["el pelo liso",M("straight hair","rakt hår")],["los ojos azules",M("blue eyes","blå ögon")],["los ojos marrones",M("brown eyes","bruna ögon")],
       ["la barba","🧔"],["el bigote",M("moustache","mustasch")],["las gafas","👓"],["la nariz","👃"],["la boca","👄"],["las orejas","👂"]]}

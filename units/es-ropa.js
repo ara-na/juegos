@@ -1,13 +1,13 @@
 UNIT("es-ropa", {
   icon:"👕", title:"La ropa y los colores",
-  sub:{en:"Clothes, colours, me gusta / me gustan, adjective agreement", sv:"Kläder, färger, me gusta / me gustan, adjektivens böjning"},
+  sub:{es:"Ropa, colores, me gusta / me gustan, los adjetivos", en:"Clothes, colours, me gusta / me gustan, adjective agreement", sv:"Kläder, färger, me gusta / me gustan, adjektivens böjning"},
   topics:{
-    ropa:{icon:"👕", name:{en:"Clothes", sv:"Kläder"}, items:[
+    ropa:{icon:"👕", name:{es:"Ropa", en:"Clothes", sv:"Kläder"}, items:[
       ["la camiseta","👕"],["los pantalones","👖"],["el vestido","👗"],["la falda",M("skirt","kjol")],["los zapatos","👞"],
       ["las zapatillas","👟"],["los calcetines","🧦"],["la chaqueta","🧥"],["la gorra","🧢"],["el sombrero","🎩"],
       ["la bufanda","🧣"],["los guantes","🧤"],["el jersey",M("jumper","tröja")],["las gafas","👓"],["el bolso","👜"]]},
-    colores:{icon:"🎨", name:{en:"Colours", sv:"Färger"}, items:COLORES},
-    numeros:{icon:"🔢", name:{en:"Numbers 20–100", sv:"Siffror 20–100"}, items:[
+    colores:{icon:"🎨", name:{es:"Colores", en:"Colours", sv:"Färger"}, items:COLORES},
+    numeros:{icon:"🔢", name:{es:"Números 20–100", en:"Numbers 20–100", sv:"Siffror 20–100"}, items:[
       ["veinte",{n:20}],["veinticinco",{n:25}],["treinta",{n:30}],["treinta y dos",{n:32}],["cuarenta",{n:40}],["cincuenta",{n:50}],
       ["sesenta",{n:60}],["setenta",{n:70}],["setenta y siete",{n:77}],["ochenta",{n:80}],["noventa",{n:90}],["cien",{n:100}]]}
   },

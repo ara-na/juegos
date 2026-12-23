@@ -1,14 +1,14 @@
 UNIT("es-verbos", {
   icon:"🔧", title:"Los verbos en presente",
-  sub:{en:"Present tense -ar / -er / -ir, ser, estar, tener, ir, ir a + infinitive", sv:"Presens -ar / -er / -ir, ser, estar, tener, ir, ir a + infinitiv"},
+  sub:{es:"Presente -ar / -er / -ir, ser, estar, tener, ir, ir a + infinitivo", en:"Present tense -ar / -er / -ir, ser, estar, tener, ir, ir a + infinitive", sv:"Presens -ar / -er / -ir, ser, estar, tener, ir, ir a + infinitiv"},
   topics:{
-    ar:{icon:"🗣️", name:{en:"-ar verbs", sv:"-ar-verb"}, items:[
+    ar:{icon:"🗣️", name:{es:"Verbos en -ar", en:"-ar verbs", sv:"-ar-verb"}, items:[
       ["hablar","🗣️"],["escuchar","🎧"],["bailar","💃"],["cantar","🎤"],["nadar","🏊"],["estudiar","📚"],
       ["trabajar","💼"],["cocinar","🍳"],["comprar","🛒"],["jugar","⚽"],["mirar","👀"],["tocar la guitarra","🎸"]]},
-    erir:{icon:"🍽️", name:{en:"-er / -ir verbs", sv:"-er / -ir-verb"}, items:[
+    erir:{icon:"🍽️", name:{es:"Verbos en -er / -ir", en:"-er / -ir verbs", sv:"-er / -ir-verb"}, items:[
       ["comer","🍽️"],["beber","🥤"],["leer","📖"],["correr","🏃"],["aprender","🧠"],["vivir","🏠"],
       ["escribir","✍️"],["abrir","🚪"],["dormir","😴"],["ver la tele","📺"]]},
-    lugares:{icon:"📍", name:{en:"Places (ir a…)", sv:"Platser (ir a…)"}, items:[
+    lugares:{icon:"📍", name:{es:"Lugares (ir a…)", en:"Places (ir a…)", sv:"Platser (ir a…)"}, items:[
       ["el colegio","🏫"],["el cine","🎬"],["la playa","🏖️"],["el parque","🌳"],["la piscina","🏊"],["la tienda","🏪"],
       ["el restaurante","🍴"],["el centro",M("town centre","centrum")],["el estadio","🏟️"],["casa","🏠"]]}
   },

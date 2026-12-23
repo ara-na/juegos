@@ -1,16 +1,16 @@
 UNIT("es-que-te-gusta", {
   icon:"⚽", title:"¿Qué te gusta hacer?",
-  sub:{en:"Free time, sports, days of the week, numbers 40–59", sv:"Fritid, sport, veckodagar, siffror 40–59"},
+  sub:{es:"Tiempo libre, deportes, días de la semana, números 40–59", en:"Free time, sports, days of the week, numbers 40–59", sv:"Fritid, sport, veckodagar, siffror 40–59"},
   topics:{
-    ocio:{icon:"⚽", name:{en:"Free time", sv:"Fritid"}, items:[
+    ocio:{icon:"⚽", name:{es:"Tiempo libre", en:"Free time", sv:"Fritid"}, items:[
       ["el fútbol","⚽"],["el baloncesto","🏀"],["el tenis","🎾"],["el hockey","🏒"],["nadar","🏊"],["bailar","💃"],
       ["leer","📖"],["dibujar","🎨"],["cantar","🎤"],["la música","🎵"],["los videojuegos","🎮"],["montar en bici","🚴"],
       ["ver la tele","📺"],["cocinar","🍳"],["correr","🏃"]]},
-    dias:{icon:"📅", name:{en:"Days", sv:"Veckodagar"}, items:[
+    dias:{icon:"📅", name:{es:"Días", en:"Days", sv:"Veckodagar"}, items:[
       ["lunes",M("Monday","måndag")],["martes",M("Tuesday","tisdag")],["miércoles",M("Wednesday","onsdag")],
       ["jueves",M("Thursday","torsdag")],["viernes",M("Friday","fredag")],["sábado",M("Saturday","lördag")],
       ["domingo",M("Sunday","söndag")],["hoy",M("today","idag")],["el fin de semana",M("the weekend","helgen")]]},
-    numeros:{icon:"🔢", name:{en:"Numbers 40–59", sv:"Siffror 40–59"}, items:[
+    numeros:{icon:"🔢", name:{es:"Números 40–59", en:"Numbers 40–59", sv:"Siffror 40–59"}, items:[
       ["cuarenta",{n:40}],["cuarenta y uno",{n:41}],["cuarenta y dos",{n:42}],["cuarenta y cinco",{n:45}],
       ["cuarenta y ocho",{n:48}],["cincuenta",{n:50}],["cincuenta y uno",{n:51}],["cincuenta y tres",{n:53}],
       ["cincuenta y seis",{n:56}],["cincuenta y nueve",{n:59}]]}

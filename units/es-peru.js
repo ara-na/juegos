@@ -1,16 +1,16 @@
 UNIT("es-peru", {
   icon:"🦙", title:"¿Qué has hecho? De viaje por Perú",
-  sub:{en:"Landscapes, Peru, the present perfect (he comido, has visto…)", sv:"Landskap, Peru, perfekt (he comido, has visto…)"},
+  sub:{es:"Paisajes, Perú, el perfecto (he comido, has visto…)", en:"Landscapes, Peru, the present perfect (he comido, has visto…)", sv:"Landskap, Peru, perfekt (he comido, has visto…)"},
   topics:{
-    paisaje:{icon:"⛰️", name:{en:"Geography & landscapes", sv:"Geografi & landskap"}, items:[
+    paisaje:{icon:"⛰️", name:{es:"Geografía y paisajes", en:"Geography & landscapes", sv:"Geografi & landskap"}, items:[
       ["la montaña","⛰️"],["el río",M("river","flod")],["el lago",M("lake","sjö")],["el mar","🌊"],["la playa","🏖️"],
       ["el desierto","🏜️"],["la selva",M("rainforest","regnskog")],["el volcán","🌋"],["la isla","🏝️"],["la costa",M("coast","kust")],
       ["el valle",M("valley","dal")],["la ciudad","🏙️"],["el pueblo",M("village","by")]]},
-    peru:{icon:"🦙", name:{en:"Peru", sv:"Peru"}, items:[
+    peru:{icon:"🦙", name:{es:"Perú", en:"Peru", sv:"Peru"}, items:[
       ["la llama","🦙"],["el cóndor","🦅"],["el maíz","🌽"],["la patata","🥔"],["el pescado","🐟"],["el limón","🍋"],
       ["Lima",M("the capital of Peru","Perus huvudstad")],["el quechua",M("Quechua (language)","quechua (språk)")],
       ["la cerámica","🏺"],["el sol","☀️"]]},
-    perfecto:{icon:"✅", name:{en:"Present perfect", sv:"Perfekt"}, items:[
+    perfecto:{icon:"✅", name:{es:"Perfecto", en:"Present perfect", sv:"Perfekt"}, items:[
       ["he comido",M("I have eaten","jag har ätit")],["he visto",M("I have seen","jag har sett")],["he hecho",M("I have done","jag har gjort")],
       ["he ido",M("I have gone","jag har åkt")],["he estado",M("I have been","jag har varit")],["he jugado",M("I have played","jag har spelat")],
       ["he leído",M("I have read","jag har läst")],["he escrito",M("I have written","jag har skrivit")],["he dormido",M("I have slept","jag har sovit")],

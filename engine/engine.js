@@ -15,8 +15,20 @@ window.UNITS = window.UNITS || {};
 
 (function(){
 const G = window.GROUP;
-const L = G.lang || "en";
+/* L: idioma de la interfaz (selector, engine/lang.js) · ML: idioma del significado de las palabras (sv/en) */
+const AJ = window.AJLang || {get:d=>d||"en", meaning:l=>l, html:()=>"", wire(){}};
+const L = AJ.get(G.lang), ML = AJ.meaning(L, G.lang);
+document.documentElement.lang = L;
+const X3 = (es, sv, en) => ({es, sv, en})[L];
 const T2 = ({
+  es:{ links:"Copiar enlace", linksTitle:"Enlaces para la clase", linksNote:"Pega un enlace en Classroom o Haldor: los alumnos abren este tema o juego.",
+       thisTopic:"Menú del tema", copy:"Copiar", copied:"¡Copiado!", close:"Cerrar",
+       move:"Cambiar de ordenador", moveTitle:"Llévate tu progreso",
+       moveSave:"1. En este ordenador: guarda tu progreso", moveSaveNote:"Copia el código y guárdalo en un sitio seguro (un correo para ti, un documento) o descarga el archivo.",
+       moveCopy:"Copiar código", moveFile:"Descargar archivo",
+       moveLoad:"2. En el ordenador nuevo: carga tu progreso", moveLoadNote:"Pega aquí el código o elige el archivo. Vas a cambiar el progreso de este ordenador por el nuevo.",
+       moveBtn:"Cargar progreso", movePick:"Elegir archivo", moveOk:"¡Listo! Tu progreso está aquí.", moveBad:"Ese código no funciona. Cópialo otra vez, entero.",
+       moveAsk:"Vas a cambiar el progreso guardado en este ordenador. ¿Quieres continuar?" },
   en:{ links:"Copiar enlace · Copy link", linksTitle:"Links for the class", linksNote:"Paste a link in Classroom or Haldor: students open exactly this topic or game.",
        thisTopic:"Menú del tema · Topic menu", copy:"Copiar · Copy", copied:"¡Copiado! · Copied!", close:"Cerrar · Close",
        move:"Cambiar de ordenador · Change computer", moveTitle:"Take your progress with you",
@@ -33,8 +45,28 @@ const T2 = ({
        moveLoad:"2. På den nya datorn: läs in dina framsteg", moveLoadNote:"Klistra in koden här eller välj filen. Framstegen på den här datorn ersätts.",
        moveBtn:"Cargar progreso · Läs in", movePick:"Elegir archivo · Välj fil", moveOk:"¡Listo! Dina framsteg är inlästa.", moveBad:"Koden fungerar inte. Kopiera den igen, hela.",
        moveAsk:"Det här ersätter framstegen på den här datorn. Fortsätta?" }
-})[G.lang === "sv" ? "sv" : "en"];
+})[L];
 const S = {
+  es:{ practice:"Practica español", chooseUnit:"Elige un tema", now:"AHORA", units:"Temas", back:"Menú",
+       chooseTopic:"1. Elige un apartado", chooseGame:"2. Elige un juego",
+       topicNote:"El apartado se usa en los cinco primeros juegos. Los demás mezclan todo el tema.",
+       stickers:"Mis pegatinas", toNext:n=>`${n} ${UI("star","⭐")} para la próxima pegatina`, meaning:ML==="sv"?"SVENSKA":"ENGLISH", gloss:ML==="sv"?"SV:":"EN:",
+       help:"Ayuda", showWord:"Ver la palabra", tryAgain:"¡Otra vez!", listenAgain:"¡Escucha otra vez!",
+       youGot:n=>`Has ganado ${n}`, newSticker:"¡Nueva pegatina!", again:"Otra vez", menu:"Menú",
+       album:"Mi álbum", seeAlbum:"Abrir mi álbum", title:"Tu título", ach:"Logros", rare:"Pegatinas raras", gold:"Pegatinas de oro", legend:"Legendarias", common:"Pegatinas normales",
+       goldHow:"Juega sin errores en un tema para ganar su medalla de oro.", soon:"Muy pronto", newAch:"¡Nuevo logro!", newGold:"¡Nueva medalla de oro!",
+       showTeacher:"Completa el álbum y enséñaselo a tu profe", colNew:"Pegatinas nuevas", colFrom:"desde el", colHow:"Especiales: a veces salen en lugar de una pegatina normal", colNum:"pegatinas", next:"próximo título:", maxTitle:"¡El título más alto!",
+       escape:"Escape room: presente, ser/estar/tener/ir, futuro, perfecto, gerundio", hello:"¡Hola! Soy %N, y Fresca es mi amiga. ¡Elige un tema!", pick:"¡Vamos! Elige un apartado y un juego.",
+       footer:"Sin cuentas ni datos personales. Tus estrellas se guardan solo en este ordenador.",
+       g:{ match:["Empareja","Une la palabra con su significado","Haz clic en un significado y luego en la palabra en español"],
+           choose:["¿Qué es?","Elige la palabra correcta","Elige la palabra correcta en español"],
+           listen:["Escucha","Escucha y elige el significado","Escucha y haz clic en el significado correcto"],
+           spell:["Deletrea","Escribe la palabra letra a letra","Haz clic en las letras en orden (atención a á é í ó ú ñ)"],
+           memory:["Memoria","Busca las parejas","Busca la palabra en español y su significado"],
+           sentence:["Haz una frase","Pon las palabras en orden","Haz clic en las palabras en el orden correcto"],
+           gap:["Completa","Elige la palabra que falta","Elige la palabra que completa la frase"],
+           qa:["Pregunta y respuesta","Busca la respuesta correcta","Lee (o escucha) la pregunta y elige la mejor respuesta"],
+           read:["Lee y responde","Lee un texto corto y responde","Lee el texto y elige la respuesta correcta"] }, trBtn:"Traducción", where:"¿Dónde está la respuesta?" },
   en:{ practice:"Spanish practice", chooseUnit:"Choose a unit", now:"NOW", units:"Units", back:"Menu",
        chooseTopic:"1. Choose a topic", chooseGame:"2. Choose a game",
        topicNote:"The topic is used in the first five games. The last three mix the whole unit.",
@@ -113,7 +145,7 @@ const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floo
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 /* Fase 2: los emojis son recurso de juego; en títulos, etiquetas y botones se quitan */
 const noEmo = t => String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{FE0F}\u{200D}]/gu,"").replace(/\s{2,}/g," ").trim();
-const tr = v => (v && typeof v === "object") ? (v[L] || v.en) : v;
+const tr = v => (v && typeof v === "object") ? (v[L] || v[ML] || v.en) : v;
 
 let U = null;          // current unit
 const items = () => U.topics[state.topics[U.id] || Object.keys(U.topics)[0]].items;
@@ -141,7 +173,7 @@ COLS().forEach(c=>{ if(state.col[c.id]===undefined){ state.col[c.id]=state.stars
 const colN = c => Math.max(0, Math.min(c.items.length, Math.floor((state.stars - (state.col[c.id]??state.stars))/PER)));
 const isNewCol = c => (Date.now()-new Date(c.desde+"T00:00:00").getTime()) < 14*864e5;
 const colImg = (c,i) => `${IMG}pegatinas/${c.carpeta}/${c.items[i][0]}.webp`;
-const colGloss = it => L==="sv"?it[2]:it[3];
+const colGloss = it => ML==="sv"?it[2]:it[3];
 let colFresh = [];
 const _addStar = addStar;
 /* reparto de pegatinas: engine/album.js (una cada ALB.PER estrellas; a veces de colección) */
@@ -153,19 +185,19 @@ const starsHTML = () => `<div class="stars">${UI("star","⭐")} <span id="starCo
 const escapeSave = () => { try{ return JSON.parse(localStorage.getItem("aJugar-verbos")||"{}"); }catch(e){ return {}; } };
 const groupUnits = () => G.units.filter(id=>window.UNITS[id]);
 const ACH = [
-  {id:"primera", ico:"🎮", rare:"hola",     n:{en:"First game!",sv:"Första spelet!"},          d:{en:"Finish a game",sv:"Spela klart ett spel"}, ok:()=>state.games>=1},
-  {id:"perfecto",ico:"💯", rare:"todobien", n:{en:"Perfect!",sv:"Perfekt!"},                   d:{en:"A game with no mistakes",sv:"Ett spel utan fel"}, ok:()=>Object.keys(state.gold).length>=1},
-  {id:"cien",    ico:"⭐", rare:"vamos",    n:{en:"100 stars",sv:"100 stjärnor"},              d:{en:"Collect 100 stars",sv:"Samla 100 stjärnor"}, ok:()=>state.stars>=100},
-  {id:"deletreo",ico:"🔤", rare:"planazo",  n:{en:"Spelling ace",sv:"Stavningsproffs"},        d:{en:"Spell 10 words right first time",sv:"Stava 10 ord rätt på första försöket"}, ok:()=>state.spellOk>=10},
-  {id:"detective",ico:"🔐",rare:"quefuerte",n:{en:"Verb detective",sv:"Verbdetektiv"},         d:{en:"Escape from the 5 verb rooms",sv:"Rym från de 5 verbrummen"}, ok:()=>{const e=escapeSave(); return ["presente","irregulares","futuro","perfecto","gerundio"].every(k=>e[k]);}},
-  {id:"poliglota",ico:"🌍",rare:"chao",     n:{en:"Globetrotter",sv:"Världsresenär"},          d:{en:"Play every unit",sv:"Spela alla teman"}, ok:()=>groupUnits().every(u=>state.played[u])},
-  {id:"racha",   ico:"🔥", n:{en:"On fire",sv:"Het som eld"},                                  d:{en:"Play on 5 different days",sv:"Spela 5 olika dagar"}, ok:()=>state.days.length>=5},
-  {id:"llave",   ico:"🗝️", n:{en:"Master key",sv:"Huvudnyckel"},                               d:{en:"Escape from the secret room",sv:"Rym från det hemliga rummet"}, ok:()=>!!escapeSave().secreto},
-  {id:"oro",     ico:"🥇", n:{en:"Golden album",sv:"Guldalbum"},                               d:{en:"Get every gold sticker",sv:"Få alla guldklistermärken"}, ok:()=>groupUnits().every(u=>state.gold[u])},
-  {id:"explorador",ico:"🧭", n:{en:"Explorer",sv:"Upptäckare"},                       d:{en:"Try 6 different kinds of games",sv:"Testa 6 olika sorters spel"}, ok:()=>(state.modes||[]).length>=6},
-  {id:"coleccionista",ico:"📒", n:{en:"Collector",sv:"Samlare"},                       d:{en:"Collect 30 stickers for your album",sv:"Samla 30 klistermärken till albumet"}, ok:()=>ALB.albumCount()>=30},
-  {id:"music",   ico:"🎧", n:{en:"Music star",sv:"Musikstjärna"},                      d:{en:"Watch and think about a song in «Mira y piensa»",sv:"Titta och tänk på en låt i «Mira y piensa»"}, ok:()=>{ try{ return Object.keys((JSON.parse(localStorage.getItem("aJugar-watch-es")||"{}").log)||{}).length>0; }catch(e){ return false; } }},
-  {id:"sinrendirse",ico:"💪", n:{en:"Never give up",sv:"Ge aldrig upp"},                d:{en:"Try again and get a perfect game after a mistake",sv:"Försök igen och gör ett perfekt spel efter ett misstag"}, ok:()=>!!state.comeback},
+  {id:"primera", ico:"🎮", rare:"hola",     n:{es:"¡Primer juego!",en:"First game!",sv:"Första spelet!"},          d:{es:"Termina un juego",en:"Finish a game",sv:"Spela klart ett spel"}, ok:()=>state.games>=1},
+  {id:"perfecto",ico:"💯", rare:"todobien", n:{es:"¡Perfecto!",en:"Perfect!",sv:"Perfekt!"},                   d:{es:"Un juego sin errores",en:"A game with no mistakes",sv:"Ett spel utan fel"}, ok:()=>Object.keys(state.gold).length>=1},
+  {id:"cien",    ico:"⭐", rare:"vamos",    n:{es:"100 estrellas",en:"100 stars",sv:"100 stjärnor"},              d:{es:"Consigue 100 estrellas",en:"Collect 100 stars",sv:"Samla 100 stjärnor"}, ok:()=>state.stars>=100},
+  {id:"deletreo",ico:"🔤", rare:"planazo",  n:{es:"As del deletreo",en:"Spelling ace",sv:"Stavningsproffs"},        d:{es:"Deletrea 10 palabras bien a la primera",en:"Spell 10 words right first time",sv:"Stava 10 ord rätt på första försöket"}, ok:()=>state.spellOk>=10},
+  {id:"detective",ico:"🔐",rare:"quefuerte",n:{es:"Detective de verbos",en:"Verb detective",sv:"Verbdetektiv"},         d:{es:"Escapa de las 5 salas de verbos",en:"Escape from the 5 verb rooms",sv:"Rym från de 5 verbrummen"}, ok:()=>{const e=escapeSave(); return ["presente","irregulares","futuro","perfecto","gerundio"].every(k=>e[k]);}},
+  {id:"poliglota",ico:"🌍",rare:"chao",     n:{es:"Trotamundos",en:"Globetrotter",sv:"Världsresenär"},          d:{es:"Juega en todos los temas",en:"Play every unit",sv:"Spela alla teman"}, ok:()=>groupUnits().every(u=>state.played[u])},
+  {id:"racha",   ico:"🔥", n:{es:"En racha",en:"On fire",sv:"Het som eld"},                                  d:{es:"Juega 5 días diferentes",en:"Play on 5 different days",sv:"Spela 5 olika dagar"}, ok:()=>state.days.length>=5},
+  {id:"llave",   ico:"🗝️", n:{es:"Llave maestra",en:"Master key",sv:"Huvudnyckel"},                               d:{es:"Escapa de la sala secreta",en:"Escape from the secret room",sv:"Rym från det hemliga rummet"}, ok:()=>!!escapeSave().secreto},
+  {id:"oro",     ico:"🥇", n:{es:"Álbum de oro",en:"Golden album",sv:"Guldalbum"},                               d:{es:"Consigue todas las medallas de oro",en:"Get every gold sticker",sv:"Få alla guldklistermärken"}, ok:()=>groupUnits().every(u=>state.gold[u])},
+  {id:"explorador",ico:"🧭", n:{es:"Explorador/a",en:"Explorer",sv:"Upptäckare"},                       d:{es:"Prueba 6 juegos diferentes",en:"Try 6 different kinds of games",sv:"Testa 6 olika sorters spel"}, ok:()=>(state.modes||[]).length>=6},
+  {id:"coleccionista",ico:"📒", n:{es:"Coleccionista",en:"Collector",sv:"Samlare"},                       d:{es:"Consigue 30 pegatinas para tu álbum",en:"Collect 30 stickers for your album",sv:"Samla 30 klistermärken till albumet"}, ok:()=>ALB.albumCount()>=30},
+  {id:"music",   ico:"🎧", n:{es:"Estrella de la música",en:"Music star",sv:"Musikstjärna"},                      d:{es:"Mira una canción en «Mira y piensa»",en:"Watch and think about a song in «Mira y piensa»",sv:"Titta och tänk på en låt i «Mira y piensa»"}, ok:()=>{ try{ return Object.keys((JSON.parse(localStorage.getItem("aJugar-watch-es")||"{}").log)||{}).length>0; }catch(e){ return false; } }},
+  {id:"sinrendirse",ico:"💪", n:{es:"Sin rendirse",en:"Never give up",sv:"Ge aldrig upp"},                d:{es:"Falla, juega otra vez y hazlo perfecto",en:"Try again and get a perfect game after a mistake",sv:"Försök igen och gör ett perfekt spel efter ett misstag"}, ok:()=>!!state.comeback},
 ];
 ACH.forEach(a=>{ if(FA.achievements && FA.achievements[a.id]) a.ico = FA.achievements[a.id]; });
 const RARES = ACH.filter(a=>a.rare);
@@ -180,12 +212,12 @@ try{ console.log("%c¿Hacker? 🕵️","font:bold 20px monospace;color:#39ff88;b
 function titleInfo(){ let t=TITLES[0], nx=null; TITLES.forEach((x,i)=>{ if(state.stars>=x[0]){ t=x; nx=TITLES[i+1]||null; } }); return {name: state.ach.oro ? "Leyenda" : (isPro()? "🕶️ PRO · "+t[1] : t[1]), next: nx}; }
 /* doradas legendarias: premian constancia, superación y coleccionar (no tiempo ni suerte) */
 const DOR = [
-  {id:"d_record",   k:"record",    n:{en:"Record breaker",sv:"Rekordslagare"}, d:{en:"Beat your own Arcade record 5 times",sv:"Slå ditt eget Arcade-rekord 5 gånger"}, ok:()=>((state.arc||{}).beats||0)>=5},
-  {id:"d_fiel",     k:"fiel",      n:{en:"Loyal to Fresca",sv:"Trogen Fresca"}, d:{en:"Play on 15 different days",sv:"Spela 15 olika dagar"}, ok:()=>state.days.length>=15},
-  {id:"d_500",      k:"estrellas", n:{en:"500 stars",sv:"500 stjärnor"}, d:{en:"Collect 500 stars",sv:"Samla 500 stjärnor"}, ok:()=>state.stars>=500},
-  {id:"d_seccion",  k:"seccion",   n:{en:"Section complete",sv:"Hel sektion"}, d:{en:"Complete 3 sections of the album",sv:"Fyll 3 sektioner i albumet"}, ok:()=>ALB.sectionsComplete(FA.albumGroups)>=3},
-  {id:"d_coleccion",k:"coleccion", n:{en:"Full collection",sv:"Hel samling"}, d:{en:"Complete a whole special collection",sv:"Fyll en hel specialsamling"}, ok:()=>ALB.colComplete()},
-  {id:"d_album",    k:"album",     n:{en:"Album complete",sv:"Fullt album"}, d:{en:"Collect every sticker in the album",sv:"Samla alla klistermärken i albumet"}, ok:()=>ALB.albumCount()>=STICKERS.length}
+  {id:"d_record",   k:"record",    n:{es:"Rompe récords",en:"Record breaker",sv:"Rekordslagare"}, d:{es:"Supera 5 veces tu récord en Arcade",en:"Beat your own Arcade record 5 times",sv:"Slå ditt eget Arcade-rekord 5 gånger"}, ok:()=>((state.arc||{}).beats||0)>=5},
+  {id:"d_fiel",     k:"fiel",      n:{es:"Fiel a Fresca",en:"Loyal to Fresca",sv:"Trogen Fresca"}, d:{es:"Juega 15 días diferentes",en:"Play on 15 different days",sv:"Spela 15 olika dagar"}, ok:()=>state.days.length>=15},
+  {id:"d_500",      k:"estrellas", n:{es:"500 estrellas",en:"500 stars",sv:"500 stjärnor"}, d:{es:"Consigue 500 estrellas",en:"Collect 500 stars",sv:"Samla 500 stjärnor"}, ok:()=>state.stars>=500},
+  {id:"d_seccion",  k:"seccion",   n:{es:"Sección completa",en:"Section complete",sv:"Hel sektion"}, d:{es:"Completa 3 secciones del álbum",en:"Complete 3 sections of the album",sv:"Fyll 3 sektioner i albumet"}, ok:()=>ALB.sectionsComplete(FA.albumGroups)>=3},
+  {id:"d_coleccion",k:"coleccion", n:{es:"Colección completa",en:"Full collection",sv:"Hel samling"}, d:{es:"Completa una colección especial",en:"Complete a whole special collection",sv:"Fyll en hel specialsamling"}, ok:()=>ALB.colComplete()},
+  {id:"d_album",    k:"album",     n:{es:"Álbum completo",en:"Album complete",sv:"Fullt album"}, d:{es:"Consigue todas las pegatinas del álbum",en:"Collect every sticker in the album",sv:"Samla alla klistermärken i albumet"}, ok:()=>ALB.albumCount()>=STICKERS.length}
 ];
 DOR.forEach(a=>{ a.ico = (FA.doradas||{})[a.k] || "🏅"; });
 function checkAch(){ const fresh=[]; ACH.concat(DOR).forEach(a=>{ if(!state.ach[a.id] && a.ok()){ state.ach[a.id]=new Date().toISOString().slice(0,10); fresh.push(a); } }); if(fresh.length) save(); return fresh; }
@@ -214,7 +246,7 @@ function album(){ document.body.classList.remove("arc");
   <header><h1 class="outline"><span class="w2">${S.album.replace("📒 ","")}</span><span class="sub">📒 ${esc(G.name)}</span></h1></header>
   <div class="panel titlebox">${guide()}<div><span class="sub">${S.title}</span><div class="ttl">${ti.name}</div>
     <span class="sub">${ti.next?`${S.next} ${ti.next[0]} ⭐ → ${ti.next[1]}`:S.maxTitle}</span></div></div>
-  ${isPro()?`<div class="panel" style="background:#141414;color:#39ff88;text-align:center"><p class="label" style="color:#39ff88">🕶️ ${L==="sv"?"Hemligt klistermärke":"Secret sticker"}</p>${FA.pro ? `<img class="proimg" src="${IMG + FA.pro}" alt="PRO">` : `<div class="probadge"><img src="${IMG}pj/fresca_icon.webp" alt=""><b>PRO</b></div>`}<p style="font-weight:800">${L==="sv"?"Du hittade den hemliga dörren!":"You found the secret door!"}</p></div>`:""}
+  ${isPro()?`<div class="panel" style="background:#141414;color:#39ff88;text-align:center"><p class="label" style="color:#39ff88">🕶️ ${X3("Pegatina secreta","Hemligt klistermärke","Secret sticker")}</p>${FA.pro ? `<img class="proimg" src="${IMG + FA.pro}" alt="PRO">` : `<div class="probadge"><img src="${IMG}pj/fresca_icon.webp" alt=""><b>PRO</b></div>`}<p style="font-weight:800">${X3("¡Has encontrado la puerta secreta!","Du hittade den hemliga dörren!","You found the secret door!")}</p></div>`:""}
   ${COLS().map(c=>{ const n=ALB.colCount(c); return `<div class="panel"><p class="label">${c.ico} ${esc(c.nombre.es)}${isNewCol(c)?' <span class="newtag">NEW</span>':''} <span class="sub">${n}/${c.items.length} · ${S.colHow}</span></p>
     <div class="colgrid">${c.items.map((it,i)=>ALB.ownCol(c,i)?`<button class="colst on" data-say="${esc(it[1])}"><img src="${colImg(c,i)}" alt="${esc(it[1])}" loading="lazy"><b>${esc(it[1])}</b><span>${esc(colGloss(it))}</span></button>`:`<div class="colst"><img src="${colImg(c,i)}" alt="" loading="lazy"><b>?</b></div>`).join("")}</div></div>`; }).join("")}
   ${SOON().map(c=>`<div class="panel" style="text-align:center"><p class="label">${c.ico} ${esc(c.nombre.es)}</p><p style="font-weight:900;font-size:20px">${UI("lock","🔒")} ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)} · ${c.items.length} ${S.colNum}</p></div>`).join("")}
@@ -223,7 +255,7 @@ function album(){ document.body.classList.remove("arc");
   <div class="panel"><p class="label">${S.gold}</p><p class="note" style="margin-top:0">${S.goldHow}</p><div class="golds">${us.map(id=>`<div class="goldcell">${goldBadge(UNITS[id], state.gold[id], true)}</div>`).join("")}</div></div>
   <div class="panel"><p class="label">${S.legend}</p><div class="legends">${Object.entries(LEGEND).map(([aid,pj])=>{const a=ACH.find(x=>x.id===aid), on=!!state.ach[aid];
      return FA.legendFrame ? legendCardHTML(`${IMG}pj/${pj}.webp`, PJ[pj], on, `${art(a.ico)} ${a.n[L]}`) : `<div class="legst ${on?"on":""}"><img src="${IMG}pj/${pj}_card.webp" alt="${PJ[pj]}"><b>${on?PJ[pj]:"???"}</b><span>${art(a.ico)} ${a.n[L]}</span></div>`;}).join("")}</div>
-    <p class="shelfg" style="margin-top:16px">${L==="sv"?"Gyllene":"Golden"} <span>${DOR.filter(a=>state.ach[a.id]).length}/${DOR.length}</span></p>
+    <p class="shelfg" style="margin-top:16px">${X3("Doradas","Gyllene","Golden")} <span>${DOR.filter(a=>state.ach[a.id]).length}/${DOR.length}</span></p>
     <div class="legends">${DOR.map(a=>{ const on=!!state.ach[a.id]; return `<div class="legst dor ${on?"on":""}">${art(a.ico,"dorimg")}<b>${a.n[L]}</b><span>${a.d[L]}</span></div>`; }).join("")}</div></div>
   <div class="panel"><p class="label">${S.common} <span class="sub">${S.toNext(ALB.toNext())}</span></p>
     <div class="shelfgrid">${((FA.albumGroups)||[["",STICKERS.length]]).reduce((acc,[g,len])=>{ const start = acc.n, part = STICKERS.slice(start, start+len), got = part.filter((_,k)=>ALB.hasAlbum(start+k)).length; acc.n += len;
@@ -235,9 +267,9 @@ function album(){ document.body.classList.remove("arc");
 
 /* pegatinas diseñadas por alumnos (concurso) — sin nombres de alumnos */
 const CLASS_STK = {
-  title:{ sv:"Klassens klistermärken · Pegatinas de la clase", en:"Class stickers · Pegatinas de la clase" },
-  note:{ sv:"Ritade av elever i tävlingen · Diseñadas por alumnos en el concurso", en:"Designed by students in the contest · Diseñadas por alumnos en el concurso" },
-  cta:{ sv:"¿Y tú? Rita ditt eget klistermärke och ge det till din lärare. Vinnarna kommer med här!", en:"¿Y tú? Draw your own sticker and give it to your teacher. The winners go here!" },
+  title:{ es:"Pegatinas de la clase", sv:"Klassens klistermärken · Pegatinas de la clase", en:"Class stickers · Pegatinas de la clase" },
+  note:{ es:"Diseñadas por alumnos en el concurso", sv:"Ritade av elever i tävlingen · Diseñadas por alumnos en el concurso", en:"Designed by students in the contest · Diseñadas por alumnos en el concurso" },
+  cta:{ es:"¿Y tú? Dibuja tu pegatina y dásela a tu profe. ¡Las ganadoras salen aquí!", sv:"¿Y tú? Rita ditt eget klistermärke och ge det till din lärare. Vinnarna kommer med här!", en:"¿Y tú? Draw your own sticker and give it to your teacher. The winners go here!" },
   items:[["chili","El Chili","Un chili con bigote y sombrero"],["rambutan","El Rambután","Un rambután sonriente"],["reloj","El Reloj","Un reloj con cara"],
          ["chaopescao","¡Chao pescao!","Una serpiente que se come un pez y dice ¡Chao pescao!"],["patoso","¡Qué patoso!","Un gato mareado con una piel de plátano en la cabeza"],["baloncesto","Baloncesto","Una canasta y un balón con cara que celebran"]]
 };
@@ -250,10 +282,10 @@ function albumFr(){ document.body.classList.add("fr");
   const nAlb = ALB.albumCount(), nCol = COLS().reduce((a,c)=>a+ALB.colCount(c),0), tCol = COLS().reduce((a,c)=>a+c.items.length,0);
   const nGold = us.filter(u=>state.gold[u]).length, nAch = ACH.filter(a=>state.ach[a.id]).length, nRare = RARES.filter(a=>state.ach[a.id]).length;
   const nDor = DOR.filter(a=>state.ach[a.id]).length, nLeg = Object.keys(LEGEND).filter(k=>state.ach[k]).length;
-  const T = L==="sv" ? {alb:"Album", col:"Samlingar", med:"Guldmedaljer", ach:"Prestationer", rare:"Sällsynta", dor:"Gyllene", leg:"Legendariska"} : {alb:"Album", col:"Collections", med:"Gold medals", ach:"Achievements", rare:"Rare", dor:"Golden", leg:"Legendary"};
+  const T = L==="es" ? {alb:"Álbum", col:"Colecciones", med:"Medallas de oro", ach:"Logros", rare:"Raras", dor:"Doradas", leg:"Legendarias"} : L==="sv" ? {alb:"Album", col:"Samlingar", med:"Guldmedaljer", ach:"Prestationer", rare:"Sällsynta", dor:"Gyllene", leg:"Legendariska"} : {alb:"Album", col:"Collections", med:"Gold medals", ach:"Achievements", rare:"Rare", dor:"Golden", leg:"Legendary"};
   let k = 0;
   app.innerHTML = `
-  <div class="fr-top">${backBtn("toUnits", S.units)}${frStars()}</div>
+  <div class="fr-top">${backBtn("toUnits", S.units)}${AJ.html(L)}${frStars()}</div>
   <h1 class="fr-rotulo" style="margin-bottom:var(--sp-4)">${esc(plainT(S.album))}</h1>
   <div class="fr-panel">
     <div class="fr-albumhead">
@@ -262,8 +294,8 @@ function albumFr(){ document.body.classList.add("fr");
         <span class="fr-muted">${ti.next?`${S.next} ${ti.next[0]} ${UI("star","⭐")} → ${esc(ti.next[1])}`:S.maxTitle}</span>
         <div class="fr-counters">${[[T.alb,nAlb,STICKERS.length],[T.col,nCol,tCol],[T.med,nGold,us.length],[T.ach,nAch,ACH.length],[T.rare,nRare,RARES.length],[T.dor,nDor,DOR.length],[T.leg,nLeg,Object.keys(LEGEND).length]].map(([t,h,a])=>`<span class="fr-counter">${t} ${h}/${a}</span>`).join("")}</div></div>
     </div>
-    ${isPro()?`<section class="fr-block"><div class="fr-term fr-term--album"><div class="fr-term__head"><div><h2>&gt; ${L==="sv"?"HEMLIGT KLISTERMÄRKE":"SECRET STICKER"}_</h2><p class="dim">// ${L==="sv"?"Du hittade den hemliga dörren!":"You found the secret door!"}</p></div>${FA.pro?`<img class="fr-term__badge" src="${IMG+FA.pro}" alt="PRO">`:""}</div></div></section>`:""}
-    ${COLS().map(c=>{ const n=ALB.colCount(c); return block(`${esc(c.nombre.es)}${isNewCol(c)?` <span class="fr-tag fr-tag--inline">${S.now==="NU"?"NY":"NEW"}</span>`:""}`, n, c.items.length,
+    ${isPro()?`<section class="fr-block"><div class="fr-term fr-term--album"><div class="fr-term__head"><div><h2>&gt; ${X3("PEGATINA SECRETA","HEMLIGT KLISTERMÄRKE","SECRET STICKER")}_</h2><p class="dim">// ${X3("¡Has encontrado la puerta secreta!","Du hittade den hemliga dörren!","You found the secret door!")}</p></div>${FA.pro?`<img class="fr-term__badge" src="${IMG+FA.pro}" alt="PRO">`:""}</div></div></section>`:""}
+    ${COLS().map(c=>{ const n=ALB.colCount(c); return block(`${esc(c.nombre.es)}${isNewCol(c)?` <span class="fr-tag fr-tag--inline">${X3("NUEVO","NY","NEW")}</span>`:""}`, n, c.items.length,
       `<div class="fr-shelf fr-shelf--col">${c.items.map((it,i)=>ALB.ownCol(c,i)?`<button class="fr-colst" data-say="${esc(it[1])}"><img src="${colImg(c,i)}" alt="${esc(it[1])}" loading="lazy"><b>${esc(it[1])}</b><small>${esc(colGloss(it))}</small></button>`:`<span class="fr-colst is-locked"><img src="${colImg(c,i)}" alt="" loading="lazy"></span>`).join("")}</div>`,
       `<p class="fr-muted fr-block__note">${S.colHow}</p>`); }).join("")}
     ${SOON().map(c=>block(`${esc(c.nombre.es)}`, null, null, `<p class="fr-soon">${UI("lock","🔒")} ${S.colFrom} ${c.desde.slice(8)}/${c.desde.slice(5,7)} · ${c.items.length} ${S.colNum}</p>`)).join("")}
@@ -275,7 +307,7 @@ function albumFr(){ document.body.classList.add("fr");
     ${block(T.dor, nDor, DOR.length, `<div class="fr-shelf fr-shelf--medals">${DOR.map(a=>cell(art(a.ico), state.ach[a.id], a.n[L], a.d[L], "fr-achv--dor")).join("")}</div>`)}
     ${block(T.alb, nAlb, STICKERS.length, ((FA.albumGroups)||[["",STICKERS.length]]).map(([g,len])=>{ const start=k, part=STICKERS.slice(start,start+len), got=part.filter((_,j)=>ALB.hasAlbum(start+j)).length; k+=len;
        return `${g?`<p class="fr-sectitle">${esc(g)} · ${got}/${part.length}</p>`:""}<div class="fr-shelf">${part.map((st,j)=>`<span class="${ALB.hasAlbum(start+j)?"":"is-locked"}">${art(st)}</span>`).join("")}</div>`; }).join(""), `<p class="fr-muted fr-block__note">${S.toNext(ALB.toNext()).replace("⭐", UI("star","⭐"))}</p>`)}
-    ${block(CLASS_STK.title[L==="sv"?"sv":"en"], null, null, `<p class="fr-muted fr-block__note" style="margin-top:0">${CLASS_STK.note[L==="sv"?"sv":"en"]}</p><div class="fr-class-stk">${CLASS_STK.items.map(([f,n,alt])=>`<figure><img src="${IMG}concurso/${f}.webp" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(n)}</figcaption></figure>`).join("")}</div><p class="fr-block__note" style="font-weight:800">${CLASS_STK.cta[L==="sv"?"sv":"en"]}</p>`)}
+    ${block(CLASS_STK.title[L], null, null, `<p class="fr-muted fr-block__note" style="margin-top:0">${CLASS_STK.note[L]}</p><div class="fr-class-stk">${CLASS_STK.items.map(([f,n,alt])=>`<figure><img src="${IMG}concurso/${f}.webp" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(n)}</figcaption></figure>`).join("")}</div><p class="fr-block__note" style="font-weight:800">${CLASS_STK.cta[L]}</p>`)}
   </div>
   <p class="fr-muted" style="margin-top:var(--sp-5);text-align:center">${S.showTeacher}</p>`;
   document.getElementById("toUnits").onclick = ()=>{ location.hash = ""; };
@@ -296,7 +328,7 @@ function home(){ document.body.classList.remove("arc"); if(G.fase2) return homeF
   </div>
   <a class="unitcard arcadecard" href="#arcade"><span class="ico">🕹️</span><b>Arcade</b><span>${L==="sv"?"Snabba spel med ordförrådet · 🐍 Ormen · 🔨 Mullvadsjakten · 🌧️ Ordregnet · 🪜 Ordstegen · 🍓 Comecocos · 🧱 Bloques":"Fast games with the vocabulary · 🐍 The snake · 🔨 Whack-a-mole · 🌧️ Word rain · 🪜 Word ladder · 🍓 Comecocos"}</span><i class="badge">NEW</i></a>
   <a class="unitcard" href="../verbos/?lang=${L}" style="background:var(--purple);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🔐</span><b>¡Escapa de los verbos!</b><span style="color:#fff">${S.escape}</span></a>
-  <a class="unitcard" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}" style="background:var(--pink);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🎬</span><b>Mira y piensa</b><span style="color:#fff">${L==="sv"?"Korta videor på spanska med frågor":"Short videos in Spanish with questions"}</span></a>
+  <a class="unitcard" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}" style="background:var(--pink);color:#fff;text-decoration:none;margin-bottom:18px;display:flex"><span class="ico">🎬</span><b>Mira y piensa</b><span style="color:#fff">${X3("Vídeos cortos en español con preguntas","Korta videor på spanska med frågor","Short videos in Spanish with questions")}</span></a>
   ${albumSummary()}
   <footer>✏️ Fresca: diseño original de Elliot · ${S.footer}</footer>`;
   app.querySelectorAll(".unitcard[data-u]").forEach(b=>b.onclick=()=>{ location.hash = b.dataset.u; });
@@ -306,6 +338,10 @@ function home(){ document.body.classList.remove("arc"); if(G.fase2) return homeF
 
 /* ---------- FASE 2: portada de grupo con el sistema Fresca (components.css). Activa con GROUP.fase2 ---------- */
 /* código de tema a partir de la etiqueta del grupo: KAP 2B → K2b · UNIT 1 → U1 · proyectos → P */
+/* etiqueta del tema en el idioma elegido (el código K/U/P sale siempre de la etiqueta original) */
+const LAB = {"VERBVERKSTAD":["TALLER DE VERBOS","VERBVERKSTAD","VERB WORKSHOP"], "VERB WORKSHOP":["TALLER DE VERBOS","VERBVERKSTAD","VERB WORKSHOP"], "FRITID":["TIEMPO LIBRE","FRITID","FREE TIME"],
+  "RECEPT":["RECETAS","RECEPT","RECIPES"], "REVIEW":["REPASO","REPETITION","REVIEW"]};
+const labTxt = l => String(l||"").split(" · ").map(p=>LAB[p] ? X3(...LAB[p]) : p.replace(/^KAP\b/, X3("CAP.","KAP","CH.")).replace(/^UNIT\b/, X3("UNIDAD","UNIT","UNIT")).replace(/^PROJEKT v\./, X3("PROYECTO sem. ","PROJEKT v.","PROJECT wk "))).join(" · ");
 function themeCode(label){ const l = String(label||"").toUpperCase();
   if(/EXTRA/.test(l)) return "P";
   const m = l.match(/^(KAP|UNIT)\s*(\d)\s*([A-C])?(?:\s*[–-]\s*\d?([A-C]))?/);
@@ -321,6 +357,7 @@ function homeFr(){
   app.innerHTML = `
   <div class="fr-top">
     <a class="fr-btn fr-btn--back" href="../index.html">${up.back?`<img class="ui" src="${IMG+up.back}" alt="">`:"←"} ¡A jugar!</a>
+    ${AJ.html(L)}
     <span class="fr-stars">${UI("star","⭐")}<span id="starCount">${state.stars}</span></span>
   </div>
   <div class="fr-header fresca-row">
@@ -334,16 +371,16 @@ function homeFr(){
   <div class="fr-panel">
     <h2 class="fr-h2">${S.chooseUnit}</h2>
     <div class="fr-grid">${units.map(id=>{ const u = window.UNITS[id], now = id===G.current;
-      return `<button class="fr-card ${now?"fr-card--now":""}" data-u="${id}">${now?`<span class="fr-tag">${S.now}</span>`:""}<span class="fr-code">${themeCode(lab(id))}</span>${lab(id)?`<span class="fr-card__kicker">${esc(lab(id))}</span>`:""}<span class="fr-card__title">${esc(u.title)}${state.gold[id]?` <img class="ui" src="${IMG}fresca/recompensas/medalla_oro.webp" alt="🥇">`:""}</span><span class="fr-card__sub">${esc(tr(u.sub))}</span></button>`; }).join("")}</div>
+      return `<button class="fr-card ${now?"fr-card--now":""}" data-u="${id}">${now?`<span class="fr-tag">${S.now}</span>`:""}<span class="fr-code">${themeCode(lab(id))}</span>${lab(id)?`<span class="fr-card__kicker">${esc(labTxt(lab(id)))}</span>`:""}<span class="fr-card__title">${esc(u.title)}${state.gold[id]?` <img class="ui" src="${IMG}fresca/recompensas/medalla_oro.webp" alt="🥇">`:""}</span><span class="fr-card__sub">${esc(tr(u.sub))}</span></button>`; }).join("")}</div>
   </div>
   <div class="fr-grid" style="grid-template-columns:1fr;margin-top:var(--sp-4)">
     <a class="fr-card fr-card--wide fr-card--arcade" href="#arcade">
       <span class="fr-arcstrip">${["snake","topos","rain","lad","pac","bloques"].map(g=>`<img src="${IMG}arcade/${g}.webp" alt="">`).join("")}</span>
-      <span><span class="fr-card__title">Arcade</span><br><span class="fr-card__sub">${L==="sv"?"Snabba spel med ordförrådet · 6 spel":"Fast games with the vocabulary · 6 games"}</span></span>
+      <span><span class="fr-card__title">Arcade</span><br><span class="fr-card__sub">${X3("Juegos rápidos con tu vocabulario · 6 juegos","Snabba spel med ordförrådet · 6 spel","Fast games with the vocabulary · 6 games")}</span></span>
     </a>
     <a class="fr-card fr-card--wide" href="../verbos/?lang=${L}"><span class="fr-card__ico">${ico("escape","🔐")}</span><span><span class="fr-card__title">¡Escapa de los verbos!</span><br><span class="fr-card__sub">${S.escape}</span></span></a>
-    <a class="fr-card fr-card--wide" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}"><span class="fr-card__ico">${ico("mira","🎬")}</span><span><span class="fr-card__title">Mira y piensa</span><br><span class="fr-card__sub">${L==="sv"?"Korta videor på spanska med frågor":"Short videos in Spanish with questions"}</span></span></a>
-    <div class="fr-card fr-card--wide" id="toAlbum" role="button" tabindex="0"><span class="fr-card__ico">${ico("album","📒")}</span><span><span class="fr-card__title">${S.album}</span><br><span class="fr-card__sub">${esc(ti.name)} · ${ALB.albumCount()}/${STICKERS.length} · ${COLS().length?`${L==="sv"?"samlingar":"collections"} ${nCol}/${tCol}`:""}</span>${COLS().some(isNewCol)?`<br><span class="fr-card__kicker">${S.colNew}: ${COLS().filter(isNewCol).map(c=>esc(tr(c.nombre)||c.nombre.es)).join(" · ")}</span>`:""}</span><span class="fr-btn fr-btn--main fr-card__cta">${S.seeAlbum.replace(/\s*\S*$/u, m=>/[a-zåäö]/i.test(m)?m:"")}</span></div>
+    <a class="fr-card fr-card--wide" href="../watch/?lang=es&ui=${L}&edad=${/Åk ?[67]\b|MYP ?1/.test(G.name)?"jr":"sr"}"><span class="fr-card__ico">${ico("mira","🎬")}</span><span><span class="fr-card__title">Mira y piensa</span><br><span class="fr-card__sub">${X3("Vídeos cortos en español con preguntas","Korta videor på spanska med frågor","Short videos in Spanish with questions")}</span></span></a>
+    <div class="fr-card fr-card--wide" id="toAlbum" role="button" tabindex="0"><span class="fr-card__ico">${ico("album","📒")}</span><span><span class="fr-card__title">${S.album}</span><br><span class="fr-card__sub">${esc(ti.name)} · ${ALB.albumCount()}/${STICKERS.length} · ${COLS().length?`${X3("colecciones","samlingar","collections")} ${nCol}/${tCol}`:""}</span>${COLS().some(isNewCol)?`<br><span class="fr-card__kicker">${S.colNew}: ${COLS().filter(isNewCol).map(c=>esc(tr(c.nombre)||c.nombre.es)).join(" · ")}</span>`:""}</span><span class="fr-btn fr-btn--main fr-card__cta">${S.seeAlbum.replace(/\s*\S*$/u, m=>/[a-zåäö]/i.test(m)?m:"")}</span></div>
   </div>
   <p style="margin-top:var(--sp-5);text-align:center"><a class="fr-btn" href="#mover">${T2.move}</a></p>
   <p class="fr-muted" style="margin-top:var(--sp-4);text-align:center">Fresca: diseño original de Elliot · ${S.footer}</p>`;
@@ -385,11 +422,11 @@ function unitMenuFr(){ document.body.classList.add("fr");
   const acts = ACTS.filter(a=>!a.need || (U[a.need] && U[a.need].length >= (a.min||1)));
   const gt = FA.gameTypes || {}, lab = G.labels && G.labels[U.id] ? G.labels[U.id] : "";
   app.innerHTML = `
-  <div class="fr-top">${backBtn("toUnits", S.units)}${frStars()}</div>
+  <div class="fr-top">${backBtn("toUnits", S.units)}${AJ.html(L)}${frStars()}</div>
   <div class="fr-header fresca-row">
     <img class="fr-header__guide fresca" src="${IMG}pj/${MASC}.webp" alt="${PJ[MASC]}">
     <div>
-      <span class="fr-code">${themeCode(lab)}</span>${lab?` <span class="fr-card__kicker">${esc(lab)}</span>`:""}
+      <span class="fr-code">${themeCode(lab)}</span>${lab?` <span class="fr-card__kicker">${esc(labTxt(lab))}</span>`:""}
       <h1 class="fr-rotulo fr-rotulo--unit">${esc(U.title)}${state.gold[U.id]?` <img class="ui" src="${IMG}fresca/recompensas/medalla_oro.webp" alt="🥇">`:""}</h1>
       <p class="fr-header__sub">${esc(G.name)} · ${esc(tr(U.sub))}</p>
       <div class="fr-bubble" style="margin-top:12px">${S.pick}</div>
@@ -457,7 +494,7 @@ async function unpackProgress(code){
 async function moveScreen(){
   document.body.classList.add("fr"); U = null;
   app.innerHTML = `
-  <div class="fr-top">${backBtn("toUnits", S.units)}${frStars()}</div>
+  <div class="fr-top">${backBtn("toUnits", S.units)}${AJ.html(L)}${frStars()}</div>
   <div class="fr-header fresca-row"><img class="fr-header__guide fresca" src="${IMG}pj/${MASC}.webp" alt="${PJ[MASC]}">
     <div><h1 class="fr-rotulo fr-rotulo--unit">${T2.moveTitle}</h1><p class="fr-header__sub">${esc(G.name)}</p></div></div>
   <div class="fr-panel"><h2 class="fr-h2">${T2.moveSave}</h2><p class="fr-muted" style="margin:0 0 var(--sp-3)">${T2.moveSaveNote}</p>
@@ -678,6 +715,11 @@ GAMES.read = function(){
 
 /* ---------- 🕹️ ARCADE: games for using vocabulary with rhythm ---------- */
 const AR = {
+  es:{ title:"Arcade", sub:"Juega rápido con las palabras que sabes", unit:"Vocabulario", all:"Todo", best:"Récord",
+       snake:"La serpiente", blq:"Bloques", blqSub:"¿el, la, los o las? ¡Pon cada palabra en su caja!", blqHow:"← → mover · ↓ más rápido · espacio = soltar · en el móvil: toca una columna", blqWrong:"¡Uy! Es", blqFew:"Este apartado tiene pocos sustantivos: usamos todo tu vocabulario.", pac:"Comecocos", pacSub:"¡Come las palabras en orden!", pacOrder:"Haz la frase:", pacNot:"¡Todavía no! ¿Qué palabra va primero?", pacHow:"Flechas / WASD · desliza en el móvil · extras: ⚡ más rápido · 🍒 +1 vida · ⭐ protección contra los fantasmas 8 s", lad:"Escalera de palabras", ladSub:"¡Cambia una letra cada vez!", lv3:"3 letras", lv4:"4 letras", lvPro:"PRO · 5 letras", ladGo:"Cambia UNA letra. Palabra nueva:", ladOne:"¡Cambia solo una letra!", ladLen:n=>`Necesita ${n} letras`, ladNo:"Esa no: mira la pista", ladHint:"¿Qué letra?", ladDone:"¡Escalera completa!", ladNext:"Otra escalera →", proGo:"Llega a la última palabra. Cambia una letra en cada paso. Valen todas las palabras reales en español.", proUnk:"No conozco esa palabra", proPar:"Camino más corto", proSteps:"Tus pasos", proUndo:"Atrás", proShow:"Ver un camino", proNew:"Otra", proWin:n=>`¡Lo has hecho en ${n} pasos!`, proPerfect:"¡Perfecto: el camino más corto!", check:"Comprobar", rain:"Lluvia de palabras", rainSub:"¡Escribe la palabra antes de que caiga!", rainPh:"Escribe en español…", rainHint:"Los acentos dan puntos extra: sin ellos también vale", rainAcc:"Atención al acento:", fishTip:"Escribe «pez» para pescar el pez 🐟", topos:"Topos", toposSub:"¡Dale a la imagen correcta!", tapStart:"Toca para empezar", keysTp:"Haz clic o toca · también con las teclas 1–9", missed:"¡Muy lento! La correcta:", snakeSub:"¡Come la imagen correcta!", soon:"Más juegos muy pronto…",
+       start:"Pulsa una flecha (o desliza) para empezar", lives:"Vidas", eat:"Busca y come:",
+       wrongW:"¡Uy! La correcta:", howTo:"Flechas / WASD · desliza en el móvil", fish:"¡Un pez! Cómelo y gana puntos extra",
+       newBest:"¡Nuevo récord!", by:"La serpiente viene de la pegatina de Ben", learnFirst:"Consejo: primero aprende las palabras en los temas y luego juega aquí." },
   en:{ title:"Arcade", sub:"Play fast with the words you know", unit:"Vocabulary", all:"Everything", best:"Record",
        snake:"The snake", blq:"Blocks", blqSub:"el, la, los or las? Drop each word in its box!", blqHow:"← → move · ↓ faster · space = drop · on a phone: tap a column", blqWrong:"Oops! It is", blqFew:"This topic has few nouns, so we use all your vocabulary.", pac:"Comecocos", pacSub:"Eat the words in the right order!", pacOrder:"Build the sentence:", pacNot:"Not yet! Which word comes first?", pacHow:"Arrow keys / WASD · swipe on a phone · bonuses: ⚡ faster · 🍒 +1 life · ⭐ ghost shield for 8 s", lad:"Word ladder", ladSub:"Change one letter at a time!", lv3:"3 letters", lv4:"4 letters", lvPro:"PRO · 5 letters", ladGo:"Change ONE letter. New word:", ladOne:"Change only one letter!", ladLen:n=>`It needs ${n} letters`, ladNo:"Not that one: look at the clue", ladHint:"Which letter?", ladDone:"Ladder complete!", ladNext:"Next ladder →", proGo:"Reach the last word changing one letter each step. Any real Spanish word counts.", proUnk:"I don't know that word", proPar:"Best known route", proSteps:"Your steps", proUndo:"Undo", proShow:"Show a route", proNew:"Another one", proWin:n=>`Done in ${n} steps!`, proPerfect:"Perfect: the shortest route!", check:"Check", rain:"Word rain", rainSub:"Write the word before it lands!", rainPh:"Write in Spanish…", rainHint:"Accents are a bonus: without them it still counts", rainAcc:"Watch the accent:", fishTip:"Type «pez» to catch the fish 🐟", topos:"Whack-a-mole", toposSub:"Bonk the right picture!", tapStart:"Tap to start", keysTp:"Click or tap · keys 1–9 also work", missed:"Too slow! The right one:", snakeSub:"Eat the right picture!", soon:"More games coming soon…",
        start:"Press an arrow key (or swipe) to start", lives:"Lives", eat:"Find and eat:",
@@ -733,7 +775,7 @@ function arcadeFr(){ document.body.classList.add("arc","fr","amb-noche");
   const rec = n => `<span class="fr-counter">${UI("trophy","🏆")} ${AR.best}: ${n||0}</span>`;
   const card = (id, g, name, sub, foot) => `<button class="fr-arccard" id="${id}"><img class="logo" src="${IMG}arcade/${g}.webp" alt="${name}"><span>${sub}</span>${foot}</button>`;
   app.innerHTML = `
-  <div class="fr-top">${backBtn("toUnits", S.units)}${frStars()}</div>
+  <div class="fr-top">${backBtn("toUnits", S.units)}${AJ.html(L)}${frStars()}</div>
   <h1 class="fr-rotulo">${AR.title}</h1>
   <p class="fr-muted" style="margin:6px 0 var(--sp-5)">${esc(G.name)} · ${AR.sub}</p>
   <section class="fr-arcpick">
@@ -1114,7 +1156,7 @@ async function escalera(level){ document.body.classList.add("arc");
   level === "pro" ? ladPro(head, wire) : ladClues(level, head, wire);
 }
 function ladClues(level, head, wire){ markMode("arc-lad"); curGame = null;
-  const N = 4, ladders = shuffle(window.ESCALERAS[level].slice()).slice(0, N), clue = r => `<span class="lclue"><span class="lemo">${r[1]}</span><small>${esc(L==="sv" ? r[3] : r[2])}</small></span>`;
+  const N = 4, ladders = shuffle(window.ESCALERAS[level].slice()).slice(0, N), clue = r => `<span class="lclue"><span class="lemo">${r[1]}</span><small>${esc(ML==="sv" ? r[3] : r[2])}</small></span>`;
   let li = 0, step = 1, tries = 0, hint = false, earned = 0, sticker = false;
   function render(){
     const lad = ladders[li];
@@ -1432,6 +1474,9 @@ function bloques(){ document.body.classList.add("arc"); markMode("arc-blq"); cur
   if(location.search.includes("aj-test")) window.__blq = ()=>({cur: cur && {art:cur.art, w:cur.w}, col, over, done, stacks:stacks.slice()});
   hud(); raf = requestAnimationFrame(frame);
 }
+
+/* selector de idioma: guarda la elección y recarga en la misma pantalla (el progreso ya está guardado) */
+app.addEventListener("click", e=>{ const b = e.target.closest(".fr-lang button"); if(b && b.dataset.lang !== L){ window.AJLang.set(b.dataset.lang); location.reload(); } });
 
 /* ---------- routing: #unit-id opens a unit directly (good for QR codes) ---------- */
 function route(){

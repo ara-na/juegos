@@ -69,6 +69,7 @@
 
   <p class="ab-coffee" id="abCoffee" hidden><a class="fr-btn fr-btn--main" id="abKofiWrap" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px"><img src="../img/fresca/ui/kofi.webp" alt="" width="34" height="27"><span id="abKofi">Invítame a un café · Ko-fi</span></a></p>
 </main>
+<script src="../engine/lang.js"></script>
 <script>
 /* Ko-fi: put the page address here (e.g. "https://ko-fi.com/xxxx") to show the button and the sentence above it. */
 const KOFI = "https://ko-fi.com/araurdan";
@@ -88,8 +89,8 @@ function show(l){
   document.documentElement.lang = l;
   try { history.replaceState(null, "", "#" + l); } catch(e) {}
 }
-document.querySelectorAll(".ab-tabs button").forEach(b => b.onclick = () => show(b.dataset.l));
-const h = location.hash.slice(1); if (T[h]) show(h);
+document.querySelectorAll(".ab-tabs button").forEach(b => b.onclick = () => { AJLang.set(b.dataset.l); show(b.dataset.l); });
+const h = location.hash.slice(1); show(T[h] ? h : AJLang.get());
 </script>
 </body>
 </html>

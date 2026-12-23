@@ -57,6 +57,7 @@
 </head>
 <body class="fr">
 <div class="wrap" id="app"></div>
+<script src="../engine/lang.js"></script>
 <script src="../engine/base.js"></script>
 <script src="../units/es-de-donde-eres.js"></script>
 <script src="../units/es-mi-familia.js"></script>
@@ -85,6 +86,11 @@ let voiceEn=null; try{ const pe=()=>{ const v=speechSynthesis.getVoices(); voice
 function say(t){ try{ speechSynthesis.cancel(); const en = G && G.U && G.U.target==="en"; const u=new SpeechSynthesisUtterance(t.replace(/ ([.?!])/g,"$1").replace("___","…")); u.lang=en?"en-GB":"es-ES"; u.rate=.85; const v=en?voiceEn:voice; if(v) u.voice=v; speechSynthesis.speak(u); }catch(e){} }
 
 const TX = {
+ es:{ title:"La clase contra Fresca", group:"1. Elige una clase", unit:"2. Elige un tema", count:"3. Número de preguntas", secs:"4. Segundos por pregunta", start:"¡A jugar!",
+      clase:"La clase", q:"Pregunta", of:"de", reveal:"Ver la respuesta", next:"Siguiente", read:"Leer en voz alta", pause:"⏸ Pausa", resume:"▶ Seguir",
+      full:"Pantalla completa", menu:"Menú", keys:"Teclas: A B C = respuesta · Espacio = ver respuesta / siguiente · R = leer · P = pausa",
+      howPic:"¿Cómo se dice en español?", howPicEn:"¿Cómo se dice en inglés?", howGap:"¿Qué palabra falta?", howQa:"¿Cuál es la mejor respuesta?",
+      win:"¡Ganó la clase!", lose:"¡Ganó Fresca!", tie:"¡Empate!", again:"Otra vez", howto:"Ponlo en el proyector. La clase responde en voz alta y el profe hace clic en la respuesta." },
  sv:{ title:"Klassen mot Fresca", group:"1. Välj klass", unit:"2. Välj tema", count:"3. Antal frågor", secs:"4. Sekunder per fråga", start:"¡A jugar!",
       clase:"Klassen", q:"Fråga", of:"av", reveal:"Visa svaret", next:"Nästa", read:"Läs upp", pause:"⏸ Paus", resume:"▶ Fortsätt",
       full:"Helskärm", menu:"Meny", keys:"Tangenter: A B C = svar · Mellanslag = visa svar / nästa · R = läs upp · P = paus",
@@ -100,8 +106,10 @@ let cfg = {g:"myp12", u:null, n:10, s:20};
 try{ Object.assign(cfg, JSON.parse(localStorage.getItem("aJugar-reto")||"{}")); }catch(e){}
 if(!GROUPS[cfg.g]) cfg.g="myp12";
 const qp = new URLSearchParams(location.search); if(GROUPS[qp.get("g")]) cfg.g = qp.get("g");
-const T = () => TX[GROUPS[cfg.g].lang];
-const tr = v => (v && typeof v==="object") ? (v[GROUPS[cfg.g].lang] || v.en) : v;
+/* UI: idioma de la interfaz (selector; si no, el de la clase) · ML: idioma de las traducciones */
+const UL = g => AJLang.get(GROUPS[g||cfg.g].lang), ML = () => AJLang.meaning(UL(), GROUPS[cfg.g].lang);
+const T = () => TX[UL()];
+const tr = v => (v && typeof v==="object") ? (v[ML()] || v.en) : v;
 
 function pic(p){
   if(typeof p==="string") return `<div class="pic">${p}</div>`;
@@ -112,14 +120,14 @@ function pic(p){
 
 /* ---------- class trophies (per group, on this computer) ---------- */
 const TROPHIES = [
-  {id:"first",  i:"🏆", n:{sv:"Första segern",en:"First win"},        d:{sv:"Vinn mot Fresca",en:"Beat Fresca"}, ok:(r)=>r.wins>=1},
-  {id:"three",  i:"🥉", n:{sv:"3 segrar",en:"3 wins"},                 d:{sv:"Vinn 3 gånger",en:"Win 3 times"}, ok:(r)=>r.wins>=3},
-  {id:"ten",    i:"🥇", n:{sv:"10 segrar",en:"10 wins"},               d:{sv:"Vinn 10 gånger",en:"Win 10 times"}, ok:(r)=>r.wins>=10},
-  {id:"streak", i:"🔥", n:{sv:"Segersvit",en:"Winning streak"},        d:{sv:"3 segrar i rad",en:"3 wins in a row"}, ok:(r)=>r.best>=3},
-  {id:"perfect",i:"💯", n:{sv:"Fullpott",en:"Perfect game"},          d:{sv:"Fresca får 0 poäng",en:"Fresca gets 0 points"}, ok:(r,g)=>g&&g.win&&g.fresca===0},
-  {id:"marathon",i:"🏃",n:{sv:"Maraton",en:"Marathon"},               d:{sv:"Vinn med 20 frågor",en:"Win with 20 questions"}, ok:(r,g)=>g&&g.win&&g.n>=20},
-  {id:"speed",  i:"⚡", n:{sv:"Blixtsnabba",en:"Lightning fast"},      d:{sv:"Vinn med 10 sekunder",en:"Win with 10 seconds"}, ok:(r,g)=>g&&g.win&&g.s===10},
-  {id:"explore",i:"🗺️", n:{sv:"Upptäckare",en:"Explorers"},          d:{sv:"Vinn i 3 olika enheter",en:"Win in 3 different units"}, ok:(r)=>(r.units||[]).length>=3}
+  {id:"first",  i:"🏆", n:{es:"Primera victoria",sv:"Första segern",en:"First win"},        d:{es:"Gana a Fresca",sv:"Vinn mot Fresca",en:"Beat Fresca"}, ok:(r)=>r.wins>=1},
+  {id:"three",  i:"🥉", n:{es:"3 victorias",sv:"3 segrar",en:"3 wins"},                 d:{es:"Gana 3 veces",sv:"Vinn 3 gånger",en:"Win 3 times"}, ok:(r)=>r.wins>=3},
+  {id:"ten",    i:"🥇", n:{es:"10 victorias",sv:"10 segrar",en:"10 wins"},               d:{es:"Gana 10 veces",sv:"Vinn 10 gånger",en:"Win 10 times"}, ok:(r)=>r.wins>=10},
+  {id:"streak", i:"🔥", n:{es:"En racha",sv:"Segersvit",en:"Winning streak"},        d:{es:"3 victorias seguidas",sv:"3 segrar i rad",en:"3 wins in a row"}, ok:(r)=>r.best>=3},
+  {id:"perfect",i:"💯", n:{es:"Juego perfecto",sv:"Fullpott",en:"Perfect game"},          d:{es:"Fresca tiene 0 puntos",sv:"Fresca får 0 poäng",en:"Fresca gets 0 points"}, ok:(r,g)=>g&&g.win&&g.fresca===0},
+  {id:"marathon",i:"🏃",n:{es:"Maratón",sv:"Maraton",en:"Marathon"},               d:{es:"Gana con 20 preguntas",sv:"Vinn med 20 frågor",en:"Win with 20 questions"}, ok:(r,g)=>g&&g.win&&g.n>=20},
+  {id:"speed",  i:"⚡", n:{es:"Como un rayo",sv:"Blixtsnabba",en:"Lightning fast"},      d:{es:"Gana con 10 segundos",sv:"Vinn med 10 sekunder",en:"Win with 10 seconds"}, ok:(r,g)=>g&&g.win&&g.s===10},
+  {id:"explore",i:"🗺️", n:{es:"Exploradores",sv:"Upptäckare",en:"Explorers"},          d:{es:"Gana en 3 temas diferentes",sv:"Vinn i 3 olika enheter",en:"Win in 3 different units"}, ok:(r)=>(r.units||[]).length>=3}
 ];
 const TKEY="aJugar-reto-trophies";
 const trophyData = () => { try{ return JSON.parse(localStorage.getItem(TKEY)||"{}"); }catch(e){ return {}; } };
@@ -132,8 +140,8 @@ function recordTrophies(g, game){
   return fresh;
 }
 function shelf(g){
-  const r=trophyRec(g), L=GROUPS[g].lang==="sv"?"sv":"en";
-  return `<div class="panel"><p class="label">${L==="sv"?"Klassens troféer":"Class trophies"} <span style="font-weight:800;color:var(--soft);font-size:14px">· ${r.wins}/${r.games} ${L==="sv"?"segrar":"wins"}${r.streak>1?` · ${r.streak}`:""}</span></p>
+  const r=trophyRec(g), L=UL(g);
+  return `<div class="panel"><p class="label">${{es:"Trofeos de la clase",sv:"Klassens troféer",en:"Class trophies"}[L]} <span style="font-weight:800;color:var(--soft);font-size:14px">· ${r.wins}/${r.games} ${{es:"victorias",sv:"segrar",en:"wins"}[L]}${r.streak>1?` · ${r.streak}`:""}</span></p>
     <div class="trophies">${TROPHIES.map(t=>{ const on=r.got.includes(t.id); return `<div class="tro ${on?"on":""}" title="${esc(t.d[L])}"><span class="ti">${on?t.i:"❔"}</span><b>${esc(t.n[L])}</b><small>${esc(t.d[L])}</small></div>`; }).join("")}</div></div>`;
 }
 
@@ -142,7 +150,7 @@ function setup(){
   const G = GROUPS[cfg.g]; if(!G.units.includes(cfg.u)) cfg.u = G.current;
   const t = T();
   app.innerHTML = `
-  <a class="home" href="../index.html">¡A jugar!</a>
+  <div class="fr-langrow"><a class="home" href="../index.html">¡A jugar!</a>${AJLang.html(UL())}</div>
   <header><h1 class="outline"><span class="w1">¡Reto</span> <span class="w2">de</span> <span class="w3">clase!</span><span class="sub">${t.title}</span></h1></header>
   <div class="fresca-row"><img class="fresca" src="${IMG}fresca.webp" alt="Fresca"><div class="bubble">${t.howto}</div></div>
   <div class="panel"><p class="label">${t.group}</p><div class="pick">${Object.entries(GROUPS).map(([k,g])=>`<button data-g="${k}" class="${k===cfg.g?"on":""}">${esc(g.name)}</button>`).join("")}</div></div>
@@ -160,6 +168,7 @@ function setup(){
   app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ cfg.n=+b.dataset.n; sv(); setup(); });
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ cfg.s=+b.dataset.s; sv(); setup(); });
   document.getElementById("go").onclick = start;
+  document.documentElement.lang = UL(); AJLang.wire(app, setup);
 }
 
 const fw = s => s.toLowerCase().replace(/[¿?¡!.,]/g,"").split(" ")[0];
@@ -255,7 +264,7 @@ function end(){
   document.onkeydown=null; const t=T();
   const res = G.clase>G.fresca ? "win" : G.clase<G.fresca ? "lose" : "tie";
   const st = res==="win" ? "chao" : res==="lose" ? "quefuerte" : "todobien";
-  const fresh = recordTrophies(cfg.g, {win:res==="win", fresca:G.fresca, n:cfg.n, s:cfg.s, u:cfg.u}), LT=GROUPS[cfg.g].lang==="sv"?"sv":"en";
+  const fresh = recordTrophies(cfg.g, {win:res==="win", fresca:G.fresca, n:cfg.n, s:cfg.s, u:cfg.u}), LT=UL();
   if(res==="win"){ const e=["⭐","🎉","✨","🌟","🎊"]; for(let i=0;i<40;i++){ const s=document.createElement("div"); s.className="confetti"; s.textContent=rnd(e); s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(1.6+Math.random()*1.8)+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),3600); } }
   say(res==="win" ? "¡Ganó la clase! ¡Chao pescao!" : res==="lose" ? "¡Ganó Fresca! ¡Qué fuerte!" : "¡Empate!");
   app.innerHTML = `
@@ -265,7 +274,7 @@ function end(){
   <div class="board winner">
     <img class="st" src="${IMG}${st}.webp" alt=""><br><img class="fresca" src="${IMG}fresca.webp" alt="Fresca" style="width:auto;height:min(130px,16vh)">
     <div class="tit outline" style="color:${res==="win"?"var(--lime)":"var(--pink)"}">${t[res]}</div>
-    ${fresh.length?`<div class="newtro">${fresh.map(f=>`<span>${f.i} <b>${esc(f.n[LT])}</b></span>`).join("")}<small>${LT==="sv"?"Ny trofé till klassen!":"New class trophy!"}</small></div>`:""}
+    ${fresh.length?`<div class="newtro">${fresh.map(f=>`<span>${f.i} <b>${esc(f.n[LT])}</b></span>`).join("")}<small>${{es:"¡Nuevo trofeo para la clase!",sv:"Ny trofé till klassen!",en:"New class trophy!"}[LT]}</small></div>`:""}
     <div class="ctrl"><button class="big" id="again">${t.again}</button><button id="menu">${t.menu}</button></div></div>`;
   document.getElementById("again").onclick = start;
   document.getElementById("menu").onclick = setup;

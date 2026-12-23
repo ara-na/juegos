@@ -1,15 +1,15 @@
 UNIT("es-mi-familia", {
   icon:"👨‍👩‍👧", title:"Mi familia",
-  sub:{en:"Family, age, pets", sv:"Familj, ålder, husdjur"},
+  sub:{es:"Familia, edad, mascotas", en:"Family, age, pets", sv:"Familj, ålder, husdjur"},
   topics:{
-    familia:{icon:"👪", name:{en:"Family", sv:"Familj"}, items:[
+    familia:{icon:"👪", name:{es:"Familia", en:"Family", sv:"Familj"}, items:[
       ["el padre","👨"],["la madre","👩"],["el hermano","👦"],["la hermana","👧"],["el abuelo","👴"],["la abuela","👵"],
       ["el bebé","👶"],["los padres","👫"],["el tío",M("uncle","farbror/morbror")],["la tía",M("aunt","faster/moster")],
       ["el primo",M("cousin (boy)","kusin (pojke)")],["la prima",M("cousin (girl)","kusin (flicka)")]]},
-    mascotas:{icon:"🐶", name:{en:"Pets", sv:"Husdjur"}, items:[
+    mascotas:{icon:"🐶", name:{es:"Mascotas", en:"Pets", sv:"Husdjur"}, items:[
       ["el perro","🐶"],["el gato","🐱"],["el pez","🐟"],["el pájaro","🐦"],["el hámster","🐹"],["el conejo","🐰"],
       ["el caballo","🐴"],["la tortuga","🐢"],["la serpiente","🐍"],["el ratón","🐭"]]},
-    numeros:{icon:"🔢", name:{en:"Numbers 0–20", sv:"Siffror 0–20"}, items:[
+    numeros:{icon:"🔢", name:{es:"Números 0–20", en:"Numbers 0–20", sv:"Siffror 0–20"}, items:[
       ["uno",{n:1}],["tres",{n:3}],["cinco",{n:5}],["siete",{n:7}],["nueve",{n:9}],["diez",{n:10}],["once",{n:11}],
       ["doce",{n:12}],["trece",{n:13}],["catorce",{n:14}],["quince",{n:15}],["dieciséis",{n:16}],["dieciocho",{n:18}],["veinte",{n:20}]]}
   },

@@ -1,19 +1,19 @@
 UNIT("es-tiempo-libre", {
   icon:"🎮", title:"Mi tiempo libre",
-  sub:{en:"En mi tiempo libre juego… / Me gusta jugar…", sv:"En mi tiempo libre juego… / Me gusta jugar…"},
+  sub:{es:"En mi tiempo libre juego… / Me gusta jugar…", en:"En mi tiempo libre juego… / Me gusta jugar…", sv:"En mi tiempo libre juego… / Me gusta jugar…"},
   topics:{
-    infinitivo:{icon:"🎯", name:{en:"Activities (infinitive)", sv:"Aktiviteter (infinitiv)"}, items:[
+    infinitivo:{icon:"🎯", name:{es:"Actividades (infinitivo)", en:"Activities (infinitive)", sv:"Aktiviteter (infinitiv)"}, items:[
       ["dormir","😴"],["jugar videojuegos","🎮"],["estar con amigos","👫"],["entrenar","🏋️"],["montar a caballo","🐴"],
       ["tocar un instrumento","🎻"],["leer libros","📖"],["ver series","📺"],["escuchar música","🎧"],["bailar","💃"],
       ["dibujar","🎨"],["cocinar","🍳"],["nadar","🏊"],["chatear","📱"]]},
-    yo:{icon:"🙋", name:{en:"What I do (yo)", sv:"Det jag gör (yo)"}, items:[
+    yo:{icon:"🙋", name:{es:"Lo que hago (yo)", en:"What I do (yo)", sv:"Det jag gör (yo)"}, items:[
       ["duermo","😴"],["juego videojuegos","🎮"],["estoy con amigos","👫"],["entreno","🏋️"],["monto a caballo","🐴"],
       ["toco la guitarra","🎸"],["leo libros","📖"],["veo series","📺"],["escucho música","🎧"],["bailo","💃"],
       ["dibujo","🎨"],["cocino","🍳"],["nado","🏊"],["chateo","📱"]]},
-    entreno:{icon:"⚽", name:{en:"Entreno… (sports)", sv:"Entreno… (sporter)"}, items:[
+    entreno:{icon:"⚽", name:{es:"Entreno… (deportes)", en:"Entreno… (sports)", sv:"Entreno… (sporter)"}, items:[
       ["entreno fútbol","⚽"],["entreno baloncesto","🏀"],["entreno innebandy",M("I train floorball","jag tränar innebandy")],
       ["entreno hockey","🏒"],["entreno karate","🥋"],["entreno tenis","🎾"],["entreno balonmano","🤾"],["entreno atletismo","🏃"]]},
-    toco:{icon:"🎸", name:{en:"Toco… (instruments)", sv:"Toco… (instrument)"}, items:[
+    toco:{icon:"🎸", name:{es:"Toco… (instrumentos)", en:"Toco… (instruments)", sv:"Toco… (instrument)"}, items:[
       ["toco la guitarra","🎸"],["toco la batería","🥁"],["toco el piano","🎹"],["toco el violín","🎻"],
       ["toco el trombón",M("I play the trombone","jag spelar trombon")],["toco la trompeta","🎺"],["toco la flauta",M("I play the flute","jag spelar flöjt")],["toco el saxofón","🎷"]]}
   },
