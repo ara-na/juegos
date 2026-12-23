@@ -18,7 +18,7 @@ UNIT("es-mi-barrio", {
   sentences:[
     ["¿Quieres ir al cine ?","🎬"],["No puedo , tengo que estudiar .","📚"],["En mi barrio hay un parque .","🌳"],
     ["La farmacia está cerca .","💊"],["¿Puedes venir a mi casa ?","🏠"],["Vale , ¡qué buena idea !","👍"],
-    ["Tengo que hacer los deberes .","📓"],["Quiero una mochila nueva .","🎒"],["Mi hermano duerme mucho .","😴"],["No entiendo la pregunta .","❓"]
+    ["Tengo que hacer los deberes .","📓"],["Quiero una mochila azul .","🎒"],["Mi hermano duerme mucho .","😴"],["No entiendo la pregunta .","❓"]
   ],
   gaps:[
     ["¿___ ir al parque?",["Quieres","Quiero"],"Quieres","🌳",M("Do you want to go to the park?","Vill du gå till parken?")],
@@ -33,8 +33,8 @@ UNIT("es-mi-barrio", {
     ["La clase ___ a las ocho.",["empieza","empeza"],"empieza","🏫",M("The lesson starts at eight.","Lektionen börjar klockan åtta.")]
   ],
   qa:[
-    ["¿Quieres ir al cine el sábado?","Lo siento, no puedo."],["¿Qué hay en tu barrio?","Hay un parque y un supermercado."],
-    ["¿Dónde está la biblioteca?","Está al lado de la plaza."],["¿Qué tienes que hacer hoy?","Tengo que hacer los deberes."],
-    ["¿Puedes venir a mi fiesta?","¡Sí, claro! ¡Qué buena idea!"],["¿Qué hay en tu mochila?","Hay un libro, un cuaderno y un estuche."]
+    ["¿Quieres ir al cine el sábado?","¡Sí, claro! ¡Qué buena idea!"],["¿Qué hay en tu barrio?","Hay un parque y un supermercado."],
+    ["¿Dónde está la biblioteca?","Está al lado de la plaza."],["¿Qué tienes que comprar?","Una mochila y dos cuadernos."],
+    ["¿Por qué no puedes venir?","Porque tengo que estudiar."],["¿Qué hay en tu mochila?","Hay un libro, un cuaderno y un estuche."]
   ]
 });

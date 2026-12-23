@@ -17,7 +17,7 @@ UNIT("es-gerundio", {
   },
   sentences:[
     ["Estoy leyendo un libro .","📖"],["¿Qué estás haciendo ?","❓"],["Mi madre está cocinando .","🍳"],
-    ["Los niños están jugando en el parque .","🌳"],["En el futuro quiero ser médica .","🧑‍⚕️"],["Me gustaría viajar a México .","✈️"],
+    ["Los niños están jugando al fútbol .","⚽"],["En el futuro quiero ser médica .","🧑‍⚕️"],["Me gustaría viajar a México .","✈️"],
     ["Este verano voy a trabajar .","💼"],["Estamos viendo una película .","🎬"],["Mi sueño es ser futbolista .","⚽"],["El perro está durmiendo .","😴"]
   ],
   gaps:[
@@ -34,7 +34,7 @@ UNIT("es-gerundio", {
   ],
   qa:[
     ["¿Qué estás haciendo?","Estoy haciendo los deberes."],["¿Qué quieres ser en el futuro?","Quiero ser profesora."],
-    ["¿Qué vas a hacer este verano?","Voy a viajar con mi familia."],["¿Qué te gustaría estudiar?","Me gustaría estudiar medicina."],
-    ["¿Qué están haciendo tus amigos?","Están jugando al fútbol."],["¿Cuál es tu sueño?","Mi sueño es vivir en Barcelona."]
+    ["¿Qué vas a hacer este verano?","Voy a viajar con mi familia."],["¿Te gustaría estudiar medicina?","Sí, me gustaría mucho."],
+    ["¿Qué están haciendo tus amigos?","Están jugando al fútbol."],["¿Dónde te gustaría vivir?","En Barcelona, cerca de la playa."]
   ]
 });

@@ -20,8 +20,8 @@ UNIT("es-tiempo-libre", {
   sentences:[
     ["En mi tiempo libre leo libros .","📖"],["En mi tiempo libre me gusta jugar videojuegos .","🎮"],
     ["En mi tiempo libre entreno fútbol .","⚽"],["Me gusta tocar la guitarra .","🎸"],
-    ["En mi tiempo libre estoy con amigos .","👫"],["Me gusta mucho dormir .","😴"],
-    ["En mi tiempo libre monto a caballo .","🐴"],["Toco la batería y me gusta mucho .","🥁"],
+    ["En mi tiempo libre estoy con amigos .","👫"],["Los domingos me gusta dormir .","😴"],
+    ["En mi tiempo libre monto a caballo .","🐴"],["Toco la batería en un grupo .","🥁"],
     ["¿Qué haces en tu tiempo libre ?","❓"],["No me gusta entrenar .","🙅"]
   ],
   gaps:[
@@ -42,10 +42,10 @@ UNIT("es-tiempo-libre", {
   ],
   qa:[
     ["¿Qué haces en tu tiempo libre?","En mi tiempo libre juego videojuegos."],
-    ["¿Qué te gusta hacer en tu tiempo libre?","Me gusta estar con amigos."],
+    ["¿Con quién estás en tu tiempo libre?","Con mis amigos."],
     ["¿Tocas algún instrumento?","Sí, toco la batería."],
-    ["¿Entrenas algún deporte?","Sí, entreno karate dos veces a la semana."],
-    ["¿Te gusta montar a caballo?","No, no me gusta."],
-    ["¿Qué haces los fines de semana?","Duermo mucho y veo series."]
+    ["¿Entrenas algún deporte?","Sí, entreno karate."],
+    ["¿Te gusta montar a caballo?","No, no me gusta montar a caballo."],
+    ["¿Cuándo entrenas?","Los lunes y los jueves."]
   ]
 });

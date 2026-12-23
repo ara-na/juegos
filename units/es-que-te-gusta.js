@@ -17,8 +17,8 @@ UNIT("es-que-te-gusta", {
   },
   sentences:[
     ["Me gusta el fútbol .","⚽"],["No me gusta nadar .","🏊"],["Me gustan los videojuegos .","🎮"],["¿Te gusta bailar ?","💃"],
-    ["Hoy es lunes .","📅"],["Los sábados juego al tenis .","🎾"],["Me gusta mucho leer .","📖"],["¿Qué te gusta hacer ?","🤔"],
-    ["Me gustan los perros y los gatos .","🐶🐱"],["El fin de semana veo la tele .","📺"]
+    ["Hoy es lunes .","📅"],["Los sábados juego al tenis .","🎾"],["Me gusta leer libros .","📖"],["¿Qué te gusta hacer ?","🤔"],
+    ["¿Te gustan los gatos ?","🐱"],["El fin de semana veo la tele .","📺"]
   ],
   gaps:[
     ["Me ___ el fútbol.",["gusta","gustan"],"gusta","⚽",M("I like football.","Jag gillar fotboll.")],
@@ -35,6 +35,6 @@ UNIT("es-que-te-gusta", {
   qa:[
     ["¿Te gusta el fútbol?","Sí, me gusta mucho."],["¿Qué día es hoy?","Hoy es lunes."],["¿Qué deporte te gusta?","Me gusta el baloncesto."],
     ["¿Qué te gusta hacer?","Me gusta leer y dibujar."],["¿Te gustan los gatos?","No, no me gustan."],
-    ["¿Qué haces el fin de semana?","Juego al fútbol y veo la tele."]
+    ["¿Cuándo juegas al fútbol?","Los sábados y los domingos."]
   ]
 });

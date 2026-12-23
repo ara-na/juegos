@@ -17,8 +17,8 @@ UNIT("es-restaurante", {
   },
   sentences:[
     ["Quisiera una mesa para dos , por favor .","🍽️"],["De primero quiero sopa .","🍲"],["¿Qué vas a tomar ?","❓"],
-    ["La cuenta , por favor .","💶"],["Para beber , agua sin gas .","💧"],["Suelo desayunar pan con tomate .","🍞"],
-    ["Tienes que cortar las patatas .","🔪"],["La paella está muy rica .","🥘"],["No como carne , soy vegetariano .","🥗"],
+    ["La cuenta , por favor .","💶"],["Para beber , agua sin gas .","💧"],["Suelo desayunar a las siete .","🕖"],
+    ["Tienes que cortar las patatas .","🔪"],["La paella está muy rica .","🥘"],["Soy vegetariano y no como carne .","🥗"],
     ["¿Me trae la carta , por favor ?","📋"]
   ],
   gaps:[

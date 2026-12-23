@@ -14,9 +14,9 @@ UNIT("es-mi-familia", {
       ["doce",{n:12}],["trece",{n:13}],["catorce",{n:14}],["quince",{n:15}],["dieciséis",{n:16}],["dieciocho",{n:18}],["veinte",{n:20}]]}
   },
   sentences:[
-    ["Tengo un hermano .","👦"],["Mi madre se llama Rosa .","👩"],["Tengo una hermana y un perro .","👧🐶"],
+    ["Tengo un hermano .","👦"],["Mi madre se llama Rosa .","👩"],["Mi hermana tiene un perro .","👧🐶"],
     ["Es el gato de Pablo .","🐱"],["Mi hermana tiene quince años .","👧"],["Mis abuelos son de España .","👴👵"],
-    ["Su perro se llama Max .","🐶"],["No tengo hermanos .","🙅"],["¿Tienes mascota ?","🐹"],["Mi padre tiene un caballo .","👨🐴"]
+    ["Su perro se llama Max .","🐶"],["No tengo hermanos .","🙅"],["¿Tienes mascota ?","🐹"],["Mi madre tiene un caballo .","👩🐴"]
   ],
   gaps:[
     ["Tengo ___ hermana.",["un","una"],"una","👧",M("I have a sister.","Jag har en syster.")],
@@ -32,7 +32,7 @@ UNIT("es-mi-familia", {
   ],
   qa:[
     ["¿Tienes hermanos?","Sí, tengo una hermana."],["¿Tienes mascota?","Sí, tengo un gato."],
-    ["¿Cómo se llama tu madre?","Se llama Eva."],["¿Cuántos años tiene tu hermano?","Tiene nueve años."],
+    ["¿Cómo se llama tu madre?","Mi madre se llama Eva."],["¿Cuántos años tiene tu hermano?","Tiene nueve años."],
     ["¿Cómo se llama tu perro?","Mi perro se llama Max."],["¿De dónde son tus abuelos?","Son de España."]
   ]
 });

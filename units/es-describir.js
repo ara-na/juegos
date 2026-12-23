@@ -15,8 +15,8 @@ UNIT("es-describir", {
       ["la barba","🧔"],["el bigote",M("moustache","mustasch")],["las gafas","👓"],["la nariz","👃"],["la boca","👄"],["las orejas","👂"]]}
   },
   sentences:[
-    ["Es alto y delgado .","🧍"],["Tiene el pelo largo .","👩"],["Tiene los ojos azules .","👁️"],["Lleva gafas .","👓"],
-    ["El ladrón tiene barba .","🧔"],["La chica es rubia .","👱‍♀️"],["Mi padre es bajo y fuerte .","👨"],
+    ["Mi hermano es muy alto .","🧍"],["Tiene el pelo largo .","👩"],["Tiene los ojos azules .","👁️"],["Lleva gafas .","👓"],
+    ["El ladrón tiene barba .","🧔"],["La chica es rubia .","👱‍♀️"],["Mi padre es bastante bajo .","👨"],
     ["Lleva una gorra negra .","🧢"],["¿Cómo es tu hermana ?","❓"],["Ella tiene el pelo rizado .","👩‍🦱"]
   ],
   gaps:[
@@ -32,7 +32,7 @@ UNIT("es-describir", {
     ["Mi madre ___ joven.",["es","tiene"],"es","👩",M("My mother is young.","Min mamma är ung.")]
   ],
   qa:[
-    ["¿Cómo es el ladrón?","Es alto y tiene barba."],["¿De qué color tiene los ojos?","Tiene los ojos marrones."],
+    ["¿Quién es el ladrón?","El hombre alto con barba."],["¿De qué color tiene los ojos?","Tiene los ojos marrones."],
     ["¿Cómo tiene el pelo?","Tiene el pelo largo y rizado."],["¿Qué lleva?","Lleva una chaqueta negra y gafas."],
     ["¿Es alta tu hermana?","No, es bastante baja."],["¿Cómo eres tú?","Soy moreno y tengo los ojos verdes."]
   ]

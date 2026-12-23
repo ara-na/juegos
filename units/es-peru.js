@@ -18,8 +18,8 @@ UNIT("es-peru", {
   },
   sentences:[
     ["Este fin de semana he jugado al fútbol .","⚽"],["Hoy he comido ceviche .","🐟"],["¿Has estado en Perú ?","🦙"],
-    ["Nunca he visto un volcán .","🌋"],["Hemos visitado Lima .","🏙️"],["Mi hermano ha leído un libro .","📖"],
-    ["¿Qué has hecho hoy ?","❓"],["Ya he hecho los deberes .","📓"],["Perú tiene montañas , selva y desierto .","⛰️"],
+    ["Nunca he visto un volcán .","🌋"],["Hemos visitado Lima .","🏙️"],["Mi hermana ha leído un libro .","📖"],
+    ["¿Qué has hecho hoy ?","❓"],["Ya he hecho los deberes .","📓"],["En Perú hay muchas montañas .","⛰️"],
     ["Esta mañana he ido al colegio .","🏫"]
   ],
   gaps:[

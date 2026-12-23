@@ -31,8 +31,8 @@ UNIT("es-heladeria", {
     ["No, nada ___, gracias.",["más","menos"],"más","🙂",M("No, nothing else, thanks.","Nej, inget mer, tack.")]
   ],
   qa:[
-    ["¿Qué quieres?","Quiero un helado de vainilla."],["¿Cuánto cuesta?","Cuesta dos euros."],
-    ["¿Tarrina o cucurucho?","Un cucurucho, por favor."],["¿Algo más?","No, nada más, gracias."],
+    ["¿Qué tal?","Muy bien, gracias."],["¿Cuánto cuesta?","Cuesta dos euros."],
+    ["¿Quieres una tarrina?","No, quiero un cucurucho."],["¿Algo más?","No, nada más, gracias."],
     ["¿Cuál es tu color favorito?","Mi color favorito es el verde."],["¿De qué sabor?","De fresa y chocolate."]
   ]
 });

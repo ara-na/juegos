@@ -13,8 +13,8 @@ UNIT("es-verbos", {
       ["el restaurante","🍴"],["el centro",M("town centre","centrum")],["el estadio","🏟️"],["casa","🏠"]]}
   },
   sentences:[
-    ["Yo hablo español .","🗣️"],["Mi hermano come una pizza .","🍕"],["Vivimos en Suecia .","🏠"],["¿Dónde estás ?","📍"],
-    ["Voy al cine .","🎬"],["Vamos a la playa .","🏖️"],["Voy a jugar al fútbol .","⚽"],["¿Qué vas a hacer el sábado ?","📅"],
+    ["Yo hablo español .","🗣️"],["Mi hermana come un helado .","🍦"],["Vivimos en Suecia .","🏠"],["¿Dónde estás ?","📍"],
+    ["Voy al cine .","🎬"],["Vamos a la playa .","🏖️"],["Voy a leer un libro .","📖"],["¿Qué vas a hacer el sábado ?","📅"],
     ["Ellos escriben un correo .","✍️"],["Estoy en el colegio .","🏫"]
   ],
   gaps:[

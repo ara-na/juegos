@@ -31,7 +31,7 @@ UNIT("es-ropa", {
   ],
   qa:[
     ["¿Qué llevas hoy?","Llevo una camiseta y unos vaqueros."],["¿Te gusta la gorra?","Sí, me gusta mucho."],
-    ["¿Te gustan los zapatos?","No, no me gustan."],["¿De qué color es la chaqueta?","Es verde."],
+    ["¿Te gustan los zapatos?","No, no me gustan."],["¿De qué color es la chaqueta?","La chaqueta es verde."],
     ["¿Cuánto cuesta el vestido?","Cuesta treinta euros."],["¿Cuál es tu color favorito?","Mi color favorito es el azul."]
   ]
 });
