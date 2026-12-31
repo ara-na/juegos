@@ -68,16 +68,19 @@
   </article>
 
   <p class="ab-coffee" id="abCoffee" hidden><a class="fr-btn fr-btn--main" id="abKofiWrap" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px"><img src="../img/fresca/ui/kofi.webp" alt="" width="34" height="27"><span id="abKofi">Invítame a un café · Ko-fi</span></a></p>
+  <!-- Solo en la web pública: en la de clase (github.io) no se muestra -->
+  <p class="ab-coffee" id="abPort" hidden><a class="fr-btn" href="/" id="abPortTxt">Ver mi portfolio</a></p>
 </main>
 <script src="../engine/lang.js"></script>
 <script>
 /* Ko-fi: put the page address here (e.g. "https://ko-fi.com/xxxx") to show the button and the sentence above it. */
 const KOFI = "https://ko-fi.com/araurdan";
 const T = {
-  es:{ t:"Hola, soy Ara Urdambidelus", s:"Profesora de español · Diseño de experiencias de aprendizaje", k:"Invítame a un café · Ko-fi" },
-  sv:{ t:"Hej, jag heter Ara Urdambidelus", s:"Spansklärare · Design av lärupplevelser", k:"Bjud mig på en kaffe · Ko-fi" },
-  en:{ t:"Hi, I'm Ara Urdambidelus", s:"Spanish teacher · Learning experience design", k:"Buy me a coffee · Ko-fi" }
+  es:{ t:"Hola, soy Ara Urdambidelus", s:"Profesora de español · Diseño de experiencias de aprendizaje", k:"Invítame a un café · Ko-fi", p:"Ver mi portfolio" },
+  sv:{ t:"Hej, jag heter Ara Urdambidelus", s:"Spansklärare · Design av lärupplevelser", k:"Bjud mig på en kaffe · Ko-fi", p:"Se min portfolio" },
+  en:{ t:"Hi, I'm Ara Urdambidelus", s:"Spanish teacher · Learning experience design", k:"Buy me a coffee · Ko-fi", p:"See my portfolio" }
 };
+document.getElementById("abPort").hidden = !/(^|\.)araurdambidelus\.com$/.test(location.hostname);
 document.querySelectorAll(".ab-coffee-txt").forEach(p => p.hidden = !KOFI);
 if (KOFI) { document.getElementById("abCoffee").hidden = false; document.getElementById("abKofiWrap").href = KOFI; }
 function show(l){
@@ -86,6 +89,7 @@ function show(l){
   document.getElementById("abTitle").textContent = T[l].t;
   document.getElementById("abSub").textContent = T[l].s;
   document.getElementById("abKofi").textContent = T[l].k;
+  document.getElementById("abPortTxt").textContent = T[l].p;
   document.documentElement.lang = l;
   try { history.replaceState(null, "", "#" + l); } catch(e) {}
 }
