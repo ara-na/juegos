@@ -51,6 +51,7 @@
   .fr-meta__link{display:inline-flex;align-items:center;gap:10px;min-height:var(--tap);padding:4px 16px 4px 4px;border:var(--bd);border-radius:var(--r-pill);background:var(--white);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:var(--sh-sm,2px 2px 0 var(--ink))}
   .fr-meta__link:hover{background:var(--lime)}
   .fr-meta__ara{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+  .fr-meta__link[hidden]{display:none}
   .fr-meta__kofi{width:34px;height:auto;margin-left:6px}
 </style>
 <link rel="apple-touch-icon" href="img/fresca/ui/icono_180.png">
@@ -141,12 +142,14 @@
 
   <nav class="fr-meta" aria-label="Sobre ¡A jugar!">
     <a class="fr-meta__link" href="sobre/"><img class="fr-meta__ara" src="img/autora/ara.webp" alt="" width="44" height="44"><span data-t="quien">Quién soy</span></a>
-    <a class="fr-meta__link" href="https://ko-fi.com/araurdan" target="_blank" rel="noopener"><img class="fr-meta__kofi" src="img/fresca/ui/kofi.webp" alt="Ko-fi" width="34" height="27"><span data-t="cafe">Invítame a un café</span></a>
+    <a class="fr-meta__link" id="cafe" hidden href="https://ko-fi.com/araurdan" target="_blank" rel="noopener"><img class="fr-meta__kofi" src="img/fresca/ui/kofi.webp" alt="Ko-fi" width="34" height="27"><span data-t="cafe">Invítame a un café</span></a>
   </nav>
   <p class="fr-muted" style="margin-top:var(--sp-4);text-align:center"><span data-t="cred"><b>Fresca</b>, nuestra mascota, es un diseño original de <b>Elliot</b>. ¡Gracias, Elliot! Sus amigos frutales nacieron a partir de ella.</span><br><span data-t="priv">Sin cuentas ni datos personales.</span></p>
 </main>
 <script src="engine/lang.js"></script>
 <script>
+/* El café solo se ofrece en la web pública: en la de clase (github.io) no se pide dinero a los alumnos */
+document.getElementById("cafe").hidden = !/(^|\.)araurdambidelus\.com$/.test(location.hostname);
 /* Textos de la portada en los tres idiomas. Los nombres de las secciones se quedan en español. */
 (function(){
   const T = {
